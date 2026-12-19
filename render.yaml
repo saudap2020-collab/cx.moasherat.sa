@@ -1,0 +1,24 @@
+# Render Blueprint: نشر الموقع والداشبورد المباشر على Render
+# الخطوات: render.com ← New ← Blueprint ← اختر هذا المستودع، وأدخل SAT_TOKEN لما يطلبه (لا تكتبه هنا)
+services:
+  - type: web
+    name: cx-moasherat
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeploy: true
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: .venv/bin/python -m app
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: HOST
+        value: 0.0.0.0
+      - key: SAT_URL
+        value: https://cms.moasherat.sa
+      - key: SAT_SURVEYS
+        value: expocleanliness,exposervicespeed,expostaffservice
+      - key: SAT_TOKEN
+        sync: false
