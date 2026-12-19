@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Moasherat — Create an account or sign in</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@keyframes adIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ad-input:focus{outline:2px solid var(--primary);outline-offset:1px;border-color:var(--primary)}
+.ad-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ad-move{transition:none!important;animation:none!important}}
+[style*="--hit"]::after{content:"";position:absolute;inset-block:min(0px,calc(50% - 22px));inset-inline:min(0px,calc(50% - 22px))}
+[data-theme="base"] a,[data-theme="base"] button,[data-theme="base"] input,[data-theme="base"] select,[data-theme="base"] textarea{transition:background-color .15s ease,color .15s ease,border-color .15s ease,box-shadow .2s ease,transform .15s ease,filter .15s ease}
+[data-theme="base"] button:not(:disabled):hover{filter:brightness(0.96)}
+[data-theme="base"] button:not(:disabled):active{transform:translateY(1px)}
+[data-theme="base"] a:focus-visible,[data-theme="base"] button:focus-visible,[data-theme="base"] [tabindex]:focus-visible{outline:2px solid #4f46e5 !important;outline-offset:2px}
+[data-theme="base"] input:focus,[data-theme="base"] textarea:focus,[data-theme="base"] select:focus{outline:none;border-color:#4f46e5 !important;box-shadow:0 0 0 3px rgba(79,70,229,.15) !important}
+[data-theme="base"] ::selection{background:rgba(79,70,229,.18)}
+[data-theme="base"] [data-lift]{transition:transform .2s ease,box-shadow .2s ease}
+[data-theme="base"] [data-lift]:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(17,24,39,.35)}
+[data-theme="base"] li:has([data-stretch]):hover{background:var(--frame-hover)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</helmet>
+<div dir="ltr" lang="en" data-theme="base" style="{{shell}}">
+
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <pattern id="msMini" width="24" height="20" patternUnits="userSpaceOnUse">
+        <rect width="24" height="20" style="fill:var(--sadu-ground)"></rect>
+        <rect width="24" height="3" style="fill:var(--sadu-a)"></rect>
+        <path d="M0 15 6 5 12 15ZM12 15 18 5 24 15Z" style="fill:var(--sadu-motif)"></path>
+        <rect y="15" width="24" height="2" style="fill:var(--sadu-thread)"></rect>
+        <rect y="17" width="24" height="3" style="fill:var(--sadu-b)"></rect>
+      </pattern>
+      <radialGradient id="adGlow">
+        <stop offset="0" style="stop-color:var(--art-lamp);stop-opacity:0.6"></stop>
+        <stop offset="1" style="stop-color:var(--art-lamp);stop-opacity:0"></stop>
+      </radialGradient>
+      <radialGradient id="adKey">
+        <stop offset="0" style="stop-color:var(--hero-accent);stop-opacity:0.9"></stop>
+        <stop offset="1" style="stop-color:var(--hero-accent);stop-opacity:0"></stop>
+      </radialGradient>
+    </defs>
+  </svg>
+  <section aria-label="Moasherat" style="flex:1 1 460px;min-width:0;position:relative;overflow:hidden;min-height:clamp(600px,70vw,900px);display:flex;flex-direction:column;background-color:var(--hero-bg);background-image:linear-gradient(var(--hero-line) 1px,transparent 1px),linear-gradient(90deg,var(--hero-line) 1px,transparent 1px);background-size:32px 32px;color:var(--hero-text)">
+    <div style="position:relative;z-index:1;padding:clamp(20px,3vw,28px) clamp(20px,4vw,48px) 0;display:flex;flex-direction:column;align-items:flex-start;gap:16px">
+      <a href="MainEn.dc.html" style="display:flex;border-radius:6px"><img src="{{logoBase}}" alt="Moasherat — Home" style="height:34px;width:auto;display:block"></a>
+      <h1 style="margin:8px 0 0;font-size:clamp(30px,3.6vw,44px);line-height:1.2;font-weight:700;color:var(--hero-text);text-wrap:balance">{{h1a}} <span style="color:var(--hero-accent)">{{h1b}}</span></h1>
+      <p style="margin:0;max-width:430px;font-size:16px;line-height:1.75;color:var(--hero-toned)">{{lede}}</p>
+      <dl style="margin:4px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));width:100%;max-width:480px;background:var(--hero-chip);border:1px solid var(--hero-border);border-radius:12px;overflow:hidden">
+        <div style="padding:10px 14px;display:flex;flex-direction:column;gap:2px;border-inline-end:1px solid var(--hero-border)">
+          <dt style="font-size:12px;line-height:16px;color:var(--hero-muted)">Free plan</dt>
+          <dd style="margin:0;font-size:14px;line-height:22px;font-weight:600;color:var(--hero-text)">Permanent</dd>
+        </div>
+        <div style="padding:10px 14px;display:flex;flex-direction:column;gap:2px;border-inline-end:1px solid var(--hero-border)">
+          <dt style="font-size:12px;line-height:16px;color:var(--hero-muted)">Single sign-on</dt>
+          <dd style="margin:0;font-size:14px;line-height:22px;font-weight:600;color:var(--hero-text)"><span dir="ltr">OIDC</span></dd>
+        </div>
+        <div style="padding:10px 14px;display:flex;flex-direction:column;gap:2px">
+          <dt style="font-size:12px;line-height:16px;color:var(--hero-muted)">Data location</dt>
+          <dd style="margin:0;font-size:14px;line-height:22px;font-weight:600;color:var(--hero-text)"><span dir="ltr">me-central2</span></dd>
+        </div>
+      </dl>
+    </div>
+    <div aria-hidden="true" style="position:relative;z-index:1;margin-top:auto;padding-top:40px;padding-inline-end:clamp(20px,4vw,48px);margin-inline-start:-64px">
+      <div style="border-start-end-radius:16px;overflow:hidden;border-block-start:1px solid var(--hero-border);border-inline-end:1px solid var(--hero-border);box-shadow:0 32px 70px -32px rgba(17,24,39,0.45);background:var(--bg)">
+        <dc-import name="ExtensionShotEn" kind="builder" bare="yes" mode="{{shotMode}}" hint-size="100%,400px"></dc-import>
+      </div>
+    </div>
+  </section>
+
+  
+  <section style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px;padding:20px clamp(16px,4vw,48px) 28px;box-sizing:border-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap">
+      <a href="MainEn.dc.html" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;line-height:22px;font-weight:500;color:var(--text-toned);text-decoration:none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+        Home
+      </a>
+      <a href="Auth.dc.html" class="ad-btn" aria-label="Switch to Arabic" title="Switch to Arabic" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-inline:12px;border-radius:8px;border:none;background:transparent;font-family:inherit;font-size:13px;font-weight:500;color:var(--text-toned);cursor:pointer;text-decoration:none;text-decoration:none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"></path><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path></svg>
+        <span lang="ar" dir="rtl">ع</span>
+      </a>
+    </div>
+
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">
+      <form onSubmit="{{submit}}" aria-label="{{formLabel}}" style="width:100%;max-width:440px;background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-window);overflow:hidden">
+        <div style="padding:22px 28px 26px;display:flex;flex-direction:column;gap:16px">
+
+          <sc-if value="{{showTabs}}" hint-placeholder-val="{{yes}}">
+            <div role="group" aria-label="Choose to create an account or sign in" style="display:flex;background:var(--bg-elevated);border-radius:10px;padding:4px;gap:4px">
+              <button type="button" class="ad-btn" onClick="{{pickSignup}}" aria-pressed="{{signupPressed}}" style="{{signupTab}}">Create account</button>
+              <button type="button" class="ad-btn" onClick="{{pickLogin}}" aria-pressed="{{loginPressed}}" style="{{loginTab}}">Sign in</button>
+            </div>
+          </sc-if>
+
+          
+          <div class="ad-move" style="{{pSignup}}">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <h2 style="margin:0;font-size:20px;line-height:30px;font-weight:700;color:var(--text-hi)">Create your account</h2>
+              <p style="margin:0;font-size:13px;line-height:20px;color:var(--text-toned)">You start on the free plan, and you can upgrade at any time.</p>
+            </div>
+            <button type="button" class="ad-btn" onClick="{{openSso}}" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--secondary)"><path d="M19 7.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM11.3 10.7 3 19v2h3v-2h2v-2h2l2.3-2.3"></path></svg>
+              Continue with single sign-on
+              <span dir="ltr" style="font-size:11px;line-height:16px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--secondary-soft);color:var(--secondary)">SSO</span>
+            </button>
+            <div style="display:flex;align-items:center;gap:12px;color:var(--text-muted);font-size:12px;line-height:16px"><span style="flex:1;height:1px;background:var(--border)"></span>Or with email<span style="flex:1;height:1px;background:var(--border)"></span></div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <div style="flex:1 1 140px;display:flex;flex-direction:column;gap:6px;min-width:0">
+                <label for="su-first" style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">First name</label>
+                <input id="su-first" class="ad-input" type="text" onInput="{{onFirst}}" style="width:100%;box-sizing:border-box;height:46px;padding-inline:14px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:16px">
+              </div>
+              <div style="flex:1 1 140px;display:flex;flex-direction:column;gap:6px;min-width:0">
+                <label for="su-last" style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">Last name</label>
+                <input id="su-last" class="ad-input" type="text" style="width:100%;box-sizing:border-box;height:46px;padding-inline:14px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:16px">
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <label for="su-email" style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">Work email</label>
+              <input id="su-email" class="ad-input" type="email" dir="ltr" placeholder="name@organization.sa" onInput="{{onSuEmail}}" style="width:100%;box-sizing:border-box;height:46px;padding-inline:14px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:16px">
+            </div>
+            <sc-if value="{{suSso}}" hint-placeholder-val="{{no}}">
+              <div style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:12px;background:var(--secondary-soft);border:1px solid var(--secondary-border)">
+                <div style="display:flex;gap:10px;align-items:flex-start">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--secondary);flex:none;margin-top:1px"><path d="M19 7.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM11.3 10.7 3 19v2h3v-2h2v-2h2l2.3-2.3"></path></svg>
+                  <p style="margin:0;font-size:13px;line-height:20px;color:var(--text)"><strong style="font-weight:600;color:var(--text-hi)">Your organization uses single sign-on</strong> at <bdi dir="ltr">{{suDomain}}</bdi>. Your account is created the first time you sign in through its portal, with no new password.</p>
+                </div>
+                <button type="submit" class="ad-btn" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:10px;border:none;background:var(--primary-solid);color:#ffffff;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">Continue through your organization’s portal
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                </button>
+                <button type="button" class="ad-btn" onClick="{{suUsePw}}" style="align-self:center;min-height:44px;padding-inline:10px;border:none;background:transparent;color:var(--text-toned);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px">I prefer a password</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{suPw}}" hint-placeholder-val="{{yes}}">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <label for="su-pass" style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">Password</label>
+                <div style="position:relative">
+                  <input id="su-pass" class="ad-input" type="{{pwType}}" onInput="{{onPw}}" style="width:100%;box-sizing:border-box;height:46px;padding-inline:14px;padding-inline-end:52px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:16px">
+                  <button type="button" class="ad-btn" onClick="{{togglePw}}" aria-label="{{eyeLabel}}" aria-pressed="{{eyePressed}}" style="position:absolute;inset-inline-end:3px;top:3px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:none;border-radius:8px;background:transparent;color:var(--text-muted);cursor:pointer;--hit:1;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{eyeIcon}}"></path></svg>
+                  </button>
+                </div>
+                <ul aria-label="Password requirements" style="list-style:none;margin:2px 0 0;padding:0;display:flex;gap:6px 14px;flex-wrap:wrap">
+                  <sc-for list="{{pwRules}}" as="p" hint-placeholder-count="3">
+                    <li style="{{p.style}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.icon}}"></path></svg>{{p.label}}<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{{p.sr}}</span></li>
+                  </sc-for>
+                </ul>
+              </div>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:20px;color:var(--text);cursor:pointer">
+                <input type="checkbox" style="width:18px;height:18px;margin:1px 0 0;accent-color:var(--primary-solid);flex:none">
+                I agree to the terms and conditions and the privacy policy
+              </label>
+              <button type="submit" class="ad-btn" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:10px;border:none;background:var(--primary-solid);color:#ffffff;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">Create account
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </button>
+            </sc-if>
+          </div>
+
+          
+          <div class="ad-move" style="{{pLogin}}">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <h2 style="margin:0;font-size:20px;line-height:30px;font-weight:700;color:var(--text-hi)">Welcome back</h2>
+              <p style="margin:0;font-size:13px;line-height:20px;color:var(--text-toned)">Sign in with your work email, or with your organization’s single sign-on.</p>
+            </div>
+            <button type="button" class="ad-btn" onClick="{{openSso}}" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--secondary)"><path d="M19 7.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM11.3 10.7 3 19v2h3v-2h2v-2h2l2.3-2.3"></path></svg>
+              Continue with single sign-on
+              <span dir="ltr" style="font-size:11px;line-height:16px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--secondary-soft);color:var(--secondary)">SSO</span>
+            </button>
+            <div style="display:flex;align-items:center;gap:12px;color:var(--text-muted);font-size:12px;line-height:16px"><span style="flex:1;height:1px;background:var(--border)"></span>Or with email<span style="flex:1;height:1px;background:var(--border)"></span></div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <label for="li-email" style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">Work email</label>
+              <input id="li-email" class="ad-input" type="email" dir="ltr" placeholder="name@organization.sa" onInput="{{onLiEmail}}" style="width:100%;box-sizing:border-box;height:46px;padding-inline:14px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:16px">
+            </div>
+            <sc-if value="{{liSso}}" hint-placeholder-val="{{no}}">
+              <div style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:12px;background:var(--secondary-soft);border:1px solid var(--secondary-border)">
+                <div style="display:flex;gap:10px;align-items:flex-start">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--secondary);flex:none;margin-top:1px"><path d="M19 7.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM11.3 10.7 3 19v2h3v-2h2v-2h2l2.3-2.3"></path></svg>
+                  <p style="margin:0;font-size:13px;line-height:20px;color:var(--text)"><strong style="font-weight:600;color:var(--text-hi)">Your organization uses single sign-on</strong> at <bdi dir="ltr">{{liDomain}}</bdi>. Sign in through its portal with your work account, no password needed.</p>
+                </div>
+                <button type="submit" class="ad-btn" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:10px;border:none;background:var(--primary-solid);color:#ffffff;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">Continue through your organization’s portal
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                </button>
+                <button type="button" class="ad-btn" onClick="{{liUsePw}}" style="align-self:center;min-height:44px;padding-inline:10px;border:none;background:transparent;color:var(--text-toned);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px">I prefer a password</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{liPw}}" hint-placeholder-val="{{yes}}">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <label for="li-pass" style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">Password</label>
+                <div style="position:relative">
+                  <input id="li-pass" class="ad-input" type="{{pwType}}" style="width:100%;box-sizing:border-box;height:46px;padding-inline:14px;padding-inline-end:52px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:16px">
+                  <button type="button" class="ad-btn" onClick="{{togglePw}}" aria-label="{{eyeLabel}}" aria-pressed="{{eyePressed}}" style="position:absolute;inset-inline-end:3px;top:3px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:none;border-radius:8px;background:transparent;color:var(--text-muted);cursor:pointer;--hit:1;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{eyeIcon}}"></path></svg>
+                  </button>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;font-size:13px;line-height:20px">
+                <label style="display:flex;align-items:center;gap:8px;min-height:44px;color:var(--text);cursor:pointer"><input type="checkbox" style="width:18px;height:18px;margin:0;accent-color:var(--primary-solid)">Remember me</label>
+                <a href="ForgotPasswordEn.dc.html" style="display:inline-flex;align-items:center;min-height:44px;color:var(--primary);font-weight:600;text-decoration:none">Forgot your password?</a>
+              </div>
+              <button type="submit" class="ad-btn" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:10px;border:none;background:var(--primary-solid);color:#ffffff;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">Sign in
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              </button>
+            </sc-if>
+          </div>
+
+          
+          <div class="ad-move" style="{{pSso}}">
+            <button type="button" class="ad-btn" onClick="{{closeSso}}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-inline:8px;margin-inline-start:-8px;border:none;border-radius:10px;background:transparent;color:var(--text-toned);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+              Back to email and password
+            </button>
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <h2 style="margin:0;font-size:20px;line-height:30px;font-weight:700;color:var(--text-hi)">Single sign-on</h2>
+              <p style="margin:0;font-size:13px;line-height:20px;color:var(--text-toned)">Enter your work email, and we’ll find the sign-in portal for your organization.</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <label for="sso-email" style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">Work email</label>
+              <input id="sso-email" class="ad-input" type="email" dir="ltr" placeholder="name@organization.sa" onInput="{{onSsoEmail}}" style="width:100%;box-sizing:border-box;height:46px;padding-inline:14px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:16px">
+              <p aria-live="polite" style="{{ssoStatusStyle}}">{{ssoStatus}}</p>
+            </div>
+            <button type="submit" class="ad-btn" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:10px;border:none;background:var(--primary-solid);color:#ffffff;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">Continue to your organization’s portal
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </button>
+            <sc-if value="{{ssoUnknown}}" hint-placeholder-val="{{no}}">
+              <button type="button" class="ad-btn" onClick="{{closeSso}}" style="align-self:center;min-height:44px;padding-inline:10px;border:none;background:transparent;color:var(--primary);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">Sign in with a password</button>
+            </sc-if>
+            <p style="margin:0;font-size:12px;line-height:18px;color:var(--text-muted)">Single sign-on is part of the Enterprise plan, through <span dir="ltr">OpenID Connect</span>.</p>
+          </div>
+
+          
+          <div class="ad-move" aria-live="polite" style="{{pEntered}}">
+            <div style="display:flex;align-items:center;gap:14px">
+              <span aria-hidden="true" style="width:30px;height:30px;border-radius:50%;background:var(--primary-solid);display:flex;align-items:center;justify-content:center;flex:none;margin:5px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="transform:none"><path d="M20 6 9 17l-5-5"></path></svg>
+              </span>
+              <h2 style="margin:0;font-size:20px;line-height:30px;font-weight:700;color:var(--text-hi)">{{enteredTitle}}</h2>
+            </div>
+            <p style="margin:0;font-size:14px;line-height:22px;color:var(--text-toned)">{{enteredBody}}</p>
+            <sc-if value="{{enteredIsSso}}" hint-placeholder-val="{{no}}">
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:var(--secondary-soft);border:1px solid var(--secondary-border);font-size:13px;line-height:20px;color:var(--text)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--secondary);flex:none"><path d="M19 7.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM11.3 10.7 3 19v2h3v-2h2v-2h2l2.3-2.3"></path></svg>
+                <span>the portal of <bdi dir="ltr" style="font-weight:600;color:var(--text-hi)">{{enteredDomain}}</bdi> · <span dir="ltr">OIDC</span></span>
+              </div>
+            </sc-if>
+            <a href="{{enteredHref}}" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:10px;background:var(--primary-solid);color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;box-sizing:border-box">{{enteredCta}}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+            <button type="button" class="ad-btn" onClick="{{reset}}" style="align-self:center;min-height:44px;padding-inline:10px;border:none;background:transparent;color:var(--text-toned);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Not now? Go back</button>
+          </div>
+
+        </div>
+      </form>
+      <p style="margin:0;width:100%;max-width:440px;display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:18px;color:var(--text-muted)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        Your data stays inside your infrastructure. The Enterprise plan runs fully standalone and offline.
+      </p>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":1280,"height":900}}'>
+const LOGO_WHITE = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+const LIGHT = {
+  canvas: '#f9fafb', bg: '#ffffff', bgMuted: '#f9fafb', bgElevated: '#f3f4f6',
+  border: '#e5e7eb', borderMuted: '#f3f4f6', borderAccented: '#d1d5db',
+  text: '#374151', textHi: '#111827', textToned: '#4b5563', textMuted: '#58606e',
+  primary: '#4f46e5', primarySolid: '#4f46e5', primarySoft: '#eaeeff',
+  secondary: '#006270', secondarySoft: '#e9f1f3', secondaryBorder: '#b8d6dc',
+  success: '#065f46', warning: '#92400e',
+  heroBg: '#f3f4f6', heroText: '#111827', heroToned: '#4b5563', heroMuted: '#58606e',
+  heroBorder: '#e5e7eb', heroChip: '#ffffff', heroAccent: '#4f46e5',
+  heroLine: 'transparent', thread: 'transparent',
+  saduGround: '#1e1b4b', saduMotif: '#ffffff', saduA: '#4f46e5', saduB: '#0697ab', saduThread: '#c53630',
+  dawn1: '#221f57', dawn2: '#2a2668', dawn3: '#342e7a', dawn4: '#44398a',
+  artBack: '#312e81', artWall: '#3730a3', artTrim: '#4338ca', artHole: '#1e1b4b',
+  artLamp: '#fbbf24', artMoon: '#e0e7ff', artStar: '#ffffff', artGround: '#14123a',
+  doorBase: '#006270', doorLine: '#ffffff', doorRed: '#c53630', doorAmber: '#fbbf24', doorIndigo: '#312e81',
+  interior: '#fde68a', interiorFloor: '#f2c14e',
+  shadowWindow: '0 40px 80px -24px rgba(17,24,39,0.45)'
+};
+const DARK = {
+  canvas: '#0f0f12', bg: '#16171a', bgMuted: '#1b1c1f', bgElevated: '#222326',
+  border: '#27272b', borderMuted: '#1e1f22', borderAccented: '#393a3f',
+  text: '#dddee1', textHi: '#f4f5f7', textToned: '#c3c4c8', textMuted: '#a0a1a7',
+  primary: '#818cf8', primarySolid: '#4f46e5', primarySoft: '#212330',
+  secondary: '#66c6d8', secondarySoft: '#1e292d', secondaryBorder: '#2c4a52',
+  success: '#34d399', warning: '#fbbf24',
+  heroBg: '#121316', heroText: '#f4f5f7', heroToned: '#c3c4c8', heroMuted: '#a0a1a7',
+  heroBorder: '#27272b', heroChip: '#16171a', heroAccent: '#818cf8',
+  heroLine: 'transparent', thread: 'transparent',
+  saduGround: '#16171a', saduMotif: '#e0e7ff', saduA: '#6366f1', saduB: '#37b0c4', saduThread: '#ec5c51',
+  dawn1: '#12131c', dawn2: '#171826', dawn3: '#1d1e30', dawn4: '#27253f',
+  artBack: '#1f2135', artWall: '#292c48', artTrim: '#363a60', artHole: '#121320',
+  artLamp: '#e9a23b', artMoon: '#c7d2fe', artStar: '#e0e7ff', artGround: '#0a0b14',
+  doorBase: '#0d5964', doorLine: '#e0e7ff', doorRed: '#ec5c51', doorAmber: '#e9a23b', doorIndigo: '#1f2135',
+  interior: '#e9a23b', interiorFloor: '#c98a2e',
+  shadowWindow: '0 40px 80px -24px rgba(0,0,0,0.7)'
+};
+function tokenVars(t) {
+  return Object.keys(t)
+    .map((k) => '--' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()) + ':' + t[k])
+    .join(';');
+}
+
+// Domains whose organisation has switched on SSO (demo: the placeholder domain).
+const SSO_DOMAINS = ['organization.sa'];
+function emailDomain(email) {
+  const m = /^[^@\s]+@([^@\s]+\.[^@\s]+)$/.exec((email || '').trim().toLowerCase());
+  return m ? m[1] : '';
+}
+function ssoDomain(email) {
+  const d = emailDomain(email);
+  return d && SSO_DOMAINS.some((x) => d === x || d.endsWith('.' + x)) ? d : '';
+}
+
+const ART = (function buildArt() {
+  const r = (n) => Math.round(n * 10) / 10;
+  const rect = (x, y, w, h) => 'M' + r(x) + ' ' + r(y) + 'h' + r(w) + 'v' + r(h) + 'h' + r(-w) + 'Z';
+  const triUp = (x, b, w, h) => 'M' + r(x) + ' ' + r(b) + 'L' + r(x + w / 2) + ' ' + r(b - h) + 'L' + r(x + w) + ' ' + r(b) + 'Z';
+  const triDown = (x, t, w, h) => 'M' + r(x) + ' ' + r(t) + 'L' + r(x + w / 2) + ' ' + r(t + h) + 'L' + r(x + w) + ' ' + r(t) + 'Z';
+  const tris = (x0, x1, b, w, h, gap) => {
+    const out = [];
+    const n = Math.max(0, Math.floor((x1 - x0 + gap) / (w + gap)));
+    let x = x0 + (x1 - x0 - (n * w + (n - 1) * gap)) / 2;
+    for (let i = 0; i < n; i++) { out.push(triUp(x, b, w, h)); x += w + gap; }
+    return out;
+  };
+  const dia = (cx, cy, h) => 'M' + r(cx) + ' ' + r(cy - h) + 'L' + r(cx + h) + ' ' + r(cy) + 'L' + r(cx) + ' ' + r(cy + h) + 'L' + r(cx - h) + ' ' + r(cy) + 'Z';
+  const circ = (cx, cy, rr) => 'M' + r(cx - rr) + ' ' + r(cy) + 'a' + rr + ' ' + rr + ' 0 1 0 ' + r(2 * rr) + ' 0a' + rr + ' ' + rr + ' 0 1 0 ' + r(-2 * rr) + ' 0Z';
+  const star8 = (cx, cy, R) => {
+    let d = '';
+    for (let k = 0; k < 16; k++) {
+      const a = (k * 22.5 - 90) * Math.PI / 180, rr = k % 2 ? R * 0.765 : R;
+      d += (k ? 'L' : 'M') + r(cx + rr * Math.cos(a)) + ' ' + r(cy + rr * Math.sin(a));
+    }
+    return d + 'Z';
+  };
+  const corners = (x0, x1, y0, y1) =>
+    'M' + x0 + ' ' + y0 + 'h16L' + x0 + ' ' + (y0 + 16) + 'Z' + 'M' + x1 + ' ' + y0 + 'h-16L' + x1 + ' ' + (y0 + 16) + 'Z' +
+    'M' + x0 + ' ' + y1 + 'h16L' + x0 + ' ' + (y1 - 16) + 'Z' + 'M' + x1 + ' ' + y1 + 'h-16L' + x1 + ' ' + (y1 - 16) + 'Z';
+
+  const A = { stars: '', starsDim: '', palm: '', fronds: '', backWall: '', backHole: '', backLit: '', facade: '', facadeTrim: '', facadeHole: '', facadeLit: '', lantern: '', lanternGlass: '', lanternLine: '' };
+  let seed = 23;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 64; i++) {
+    const sx = rnd() * 640, sy = 14 + rnd() * 380, rr = r(0.6 + rnd() * 1.0), bright = rnd() > 0.6;
+    if (Math.hypot(sx - 96, sy - 356) < 40) continue;
+    if (bright) A.stars += circ(sx, sy, rr); else A.starsDim += circ(sx, sy, rr);
+  }
+  const palm = (x, top, lean) => {
+    const b = 640, tx = x + lean;
+    A.palm += 'M' + x + ' ' + b + 'Q' + r(x + lean * 0.2) + ' ' + r((b + top) / 2) + ' ' + r(tx) + ' ' + r(top);
+    [[-40, 14], [-32, -4], [-18, -18], [2, -22], [20, -16], [34, -2], [40, 16], [-24, 26], [26, 26]].forEach((f) => {
+      A.fronds += 'M' + r(tx) + ' ' + r(top) + 'q' + r(f[0] * 0.5) + ' ' + r(Math.min(f[1], 0) - 12) + ' ' + f[0] + ' ' + f[1];
+    });
+  };
+  palm(44, 452, 10); palm(606, 476, -8);
+
+  A.backWall = rect(0, 556, 640, 280) + tris(0, 640, 556, 12, 12, 4).join('');
+  tris(8, 142, 590, 9, 9, 10).concat(tris(498, 632, 590, 9, 9, 10)).forEach((t, i) => { if (i % 3 === 1) A.backLit += t; else A.backHole += t; });
+  A.facade = rect(150, 432, 340, 404) + tris(152, 488, 432, 14, 14, 4).join('');
+  A.facadeTrim = rect(150, 432, 340, 3);
+  tris(160, 236, 498, 10, 10, 8).concat(tris(404, 480, 498, 10, 10, 8)).forEach((t, i) => { if (i % 2 === 0) A.facadeLit += t; else A.facadeHole += t; });
+
+  A.pediment = 'M196 506L320 474L444 506Z';
+  A.pedimentCut = 'M234 503L320 481L406 503Z';
+  A.surround = rect(196, 506, 248, 314) + dia(320, 494, 6);
+  let jambs = '';
+  for (let y = 560; y <= 800; y += 30) jambs += dia(204, y, 4) + dia(436, y, 4);
+  A.surroundCut = tris(206, 434, 532, 12, 10, 4).join('') + jambs;
+
+  A.dallah = 'M300 814h40l-4-6h-32Z' +
+    'M304 808C296 794 296 776 306 766C312 760 314 754 312 748L328 748C326 754 328 760 334 766C344 776 344 794 336 808Z' +
+    'M312 748L314 736L326 736L328 748Z' + 'M312 736L320 716L328 736Z' + circ(320, 713, 3) +
+    'M306 770C296 764 288 754 284 738L290 736C294 750 300 758 310 762Z' +
+    'M352 814h10l-2-7h-6Z' + 'M368 814h10l-2-7h-6Z';
+  A.dallahLine = 'M334 764C350 760 352 742 336 738';
+
+  [[176, -1], [464, 1]].forEach((p) => {
+    const x = p[0], side = p[1];
+    A.lanternLine += 'M' + (x + side * 12) + ' 548H' + x + 'V566';
+    A.lantern += triUp(x - 9, 574, 18, 9) + rect(x - 7, 574, 14, 24) + triDown(x - 9, 598, 18, 8);
+    A.lanternGlass += rect(x - 4, 578, 8, 16);
+  });
+
+  // One leaf of the door: five carved panels, brass studs, a knocker by the seam.
+  const leaf = (x0, seamOnLeft) => {
+    const W = 108, Y = 540, H = 280, cx = x0 + W / 2, xa = x0 + 10, xb = x0 + W - 10;
+    const o = { base: rect(x0, Y, W, H), line: rect(x0 + 5, Y + 5, W - 10, H - 10), white: '', red: '', amber: '', indigo: '', studs: '', ring: '' };
+    [[550, 40], [596, 56], [658, 64], [728, 56], [790, 20]].forEach((p) => { o.line += rect(xa, p[0], W - 20, p[1]); });
+    const tw = (W - 20) / 7;
+    for (let i = 0; i < 7; i++) { const t = triUp(xa + i * tw, 586, tw, 28); if (i % 2) o.red += t; else o.white += t; }
+    o.white += dia(cx, 624, 22); o.amber += dia(cx, 624, 14); o.red += dia(cx, 624, 6); o.indigo += corners(xa, xb, 596, 652);
+    o.white += star8(cx, 690, 24); o.indigo += circ(cx, 690, 9); o.amber += circ(cx, 690, 3.5);
+    o.amber += dia(cx, 756, 22); o.white += dia(cx, 756, 14); o.indigo += dia(cx, 756, 6); o.red += corners(xa, xb, 728, 784);
+    for (let i = 0; i < 7; i++) { const t = triDown(xa + i * tw, 792, tw, 16); if (i % 2) o.white += t; else o.red += t; }
+    for (let x = x0 + 8; x <= x0 + W - 7; x += 12.5) o.studs += circ(x, 543, 1.5) + circ(x, 817, 1.5);
+    for (let y = 556; y <= 806; y += 18) o.studs += circ(x0 + 2.6, y, 1.5) + circ(x0 + W - 2.6, y, 1.5);
+    const kx = seamOnLeft ? x0 + 18 : x0 + W - 18;
+    o.ring = circ(kx, 690, 7);
+    if (seamOnLeft) { o.amber += circ(kx, 712, 5); o.indigo += circ(kx, 711, 1.6) + 'M' + (kx - 1) + ' 712h2l1 4h-4Z'; }
+    return o;
+  };
+  A.L = leaf(212, false);
+  A.R = leaf(320, true);
+  return A;
+})();
+const EASE = 'cubic-bezier(.65,0,.35,1)';
+const HIDE = 'display:none';
+const PANEL = 'display:flex;flex-direction:column;gap:16px;animation:adIn .4s ease both';
+const TAB = 'flex:1;min-height:44px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;border:none;cursor:pointer;transition:background-color .2s,color .2s;';
+const TAB_ON = TAB + 'background:var(--bg);color:var(--text-hi);box-shadow:0 1px 2px 0 rgba(17,24,39,0.10);';
+const TAB_OFF = TAB + 'background:transparent;color:var(--text-toned);';
+const EYE = 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z';
+const EYE_OFF = 'M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9.7 9.7 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6';
+const RULES = [['len', '8 characters'], ['upper', 'Uppercase letter A–Z'], ['digit', 'Number 0–9']];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      tab: 'signup', mode: 'signup', entered: null, from: 'signup', used: '',
+      first: '', suEmail: '', liEmail: '', ssoEmail: '', ssoTried: false,
+      suForcePw: false, liForcePw: false, showPw: false,
+      pw: { len: false, upper: false, digit: false }
+    };
+  }
+  renderVals() {
+    const v = this.__webVals();
+    const sm = this.state && this.state.mode;
+    const dark = (sm === 'dark' || sm === 'light' ? sm : this.props.mode) === 'dark';
+    v.logoBase = dark ? 'assets/d1f6c5227d268f83dab621e98cb5f539.svg' : 'assets/4e623b9718c7a74868b4879d43d1a7f8.svg';
+    v.shotMode = dark ? 'dark' : 'light';
+    return v;
+  }
+  __webVals() {
+    const mode = this.props.mode === 'dark' ? 'dark' : 'light';
+    const s = this.state;
+    const open = !!s.entered;
+    const suD = ssoDomain(s.suEmail), liD = ssoDomain(s.liEmail);
+    const suSso = !!suD && !s.suForcePw, liSso = !!liD && !s.liForcePw;
+    const ssoD = ssoDomain(s.ssoEmail), ssoAny = emailDomain(s.ssoEmail);
+    const keyOn = !open && (s.mode === 'sso' || (s.mode === 'signup' && suSso) || (s.mode === 'login' && liSso));
+    const head = open ? ['Come in.', 'The door is open.']
+      : s.mode === 'sso' ? ['Your organization’s key', 'opens the door.']
+      : s.tab === 'signup' ? ['Open the door', 'To the first question.'] : ['Welcome back', 'To the field.'];
+    const lede = open ? 'The coffee is ready, and so is your workspace.'
+      : s.mode === 'sso' ? 'If your organization uses single sign-on, you don’t need a new password.'
+      : s.tab === 'signup' ? 'Your account is ready in under a minute, and the onboarding journey goes with you stop by stop.'
+      : 'Sign in with your work email and password, or with your organization’s single sign-on.';
+    const ent = s.entered;
+    const toHome = ent === 'login' || (ent === 'sso' && s.from === 'login');
+
+    return {
+      shell: tokenVars(mode === 'dark' ? DARK : LIGHT) +
+        ";display:flex;flex-wrap:wrap;min-height:900px;background:var(--canvas);color:var(--text);font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:22px;position:relative",
+      logoWhite: LOGO_WHITE,
+      art: ART,
+      yes: true,
+      no: false,
+      artLabel: 'Illustration: an ornate Najdi door at dawn between two lanterns, with a Sadu rug in front of it' +
+        (open ? '. The door is open, and inside are a coffee pot and two cups.' : keyOn ? '. The lock glows: your organization’s single sign-on is ready.' : '.'),
+      h1a: head[0],
+      h1b: head[1],
+      lede: lede,
+      leafL: 'transform-box:fill-box;transform-origin:0% 50%;transform:scaleX(' + (open ? 0.16 : 1) + ');transition:transform 1.2s ' + EASE,
+      leafR: 'transform-box:fill-box;transform-origin:100% 50%;transform:scaleX(' + (open ? 0.16 : 1) + ');transition:transform 1.2s ' + EASE,
+      shade: 'opacity:' + (open ? 0.35 : 0) + ';transition:opacity 1.2s ease',
+      spill: 'fill:var(--art-lamp);opacity:' + (open ? 0.22 : 0) + ';transition:opacity 1s ease ' + (open ? '.5s' : '0s'),
+      keyGlow: 'opacity:' + (keyOn ? 1 : 0) + ';transition:opacity .5s ease',
+      keyRing: 'stroke:var(--hero-accent);opacity:' + (keyOn ? 1 : 0) + ';transition:opacity .5s ease',
+      sunStyle: 'transform:translateY(' + (open ? -34 : 0) + 'px);transition:transform 2.4s ' + EASE,
+
+      formLabel: open ? 'Sign in' : s.mode === 'sso' ? 'Single sign-on' : s.tab === 'signup' ? 'Create account' : 'Sign in',
+      showTabs: !open && s.mode !== 'sso',
+      signupTab: s.tab === 'signup' ? TAB_ON : TAB_OFF,
+      loginTab: s.tab === 'login' ? TAB_ON : TAB_OFF,
+      signupPressed: s.tab === 'signup' ? 'true' : 'false',
+      loginPressed: s.tab === 'login' ? 'true' : 'false',
+      pickSignup: () => this.setState({ tab: 'signup', mode: 'signup', entered: null }),
+      pickLogin: () => this.setState({ tab: 'login', mode: 'login', entered: null }),
+      pSignup: !open && s.mode === 'signup' ? PANEL : HIDE,
+      pLogin: !open && s.mode === 'login' ? PANEL : HIDE,
+      pSso: !open && s.mode === 'sso' ? PANEL : HIDE,
+      pEntered: open ? PANEL : HIDE,
+      openSso: () => this.setState({ mode: 'sso', ssoTried: false }),
+      closeSso: () => this.setState({ mode: this.state.tab }),
+
+      onFirst: (e) => this.setState({ first: ((e && e.target && e.target.value) || '').trim() }),
+      onSuEmail: (e) => this.setState({ suEmail: (e && e.target && e.target.value) || '' }),
+      onLiEmail: (e) => this.setState({ liEmail: (e && e.target && e.target.value) || '' }),
+      onSsoEmail: (e) => this.setState({ ssoEmail: (e && e.target && e.target.value) || '' }),
+      suSso: suSso,
+      suPw: !suSso,
+      suDomain: suD,
+      suUsePw: () => this.setState({ suForcePw: true }),
+      liSso: liSso,
+      liPw: !liSso,
+      liDomain: liD,
+      liUsePw: () => this.setState({ liForcePw: true }),
+
+      pwType: s.showPw ? 'text' : 'password',
+      eyeIcon: s.showPw ? EYE_OFF : EYE,
+      eyeLabel: s.showPw ? 'Hide password' : 'Show password',
+      eyePressed: s.showPw ? 'true' : 'false',
+      togglePw: () => this.setState({ showPw: !this.state.showPw }),
+      onPw: (e) => {
+        const v = (e && e.target && e.target.value) || '';
+        this.setState({ pw: { len: v.length >= 8, upper: /[A-Z]/.test(v), digit: /[0-9]/.test(v) } });
+      },
+      pwRules: RULES.map((rule) => {
+        const ok = s.pw[rule[0]];
+        return {
+          label: rule[1],
+          sr: ok ? ' — met' : ' — not met yet',
+          icon: ok ? 'M20 6 9 17l-5-5' : 'M12 12h.01',
+          style: 'display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:18px;font-weight:500;color:' + (ok ? 'var(--success)' : 'var(--text-muted)')
+        };
+      }),
+
+      ssoStatus: ssoD ? 'We found your organization: ' + ssoD + ' — the sign-in portal is ready.'
+        : ssoAny ? 'No single sign-on is enabled for the domain ' + ssoAny + ' yet. Ask your organization admin to enable it, or sign in with a password.'
+        : s.ssoTried ? 'Enter the full work email first.' : 'We identify your organization from your email domain.',
+      ssoStatusStyle: 'margin:2px 0 0;font-size:13px;line-height:20px;' +
+        (ssoD ? 'color:var(--secondary);font-weight:600' : ssoAny || s.ssoTried ? 'color:var(--warning)' : 'color:var(--text-muted)'),
+      ssoUnknown: !ssoD && !!ssoAny,
+
+      enteredTitle: ent === 'signup' ? 'Your account is ready' + (s.first ? ', ' + s.first : '') + '.'
+        : ent === 'login' ? 'Welcome back.' : 'We’ll take you to your organization’s portal.',
+      enteredBody: ent === 'signup' ? 'Four short stops remain to set up your workspace, in about a minute.'
+        : ent === 'login' ? 'The door is open, and your workspace is as you left it.'
+        : 'You sign in there with your work account, then come straight back to Moasherat' + (s.from === 'signup' ? ', and your account is created the first time you sign in.' : '.'),
+      enteredIsSso: ent === 'sso',
+      enteredDomain: s.used,
+      enteredHref: toHome ? 'HomeEn.dc.html' : 'OnboardingEn.dc.html',
+      enteredCta: ent === 'signup' ? 'Start the onboarding journey' : ent === 'login' ? 'Enter the workspace' : 'Continue to the sign-in portal',
+      reset: () => this.setState({ entered: null, mode: this.state.tab }),
+
+      submit: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const st = this.state;
+        if (st.entered) return;
+        if (st.mode === 'sso') {
+          const d = ssoDomain(st.ssoEmail);
+          if (d) this.setState({ entered: 'sso', from: st.tab, used: d });
+          else this.setState({ ssoTried: true });
+          return;
+        }
+        const d = ssoDomain(st.mode === 'signup' ? st.suEmail : st.liEmail);
+        const force = st.mode === 'signup' ? st.suForcePw : st.liForcePw;
+        if (d && !force) this.setState({ entered: 'sso', from: st.mode, used: d });
+        else this.setState({ entered: st.mode, from: st.mode, used: '' });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

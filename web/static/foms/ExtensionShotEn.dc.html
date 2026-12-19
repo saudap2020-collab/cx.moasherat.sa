@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Moasherat — Extension screenshots</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</helmet>
+<div dir="ltr" lang="en" role="img" aria-label="{{shotLabel}}" style="{{frame}}">
+  <sc-if value="{{hasCaption}}" hint-placeholder-val="{{yes}}">
+    <div style="position:absolute;inset-inline:6cqw;top:4.4cqw;display:flex;flex-direction:column;gap:0.7cqw;color:#ffffff">
+      <span style="font-size:3.5cqw;line-height:1.3;font-weight:700">{{caption}}</span>
+      <span style="font-size:2cqw;line-height:1.4;color:rgba(255,255,255,0.78)">{{captionSub}}</span>
+    </div>
+  </sc-if>
+
+  <div style="{{win}}">
+    <div style="display:flex;align-items:center;gap:1cqw;height:4.8cqw;padding-inline:1.8cqw;border-block-end:1px solid var(--border-muted);flex:none;background:var(--bg)">
+      <span style="{{appIcon}}"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="{{appGlyph}}"><path d="{{appPath}}"></path></svg></span>
+      <span style="font-size:1.6cqw;font-weight:600;color:var(--text-hi)">{{appName}}</span>
+      <span style="font-size:1.4cqw;color:var(--text-muted)">/ {{crumb}}</span>
+      <span style="margin-inline-start:auto;display:flex;align-items:center;gap:0.8cqw;font-size:1.3cqw;color:var(--text-muted)"><span style="width:2.2cqw;height:2.2cqw;border-radius:50%;background:var(--secondary-soft);color:var(--secondary);display:flex;align-items:center;justify-content:center;font-size:1.1cqw;font-weight:700">A</span>Holy Makkah Municipality</span>
+    </div>
+    <div style="flex:1;min-height:0;padding:1.8cqw;display:flex;flex-direction:column;gap:1.4cqw;background:var(--canvas)">
+
+      
+      <sc-if value="{{isJourney}}" hint-placeholder-val="{{no}}">
+        <div style="display:flex;gap:1.2cqw">
+          <sc-for list="{{metrics}}" as="m" hint-placeholder-count="3">
+            <div style="flex:1;padding:1cqw 1.4cqw;border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted);display:flex;flex-direction:column;gap:0.2cqw">
+              <span style="font-size:1.25cqw;color:var(--text-muted)">{{m.label}}</span>
+              <span style="font-size:2.5cqw;line-height:1.2;font-weight:700;color:var(--text-hi)"><bdi dir="ltr">{{m.value}}</bdi></span>
+              <span style="font-size:1.15cqw;color:{{m.trendColor}}"><bdi dir="ltr">{{m.trend}}</bdi> vs last month</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:0.6cqw;border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted);padding:1.2cqw 1.4cqw 1.4cqw">
+          <div style="display:flex">
+            <sc-for list="{{stageCols}}" as="sc" hint-placeholder-count="4">
+              <span style="{{sc.style}}">{{sc.name}}</span>
+            </sc-for>
+          </div>
+          <div style="position:relative;flex:1;min-height:8cqw">
+            <svg viewBox="0 0 400 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
+              <path d="M0 15C30 14 40 14 50 14S125 21 150 28S225 82 250 82S325 22 350 18S390 16 400 16V100H0Z" style="fill:var(--primary);opacity:0.08"></path>
+              <path d="M0 15C30 14 40 14 50 14S125 21 150 28S225 82 250 82S325 22 350 18S390 16 400 16" fill="none" vector-effect="non-scaling-stroke" style="stroke:var(--primary);stroke-width:2.5"></path>
+              <path d="M100 0V100M200 0V100M300 0V100" fill="none" vector-effect="non-scaling-stroke" style="stroke:var(--border-muted);stroke-width:1;stroke-dasharray:3 4"></path>
+            </svg>
+            <sc-for list="{{dots}}" as="dt" hint-placeholder-count="4">
+              <span style="{{dt.style}}"></span>
+            </sc-for>
+            <span style="position:absolute;left:62.5%;top:82%;transform:translate(-50%,-150%);padding:0.3cqw 0.9cqw;border-radius:99px;background:var(--error-soft);color:var(--error);font-size:1.2cqw;font-weight:600;white-space:nowrap">drop off <bdi dir="ltr">34%</bdi> here</span>
+          </div>
+          <div style="display:flex;gap:1.6cqw;font-size:1.2cqw;color:var(--text-muted)"><span>Average wait 27 minutes</span><span><bdi dir="ltr">1,284</bdi> responses this month</span></div>
+        </div>
+      </sc-if>
+
+      
+      <sc-if value="{{isStages}}" hint-placeholder-val="{{no}}">
+        <div style="border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted);overflow:hidden">
+          <div style="display:grid;grid-template-columns:1.1fr 2fr 0.8fr 0.8fr;gap:1.2cqw;padding:1cqw 1.4cqw;font-size:1.2cqw;font-weight:600;color:var(--text-muted);border-block-end:1px solid var(--border-muted)"><span>Stage</span><span>CSAT satisfaction</span><span>NPS</span><span>CES effort</span></div>
+          <sc-for list="{{stageRows}}" as="r" hint-placeholder-count="4">
+            <div style="{{r.rowStyle}}">
+              <span style="font-weight:600;color:var(--text-hi)">{{r.name}}</span>
+              <span style="display:flex;align-items:center;gap:0.8cqw"><span style="flex:1;height:0.9cqw;border-radius:99px;background:var(--bg-elevated);overflow:hidden;display:flex"><span style="{{r.bar}}"></span></span><bdi dir="ltr" style="{{r.valStyle}}">{{r.csat}}</bdi></span>
+              <bdi dir="ltr" style="{{r.valStyle}}">{{r.nps}}</bdi>
+              <bdi dir="ltr" style="{{r.valStyle}}">{{r.ces}}</bdi>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;align-items:center;gap:1cqw;padding:1cqw 1.4cqw;border-radius:1cqw;background:var(--warning-soft);color:var(--warning);font-size:1.3cqw;font-weight:600"><span style="width:1cqw;height:1cqw;transform:rotate(45deg);background:currentColor;flex:none"></span>Waiting is the weakest stage this month: satisfaction 54% and effort 3.9 of 5</div>
+      </sc-if>
+
+      
+      <sc-if value="{{isFunnel}}" hint-placeholder-val="{{no}}">
+        <div style="flex:1;display:flex;flex-direction:column;gap:0.6cqw;border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted);padding:1.4cqw 1.6cqw">
+          <sc-for list="{{funnel}}" as="f" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;gap:0.4cqw">
+              <div style="display:flex;align-items:baseline;gap:1cqw;font-size:1.35cqw"><span style="font-weight:600;color:var(--text-hi)">{{f.label}}</span><bdi dir="ltr" style="color:var(--text-muted)">{{f.count}}</bdi><span style="{{f.dropStyle}}">{{f.drop}}</span></div>
+              <span style="{{f.bar}}"></span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      
+      <sc-if value="{{isSurveys}}" hint-placeholder-val="{{no}}">
+        <div style="display:flex;align-items:center;gap:1cqw">
+          <span style="font-size:1.9cqw;font-weight:700;color:var(--text-hi)">My surveys</span>
+          <span style="font-size:1.2cqw;padding:0.2cqw 0.8cqw;border-radius:99px;background:var(--bg-elevated);color:var(--text-muted)">5</span>
+          <span style="margin-inline-start:auto;padding:0.7cqw 1.4cqw;border-radius:0.8cqw;background:var(--primary-solid);color:#ffffff;font-size:1.3cqw;font-weight:600">New survey</span>
+        </div>
+        <div style="border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted);overflow:hidden">
+          <sc-for list="{{surveys}}" as="sv" hint-placeholder-count="5">
+            <div style="display:grid;grid-template-columns:3fr 1fr 1fr 1.4fr;align-items:center;gap:1.2cqw;padding:1.05cqw 1.4cqw;border-block-end:1px solid var(--border-muted);font-size:1.3cqw">
+              <span style="font-weight:600;color:var(--text-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{sv.name}}</span>
+              <span style="{{sv.chip}}">{{sv.status}}</span>
+              <span style="color:var(--text-muted)"><bdi dir="ltr">{{sv.count}}</bdi> responses</span>
+              <span style="height:0.8cqw;border-radius:99px;background:var(--bg-elevated);overflow:hidden;display:flex"><span style="{{sv.bar}}"></span></span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      
+      <sc-if value="{{isBuilder}}" hint-placeholder-val="{{no}}">
+        <div style="flex:1;min-height:0;display:flex;gap:1.4cqw">
+          <div style="width:26%;flex:none;display:flex;flex-direction:column;gap:0.6cqw;padding:1.2cqw;border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted)">
+            <span style="font-size:1.2cqw;font-weight:600;color:var(--text-muted);margin-bottom:0.3cqw">Question types</span>
+            <sc-for list="{{qtypes}}" as="qt" hint-placeholder-count="5">
+              <span style="display:flex;align-items:center;gap:0.8cqw;padding:0.7cqw 0.9cqw;border-radius:0.7cqw;background:var(--bg-muted);border:1px solid var(--border-muted);font-size:1.25cqw;color:var(--text)"><span style="width:1.4cqw;height:1.4cqw;border-radius:0.35cqw;background:var(--primary-soft);flex:none"></span>{{qt}}</span>
+            </sc-for>
+          </div>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1.2cqw">
+            <div style="padding:1.4cqw 1.6cqw;border-radius:1cqw;background:var(--bg);border:2px solid var(--primary);display:flex;flex-direction:column;gap:1.1cqw">
+              <span style="font-size:1.15cqw;font-weight:600;color:var(--primary)">Question 1 · Scale</span>
+              <span style="font-size:1.7cqw;font-weight:600;color:var(--text-hi)">How satisfied are you with the speed of service today?</span>
+              <div style="display:flex;gap:1cqw">
+                <sc-for list="{{scale}}" as="pt" hint-placeholder-count="5">
+                  <span style="{{pt.style}}">{{pt.n}}</span>
+                </sc-for>
+              </div>
+            </div>
+            <div style="padding:1.4cqw 1.6cqw;border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted);display:flex;flex-direction:column;gap:1cqw">
+              <span style="font-size:1.15cqw;font-weight:600;color:var(--text-muted)">Question 2 · Text</span>
+              <span style="font-size:1.6cqw;font-weight:600;color:var(--text-hi)">What could we improve for your next visit?</span>
+              <span style="height:4cqw;border-radius:0.7cqw;background:var(--bg-muted);border:1px solid var(--border-muted)"></span>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      
+      <sc-if value="{{isTasks}}" hint-placeholder-val="{{no}}">
+        <div style="display:flex;align-items:center;gap:1.4cqw;font-size:1.35cqw">
+          <span style="font-size:1.9cqw;font-weight:700;color:var(--text-hi);margin-inline-end:1cqw">Team tasks</span>
+          <span style="padding:0.5cqw 1.2cqw;border-radius:99px;background:var(--primary-soft);color:var(--primary);font-weight:600">All 12</span>
+          <span style="color:var(--text-muted)">Mine 4</span>
+          <span style="color:var(--error)">Overdue 1</span>
+        </div>
+        <div style="border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted);overflow:hidden">
+          <sc-for list="{{tasks}}" as="t" hint-placeholder-count="5">
+            <div style="display:flex;align-items:center;gap:1.2cqw;padding:1.05cqw 1.4cqw;border-block-end:1px solid var(--border-muted);font-size:1.35cqw">
+              <span style="{{t.box}}"></span>
+              <span style="{{t.titleStyle}}">{{t.title}}</span>
+              <span style="{{t.avatar}}">{{t.who}}</span>
+              <span style="{{t.dueStyle}}">{{t.due}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      
+      <sc-if value="{{isTimer}}" hint-placeholder-val="{{no}}">
+        <div style="flex:1;min-height:0;display:flex;gap:1.4cqw">
+          <div style="flex:1.3;display:flex;flex-direction:column;gap:1.2cqw;padding:1.6cqw;border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted)">
+            <span style="font-size:1.2cqw;color:var(--text-muted)">Task · Prepare the Al Shawqiyah inspection round</span>
+            <div style="display:flex;align-items:center;gap:1.4cqw">
+              <bdi dir="ltr" style="font-size:4.4cqw;line-height:1;font-weight:700;color:var(--text-hi);font-variant-numeric:tabular-nums">01:24:10</bdi>
+              <span style="width:4cqw;height:4cqw;border-radius:50%;background:var(--primary-solid);display:flex;align-items:center;justify-content:center;gap:0.5cqw"><span style="width:0.5cqw;height:1.6cqw;background:#ffffff;border-radius:0.2cqw"></span><span style="width:0.5cqw;height:1.6cqw;background:#ffffff;border-radius:0.2cqw"></span></span>
+            </div>
+            <sc-for list="{{subtasks}}" as="st" hint-placeholder-count="3">
+              <span style="display:flex;align-items:center;gap:1cqw;font-size:1.35cqw;color:var(--text)"><span style="{{st.box}}"></span>{{st.title}}</span>
+            </sc-for>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1.1cqw;padding:1.6cqw;border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted)">
+            <span style="font-size:1.3cqw;font-weight:600;color:var(--text-hi)">Team time this week</span>
+            <sc-for list="{{teamTime}}" as="tt" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;gap:0.4cqw;font-size:1.2cqw">
+                <span style="display:flex;justify-content:space-between;color:var(--text)"><span>{{tt.name}}</span><bdi dir="ltr" style="color:var(--text-muted)">{{tt.hours}}</bdi></span>
+                <span style="height:0.8cqw;border-radius:99px;background:var(--bg-elevated);overflow:hidden;display:flex"><span style="{{tt.bar}}"></span></span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      
+      <sc-if value="{{isKanban}}" hint-placeholder-val="{{no}}">
+        <div style="flex:1;min-height:0;display:flex;gap:1.2cqw;align-items:flex-start">
+          <sc-for list="{{columns}}" as="col" hint-placeholder-count="3">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:0.9cqw;padding:1.1cqw;border-radius:1cqw;background:var(--bg-elevated)">
+              <span style="display:flex;align-items:center;gap:0.8cqw;font-size:1.3cqw;font-weight:600;color:var(--text-hi)"><span style="{{col.dot}}"></span>{{col.name}}<span style="margin-inline-start:auto;color:var(--text-muted);font-weight:500">{{col.count}}</span></span>
+              <sc-for list="{{col.cards}}" as="cd" hint-placeholder-count="3">
+                <div style="display:flex;flex-direction:column;gap:0.8cqw;padding:1cqw 1.1cqw;border-radius:0.8cqw;background:var(--bg);border:1px solid var(--border-muted);box-shadow:0 0.2cqw 0.6cqw rgba(17,24,39,0.06)">
+                  <span style="font-size:1.3cqw;font-weight:600;color:var(--text-hi)">{{cd.title}}</span>
+                  <span style="display:flex;align-items:center;gap:0.7cqw;font-size:1.1cqw;color:var(--text-muted)"><span style="{{cd.flag}}">{{cd.prio}}</span><span style="margin-inline-start:auto;{{cd.avatar}}">{{cd.who}}</span></span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      
+      <sc-if value="{{isRecurring}}" hint-placeholder-val="{{no}}">
+        <div style="display:flex;gap:0.8cqw">
+          <sc-for list="{{week}}" as="wd" hint-placeholder-count="7">
+            <span style="{{wd.style}}"><span style="font-size:1.1cqw">{{wd.name}}</span><span style="font-size:1.7cqw;font-weight:700">{{wd.n}}</span></span>
+          </sc-for>
+        </div>
+        <div style="border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted);overflow:hidden">
+          <sc-for list="{{recurring}}" as="rc" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:1.2cqw;padding:1.1cqw 1.4cqw;border-block-end:1px solid var(--border-muted);font-size:1.35cqw">
+              <span style="width:2.6cqw;height:2.6cqw;border-radius:0.7cqw;background:var(--secondary-soft);display:flex;align-items:center;justify-content:center;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:1.6cqw;height:1.6cqw;stroke:var(--secondary)"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"></path></svg></span>
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:600;color:var(--text-hi)">{{rc.title}}</span><span style="font-size:1.15cqw;color:var(--text-muted)">{{rc.when}}</span></span>
+              <span style="padding:0.3cqw 1cqw;border-radius:99px;background:var(--bg-elevated);color:var(--text-toned);font-size:1.15cqw">{{rc.next}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["journey","stages","funnel","surveys","builder","tasks","timer","kanban","recurring"],"default":"journey","section":"Screenshot"},"bare":{"editor":"enum","options":["no","yes"],"default":"no","section":"Screenshot"},"mode":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":640,"height":400}}'>
+const LIGHT = {
+  canvas: '#f6f7f9', bg: '#ffffff', bgMuted: '#f9fafb', bgElevated: '#f0f1f4', border: '#e5e7eb', borderMuted: '#eceef1',
+  text: '#374151', textHi: '#111827', textToned: '#4b5563', textMuted: '#6b7280',
+  primary: '#4f46e5', primarySolid: '#4f46e5', primarySoft: '#eaeeff', secondary: '#006270', secondarySoft: '#e3eff1',
+  success: '#047857', successSoft: '#e3f2ec', warning: '#92400e', warningSoft: '#fbefe6', error: '#b42318', errorSoft: '#fdecea'
+};
+const DARK = {
+  canvas: '#131417', bg: '#1b1c20', bgMuted: '#1f2024', bgElevated: '#26272c', border: '#2c2d32', borderMuted: '#2a2b30',
+  text: '#dddee1', textHi: '#f4f5f7', textToned: '#c3c4c8', textMuted: '#a0a1a7',
+  primary: '#818cf8', primarySolid: '#4f46e5', primarySoft: '#252845', secondary: '#66c6d8', secondarySoft: '#1e2d31',
+  success: '#34d399', successSoft: '#15302a', warning: '#fbbf24', warningSoft: '#33291a', error: '#ff8b7e', errorSoft: '#3a2526'
+};
+function tokenVars(t) {
+  return Object.keys(t).map((k) => '--' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()) + ':' + t[k]).join(';');
+}
+const POSTER = {
+  navy: 'radial-gradient(110% 90% at 88% -10%, #4b47b0 0%, rgba(75,71,176,0) 58%), linear-gradient(165deg, #1e1b4b 0%, #121033 100%)',
+  indigo: 'radial-gradient(110% 90% at 88% -10%, #8b87ff 0%, rgba(139,135,255,0) 55%), linear-gradient(165deg, #4f46e5 0%, #2e2a85 100%)',
+  teal: 'radial-gradient(110% 90% at 88% -10%, #3fcbdc 0%, rgba(63,203,220,0) 55%), linear-gradient(165deg, #078da0 0%, #003f49 100%)'
+};
+const MAT = {
+  indigo: { bg: 'linear-gradient(145deg,#6d6af8 0%,#4f46e5 45%,#3730a3 100%)', fg: '#ffffff' },
+  teal: { bg: 'linear-gradient(145deg,#19b5c8 0%,#0697ab 40%,#006270 100%)', fg: '#ffffff' },
+  navy: { bg: 'linear-gradient(145deg,#3b3790 0%,#1e1b4b 100%)', fg: '#93dae7' },
+  white: { bg: 'linear-gradient(145deg,#ffffff 0%,#e9ecff 100%)', fg: '#4f46e5' }
+};
+const APPS = {
+  'customer-journey': { name: 'Customer journey', mat: 'white', path: 'M3 17c4 0 5-10 9-10s5 6 9 6M3 21h18M5 5h.01' },
+  'survey-manager': { name: 'Survey manager', mat: 'indigo', path: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M9 13h6M9 17h6' },
+  'task-manager': { name: 'Task manager', mat: 'teal', path: 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9' },
+  'advanced-todo': { name: 'Advanced Tasks Pro', mat: 'navy', path: 'M4 6h16M4 12h10M4 18h7M18 15l2 2 4-4' }
+};
+const KINDS = {
+  journey: { app: 'customer-journey', crumb: 'Municipal services', poster: 'navy', caption: 'Map the whole visitor journey', sub: 'From arrival to departure, on one screen' },
+  stages: { app: 'customer-journey', crumb: 'Stages', poster: 'teal', caption: 'Measure each stage on its own', sub: 'Satisfaction, loyalty and effort for each touchpoint' },
+  funnel: { app: 'customer-journey', crumb: 'Drop-off points', poster: 'indigo', caption: 'See where visitors drop off', sub: 'and the drop-off rate between each two stages' },
+  surveys: { app: 'survey-manager', crumb: 'All', poster: 'indigo', caption: 'All your surveys in one list', sub: 'Status, responses and progress at a glance' },
+  builder: { app: 'survey-manager', crumb: 'Visitor satisfaction', poster: 'navy', caption: 'Build questions with drag and drop', sub: 'Ready-made question types, Arabic first' },
+  tasks: { app: 'task-manager', crumb: 'Field team', poster: 'teal', caption: 'Tasks the whole team sees', sub: 'Each task has an owner and a due date' },
+  timer: { app: 'task-manager', crumb: 'Time tracking', poster: 'navy', caption: 'See where your team’s time goes', sub: 'A timer for each task, and a report for each week' },
+  kanban: { app: 'advanced-todo', crumb: 'Q4 board', poster: 'navy', caption: 'Distribute the work on a Kanban board', sub: 'Drag a task from one column to another' },
+  recurring: { app: 'advanced-todo', crumb: 'Recurring tasks', poster: 'indigo', caption: 'Tasks that repeat on their own', sub: 'Weekly rounds and monthly reports without copying' }
+};
+const AV = ['#4f46e5', '#0697ab', '#b45309', '#047857', '#7c3aed'];
+function avatar(letter, i, size) {
+  return 'width:' + size + 'cqw;height:' + size + 'cqw;border-radius:50%;background:' + AV[i % AV.length] + ';color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:' + (size * 0.5) + 'cqw;font-weight:700;flex:none';
+}
+function box(done) {
+  return 'width:1.7cqw;height:1.7cqw;border-radius:0.45cqw;flex:none;box-sizing:border-box;' +
+    (done ? 'background:var(--success);border:1px solid var(--success);box-shadow:inset 0 0 0 0.35cqw var(--success)' : 'border:1.5px solid var(--border-accented, #c4c8cf)');
+}
+
+class Component extends DCLogic {
+  renderVals() {
+    const mode = this.props.mode || 'light';
+    const kind = KINDS[this.props.kind] ? this.props.kind : 'journey';
+    const bare = this.props.bare === 'yes';
+    const k = KINDS[kind];
+    const app = APPS[k.app];
+    const mat = MAT[app.mat];
+    const is = (x) => kind === x;
+    return {
+      yes: true, no: false,
+      frame: tokenVars(mode === 'dark' ? DARK : LIGHT) + ';container-type:inline-size;position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;box-sizing:border-box;' +
+        "font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif;color:var(--text);background:" + (bare ? 'transparent' : POSTER[k.poster]),
+      hasCaption: !bare,
+      caption: k.caption, captionSub: k.sub,
+      win: 'position:absolute;inset-inline:' + (bare ? '0' : '6cqw') + ';top:' + (bare ? '0' : '17cqw') + ';bottom:-3cqw;display:flex;flex-direction:column;overflow:hidden;border-radius:1.4cqw;background:var(--bg);font-size:1.5cqw;line-height:1.45;' +
+        'box-shadow:0 2.4cqw 6cqw -2cqw rgba(6,8,32,0.6),0 0 0 1px rgba(255,255,255,' + (mode === 'dark' ? '0.08' : '0.18') + ')',
+      appIcon: 'width:2.6cqw;height:2.6cqw;border-radius:0.7cqw;background:' + mat.bg + ';display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 0 0 1px rgba(17,24,39,0.08)',
+      appGlyph: 'width:1.6cqw;height:1.6cqw;stroke:' + mat.fg,
+      appPath: app.path, appName: app.name, shotLabel: 'Screenshot from ' + app.name + ': ' + k.caption, crumb: k.crumb,
+
+      isJourney: is('journey'), isStages: is('stages'), isFunnel: is('funnel'), isSurveys: is('surveys'), isBuilder: is('builder'),
+      isTasks: is('tasks'), isTimer: is('timer'), isKanban: is('kanban'), isRecurring: is('recurring'),
+
+      metrics: [
+        { label: 'CSAT satisfaction', value: '78%', trend: '+4', trendColor: 'var(--success)' },
+        { label: 'Loyalty NPS', value: '+31', trend: '+6', trendColor: 'var(--success)' },
+        { label: 'CES effort', value: '2.4', trend: '-0.3', trendColor: 'var(--success)' }
+      ],
+      stageCols: ['Arrival', 'Waiting', 'Service', 'Departure'].map((n) => ({
+        name: n, style: 'flex:1;text-align:center;font-size:1.3cqw;font-weight:600;color:' + (n === 'Waiting' ? 'var(--error)' : 'var(--text-toned)')
+      })),
+      dots: [[87.5, 18, false], [62.5, 82, true], [37.5, 28, false], [12.5, 14, false]].map((p) => ({
+        style: 'position:absolute;left:' + p[0] + '%;top:' + p[1] + '%;width:1.5cqw;height:1.5cqw;transform:translate(-50%,-50%) rotate(45deg);box-sizing:border-box;border:0.35cqw solid var(--bg);' +
+          'background:' + (p[2] ? 'var(--error)' : 'var(--primary)') + ';box-shadow:0 0 0 1px ' + (p[2] ? 'var(--error)' : 'var(--primary)')
+      })),
+
+      stageRows: [
+        ['Arrival', 86, '+42', '1.8', false], ['Waiting', 54, '-12', '3.9', true], ['Service', 81, '+35', '2.1', false], ['Departure', 88, '+47', '1.6', false]
+      ].map((r) => ({
+        name: r[0], csat: r[1] + '%', nps: r[2], ces: r[3],
+        rowStyle: 'display:grid;grid-template-columns:1.1fr 2fr 0.8fr 0.8fr;align-items:center;gap:1.2cqw;padding:1.1cqw 1.4cqw;font-size:1.35cqw;border-block-end:1px solid var(--border-muted);' + (r[4] ? 'background:var(--error-soft)' : ''),
+        bar: 'width:' + r[1] + '%;background:' + (r[4] ? 'var(--error)' : 'var(--success)') + ';border-radius:99px',
+        valStyle: 'font-weight:600;text-align:start;color:' + (r[4] ? 'var(--error)' : 'var(--text-hi)')
+      })),
+
+      funnel: [['Started booking', '1,240', 100, ''], ['Completed booking', '980', 79, '−21%'], ['Arrived on time', '812', 65, '−17%'], ['Rated the service', '604', 49, '−26%']].map((f, i) => ({
+        label: f[0], count: f[1], drop: f[3],
+        dropStyle: f[3] ? 'margin-inline-start:auto;padding:0.15cqw 0.8cqw;border-radius:99px;font-size:1.15cqw;font-weight:600;' + (i === 3 ? 'background:var(--error-soft);color:var(--error)' : 'background:var(--warning-soft);color:var(--warning)') : 'display:none',
+        bar: 'display:block;height:2.6cqw;width:' + f[2] + '%;border-radius:0.6cqw;background:' + (i === 0 ? 'var(--primary)' : i === 3 ? 'var(--secondary)' : 'var(--primary)') + ';opacity:' + (1 - i * 0.16)
+      })),
+
+      surveys: [
+        ['Visitor satisfaction — Al Aziziyah municipality', 'active', '1,284', 72], ['Online booking service evaluation', 'active', '642', 48],
+        ['Field inspection rounds — November', 'draft', '0', 0], ['Exit interview — service center', 'closed', '2,310', 100], ['Commodity price monitoring — Week 44', 'active', '318', 31]
+      ].map((s) => ({
+        name: s[0], count: s[2],
+        status: { active: 'Active', draft: 'Draft', closed: 'Closed' }[s[1]],
+        chip: 'justify-self:start;padding:0.25cqw 0.9cqw;border-radius:99px;font-size:1.15cqw;font-weight:600;' +
+          { active: 'background:var(--success-soft);color:var(--success)', draft: 'background:var(--bg-elevated);color:var(--text-muted)', closed: 'background:var(--secondary-soft);color:var(--secondary)' }[s[1]],
+        bar: 'width:' + s[3] + '%;border-radius:99px;background:' + (s[1] === 'closed' ? 'var(--secondary)' : 'var(--primary)')
+      })),
+
+      qtypes: ['Multiple choice', 'Scale from 1 to 5', 'Short text', 'Hijri date', 'Location on the map'],
+      scale: [1, 2, 3, 4, 5].map((n) => ({
+        n: n, style: 'width:3.6cqw;height:3.6cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4cqw;font-weight:600;box-sizing:border-box;' +
+          (n === 4 ? 'background:var(--primary-solid);color:#ffffff' : 'border:1px solid var(--border);color:var(--text-toned);background:var(--bg)')
+      })),
+
+      tasks: [
+        ['Review Al Aziziyah survey responses', 'N', 'Today', false, 'today'], ['Prepare the Al Shawqiyah inspection round', 'S', 'Tomorrow', false, ''],
+        ['Send the weekly report to administration', 'A', 'Yesterday', true, ''], ['Update the health centers list', 'A', '2 days overdue', false, 'late'], ['Approve the transport survey questions', 'A', 'Sunday', true, '']
+      ].map((t, i) => ({
+        title: t[0], who: t[1], due: t[2],
+        box: box(t[3]),
+        titleStyle: 'flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' + (t[3] ? 'color:var(--text-muted);text-decoration:line-through' : 'color:var(--text-hi);font-weight:500'),
+        avatar: avatar(t[1], i, 2.4),
+        dueStyle: 'padding:0.25cqw 0.9cqw;border-radius:99px;font-size:1.15cqw;font-weight:600;' +
+          (t[4] === 'late' ? 'background:var(--error-soft);color:var(--error)' : t[4] === 'today' ? 'background:var(--primary-soft);color:var(--primary)' : 'background:var(--bg-elevated);color:var(--text-muted)')
+      })),
+
+      subtasks: [['Inventory the shops on the main street', true], ['Print inspection forms', true], ['Distribute teams across the grid squares', false]].map((s) => ({ title: s[0], box: box(s[1]) })),
+      teamTime: [['Noura', '14:30', 82], ['Saad', '11:05', 63], ['Abdullah', '9:40', 55], ['Albaraa', '6:15', 36]].map((t, i) => ({
+        name: t[0], hours: t[1], bar: 'width:' + t[2] + '%;border-radius:99px;background:' + AV[i % AV.length]
+      })),
+
+      columns: [
+        { name: 'To do', tone: 'var(--text-muted)', cards: [['Design the transport survey', 'High', 'err', 'N'], ['Inventory excavation sites', 'Medium', 'warn', 'S']] },
+        { name: 'In progress', tone: 'var(--primary)', cards: [['Al Shawqiyah inspection round', 'High', 'err', 'A'], ['Update the template library', 'Low', 'ok', 'A'], ['Train the new collectors', 'Medium', 'warn', 'N']] },
+        { name: 'Done', tone: 'var(--success)', cards: [['Q3 report', 'High', 'ok', 'A'], ['Approve the budget', 'Medium', 'ok', 'S']] }
+      ].map((c, ci) => ({
+        name: c.name, count: c.cards.length + (ci === 2 ? 4 : 0),
+        dot: 'width:0.9cqw;height:0.9cqw;transform:rotate(45deg);background:' + c.tone + ';flex:none',
+        cards: c.cards.map((cd, i) => ({
+          title: cd[0], prio: cd[1], who: cd[3],
+          flag: 'padding:0.15cqw 0.7cqw;border-radius:99px;font-weight:600;' +
+            (cd[2] === 'err' ? 'background:var(--error-soft);color:var(--error)' : cd[2] === 'warn' ? 'background:var(--warning-soft);color:var(--warning)' : 'background:var(--success-soft);color:var(--success)'),
+          avatar: avatar(cd[3], ci + i, 2)
+        }))
+      })),
+
+      week: [['Sun', 1, true], ['Mon', 2, false], ['Tue', 3, false], ['Wed', 4, true], ['Thu', 5, true], ['Fri', 6, false], ['Sat', 7, false]].map((d, i) => ({
+        name: d[0], n: d[1],
+        style: 'flex:1;display:flex;flex-direction:column;align-items:center;gap:0.2cqw;padding:0.8cqw 0;border-radius:1cqw;' +
+          (i === 1 ? 'background:var(--primary-solid);color:#ffffff' : d[2] ? 'background:var(--primary-soft);color:var(--primary)' : 'background:var(--bg);color:var(--text-muted);border:1px solid var(--border-muted)')
+      })),
+      recurring: [
+        ['Weekly inspection round', 'Every Sunday · Field team', 'Next Sunday'], ['Monthly satisfaction report', 'First of every Hijri month', '1 Jumada al-Thani'],
+        ['Commodity price review', 'Every Thursday', 'Thursday'], ['Submissions backup', 'Daily · 11 pm', 'Tonight']
+      ].map((r) => ({ title: r[0], when: r[1], next: r[2] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

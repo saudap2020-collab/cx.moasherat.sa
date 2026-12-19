@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Moasherat — Onboarding path</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@keyframes rdIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes rdHalo{0%{opacity:0.85;transform:scale(0.95)}100%{opacity:0;transform:scale(1.9)}}
+.rd-opt:focus-within{outline:2px solid var(--primary);outline-offset:2px}
+.rd-input:focus{outline:2px solid var(--primary);outline-offset:1px;border-color:var(--primary)}
+.rd-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.rd-move{transition:none!important;animation:none!important}}
+[style*="--hit"]::after{content:"";position:absolute;inset-block:min(0px,calc(50% - 22px));inset-inline:min(0px,calc(50% - 22px))}
+[data-theme="base"] a,[data-theme="base"] button,[data-theme="base"] input,[data-theme="base"] select,[data-theme="base"] textarea{transition:background-color .15s ease,color .15s ease,border-color .15s ease,box-shadow .2s ease,transform .15s ease,filter .15s ease}
+[data-theme="base"] button:not(:disabled):hover{filter:brightness(0.96)}
+[data-theme="base"] button:not(:disabled):active{transform:translateY(1px)}
+[data-theme="base"] a:focus-visible,[data-theme="base"] button:focus-visible,[data-theme="base"] [tabindex]:focus-visible{outline:2px solid #4f46e5 !important;outline-offset:2px}
+[data-theme="base"] input:focus,[data-theme="base"] textarea:focus,[data-theme="base"] select:focus{outline:none;border-color:#4f46e5 !important;box-shadow:0 0 0 3px rgba(79,70,229,.15) !important}
+[data-theme="base"] ::selection{background:rgba(79,70,229,.18)}
+[data-theme="base"] [data-lift]{transition:transform .2s ease,box-shadow .2s ease}
+[data-theme="base"] [data-lift]:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(17,24,39,.35)}
+[data-theme="base"] li:has([data-stretch]):hover{background:var(--frame-hover)}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</helmet>
+<div dir="ltr" lang="en" data-theme="base" style="{{shell}}">
+
+  
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <pattern id="msBand" width="48" height="72" patternUnits="userSpaceOnUse">
+        <rect width="48" height="72" style="fill:var(--sadu-ground)"></rect>
+        <rect width="48" height="8" style="fill:var(--sadu-a)"></rect>
+        <rect y="8" width="48" height="2" style="fill:var(--sadu-motif)"></rect>
+        <path d="M0 22 6 10 12 22ZM12 22 18 10 24 22ZM24 22 30 10 36 22ZM36 22 42 10 48 22Z" style="fill:var(--sadu-motif)"></path>
+        <rect y="22" width="48" height="2" style="fill:var(--sadu-thread)"></rect>
+        <path d="M12 26 22 36 12 46 2 36ZM36 26 46 36 36 46 26 36Z" style="fill:var(--sadu-motif)"></path>
+        <path d="M12 30.5 17.5 36 12 41.5 6.5 36ZM36 30.5 41.5 36 36 41.5 30.5 36Z" style="fill:var(--sadu-b)"></path>
+        <path d="M12 34 14 36 12 38 10 36ZM36 34 38 36 36 38 34 36Z" style="fill:var(--sadu-thread)"></path>
+        <path d="M24 33 26 36 24 39 22 36ZM0 33 2 36 0 39ZM48 33 48 39 46 36Z" style="fill:var(--sadu-a)"></path>
+        <rect y="48" width="48" height="2" style="fill:var(--sadu-thread)"></rect>
+        <path d="M0 50 12 50 6 62ZM12 50 24 50 18 62ZM24 50 36 50 30 62ZM36 50 48 50 42 62Z" style="fill:var(--sadu-motif)"></path>
+        <rect y="62" width="48" height="2" style="fill:var(--sadu-motif)"></rect>
+        <rect y="64" width="48" height="8" style="fill:var(--sadu-b)"></rect>
+      </pattern>
+      <pattern id="msMini" width="24" height="20" patternUnits="userSpaceOnUse">
+        <rect width="24" height="20" style="fill:var(--sadu-ground)"></rect>
+        <rect width="24" height="3" style="fill:var(--sadu-a)"></rect>
+        <path d="M0 15 6 5 12 15ZM12 15 18 5 24 15Z" style="fill:var(--sadu-motif)"></path>
+        <rect y="15" width="24" height="2" style="fill:var(--sadu-thread)"></rect>
+        <rect y="17" width="24" height="3" style="fill:var(--sadu-b)"></rect>
+      </pattern>
+      <linearGradient id="rdBeam" x1="1" y1="0" x2="0" y2="0">
+        <stop offset="0" style="stop-color:var(--art-lamp);stop-opacity:0.5"></stop>
+        <stop offset="1" style="stop-color:var(--art-lamp);stop-opacity:0"></stop>
+      </linearGradient>
+      <radialGradient id="rdGlow">
+        <stop offset="0" style="stop-color:var(--art-lamp);stop-opacity:0.75"></stop>
+        <stop offset="1" style="stop-color:var(--art-lamp);stop-opacity:0"></stop>
+      </radialGradient>
+    </defs>
+  </svg>
+  <header style="background-color:var(--hero-bg);background-image:linear-gradient(var(--hero-line) 1px,transparent 1px),linear-gradient(90deg,var(--hero-line) 1px,transparent 1px);background-size:32px 32px;color:var(--hero-text)">
+    <nav aria-label="Onboarding" style="max-width:1240px;margin:0 auto;padding-inline:clamp(20px,4vw,40px);min-height:72px;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap">
+      <img src="{{logoBase}}" alt="Moasherat" style="height:34px;width:auto;display:block">
+      <span style="font-size:13px;line-height:20px;color:var(--hero-muted)">· Account setup</span>
+      <a href="HomeEn.dc.html" style="margin-inline-start:auto;display:inline-flex;align-items:center;min-height:44px;padding-inline:16px;border-radius:8px;border:1px solid var(--hero-border);color:var(--hero-text);font-size:14px;line-height:22px;font-weight:500;text-decoration:none">Skip onboarding</a>
+    </nav>
+
+    <div style="position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(4px,2vw,20px) clamp(20px,4vw,40px) 0;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:12px">
+      <span style="display:inline-flex;align-items:center;gap:10px;font-size:13px;line-height:20px;font-weight:600;color:var(--hero-accent)"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1.2a5.8 5.8 0 1 1 0 11.6A5.8 5.8 0 0 1 7 1.2ZM7 4.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Z" fill="currentColor" fill-rule="evenodd"></path></svg>Your path to the first indicator</span>
+      <sc-if value="{{onRoad}}" hint-placeholder-val="{{yes}}">
+        <h1 style="margin:0;font-size:clamp(30px,4.2vw,54px);line-height:1.15;font-weight:700;color:var(--hero-text);text-wrap:balance">Four stops, <span style="color:var(--hero-accent)">then you arrive.</span></h1>
+      </sc-if>
+      <sc-if value="{{arrived}}" hint-placeholder-val="{{no}}">
+        <h1 style="margin:0;font-size:clamp(30px,4.2vw,54px);line-height:1.15;font-weight:700;color:var(--hero-text);text-wrap:balance">You’ve arrived. <span style="color:var(--hero-accent)">Your workspace is ready.</span></h1>
+      </sc-if>
+      <p style="margin:0;max-width:500px;font-size:16px;line-height:1.75;color:var(--hero-toned)">At each stop there are one or two questions, no more, and every answer can be changed later.</p>
+    </div>
+
+    <div aria-hidden="true" style="height:104px"></div>
+  </header>
+
+  <main style="max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 72px;box-sizing:border-box">
+    <p aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0">{{liveMsg}}</p>
+    <form onSubmit="{{submit}}" aria-label="Account setup" style="position:relative;z-index:2;max-width:800px;margin:-48px auto 0;background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-window);overflow:hidden">
+
+      
+      <div style="display:flex;align-items:center;gap:12px 16px;padding:14px 28px;border-block-end:1px solid var(--border-muted);flex-wrap:wrap">
+        <span aria-hidden="true" style="width:30px;height:30px;border-radius:50%;background:var(--primary-solid);display:flex;align-items:center;justify-content:center;flex:none;margin:5px">
+          <span style="transform:none;color:#ffffff;font-size:14px;line-height:20px;font-weight:700;display:flex">
+            <sc-if value="{{onRoad}}" hint-placeholder-val="{{yes}}">{{stopNum}}</sc-if>
+            <sc-if value="{{arrived}}" hint-placeholder-val="{{no}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></sc-if>
+          </span>
+        </span>
+        <div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column">
+          <span style="font-size:12px;line-height:18px;color:var(--text-muted)">{{meterTop}}</span>
+          <span style="font-size:16px;line-height:24px;font-weight:600;color:var(--text-hi)">{{stopName}}</span>
+        </div>
+        <ol aria-label="Onboarding stops" style="list-style:none;margin:0;padding:0;display:flex;align-items:center">
+          <sc-for list="{{dots}}" as="d" hint-placeholder-count="4">
+            <li style="display:flex"><button type="button" class="rd-btn" onClick="{{d.go}}" disabled="{{d.locked}}" aria-label="{{d.aria}}" aria-current="{{d.current}}" style="{{d.style}}"><span style="{{d.inner}}"></span></button></li>
+          </sc-for>
+        </ol>
+      </div>
+
+      <div style="padding:28px 28px 0">
+
+        
+        <section class="rd-move" aria-labelledby="rd-h1" style="{{panel1}}">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <h2 id="rd-h1" style="margin:0;font-size:22px;line-height:32px;font-weight:700;color:var(--text-hi)">Let’s start with your organization.</h2>
+            <p style="margin:0;font-size:14px;line-height:22px;color:var(--text-toned)">Just its name and field, and we’ll use them to choose your first templates and indicators.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;max-width:460px">
+            <label for="rd-org" style="font-size:14px;line-height:22px;font-weight:600;color:var(--text-hi)">Organization name</label>
+            <input id="rd-org" class="rd-input" type="text" placeholder="Holy Makkah Municipality" onInput="{{onOrg}}" style="width:100%;box-sizing:border-box;height:48px;padding-inline:14px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:16px">
+            <span style="font-size:12px;line-height:18px;color:var(--text-muted)">Shown in invitations and reports. Press <kbd dir="ltr" style="font-family:inherit;font-size:11px;padding:1px 6px;border-radius:4px;border:1px solid var(--border-accented);background:var(--bg-muted)">Enter</kbd> to continue.</span>
+          </div>
+          <fieldset style="margin:0;padding:0;border:none;min-width:0">
+            <legend style="padding:0;margin-bottom:10px;font-size:14px;line-height:22px;font-weight:600;color:var(--text-hi)">Field</legend>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <sc-for list="{{sectors}}" as="c" hint-placeholder-count="5">
+                <label class="rd-opt" style="{{c.style}}"><input type="radio" name="rd-sector" checked="{{c.on}}" onChange="{{c.pick}}" style="position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none">{{c.label}}</label>
+              </sc-for>
+            </div>
+          </fieldset>
+        </section>
+
+        
+        <section class="rd-move" aria-labelledby="rd-h2" style="{{panel2}}">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <h2 id="rd-h2" style="margin:0;font-size:22px;line-height:32px;font-weight:700;color:var(--text-hi)">What will you measure?</h2>
+            <p style="margin:0;font-size:14px;line-height:22px;color:var(--text-toned)">We picked what suits{{sectorName}}. Add or remove with a click.</p>
+          </div>
+          <fieldset style="margin:0;padding:0;border:none;min-width:0">
+            <legend style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Measurement areas</legend>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px">
+              <sc-for list="{{measures}}" as="m" hint-placeholder-count="4">
+                <label class="rd-opt" style="{{m.style}}">
+                  <input type="checkbox" checked="{{m.on}}" onChange="{{m.toggle}}" style="position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none">
+                  <span style="{{m.iconStyle}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg></span>
+                  <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+                    <span style="font-size:15px;line-height:24px;font-weight:600;color:var(--text-hi)">{{m.title}}</span>
+                    <span style="font-size:13px;line-height:20px;color:var(--text-toned)">{{m.desc}}</span>
+                  </span>
+                  <span aria-hidden="true" style="{{m.box}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="{{m.tick}}"><path d="M20 6 9 17l-5-5"></path></svg></span>
+                </label>
+              </sc-for>
+            </div>
+          </fieldset>
+        </section>
+
+        
+        <section class="rd-move" aria-labelledby="rd-h3" style="{{panel3}}">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <h2 id="rd-h3" style="margin:0;font-size:22px;line-height:32px;font-weight:700;color:var(--text-hi)">Who is joining you on the way?</h2>
+            <p style="margin:0;font-size:14px;line-height:22px;color:var(--text-toned)">Add the emails of the people who will work with you, or continue on your own and invite them later.</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label for="rd-invite" style="font-size:14px;line-height:22px;font-weight:600;color:var(--text-hi)">Team member emails</label>
+            <input id="rd-invite" class="rd-input" type="text" dir="ltr" placeholder="samir@organization.sa, noura@organization.sa" onInput="{{onInvite}}" style="width:100%;box-sizing:border-box;height:48px;padding-inline:14px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:16px">
+            <span style="font-size:12px;line-height:18px;color:var(--text-muted)">{{inviteHint}}</span>
+          </div>
+          <fieldset style="margin:0;padding:0;border:none;min-width:0">
+            <legend style="padding:0;margin-bottom:10px;font-size:14px;line-height:22px;font-weight:600;color:var(--text-hi)">Their role on the team</legend>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <sc-for list="{{roles}}" as="o" hint-placeholder-count="2">
+                <label class="rd-opt" style="{{o.style}}"><input type="radio" name="rd-role" checked="{{o.on}}" onChange="{{o.pick}}" style="position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none">{{o.label}}<span style="{{o.subStyle}}">{{o.desc}}</span></label>
+              </sc-for>
+            </div>
+          </fieldset>
+          <div style="background:var(--primary-soft);border-radius:12px;padding:12px 16px;display:flex;gap:10px;align-items:flex-start">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="stroke:var(--primary);flex:none;margin-top:3px"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M12 11v5"></path></svg>
+            <p style="margin:0;font-size:13px;line-height:20px;color:var(--text)">The free plan includes 3 members. Extra invitations aren’t sent until you upgrade.</p>
+          </div>
+        </section>
+
+        
+        <section class="rd-move" aria-labelledby="rd-h4" style="{{panel4}}">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <h2 id="rd-h4" style="margin:0;font-size:22px;line-height:32px;font-weight:700;color:var(--text-hi)">How do you start your first survey?</h2>
+            <p style="margin:0;font-size:14px;line-height:22px;color:var(--text-toned)">We picked the closest to what you’ll measure. It opens as a draft in the editor, and nothing is published yet.</p>
+          </div>
+          <fieldset style="margin:0;padding:0;border:none;min-width:0">
+            <legend style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">How to start</legend>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px">
+              <sc-for list="{{starts}}" as="o" hint-placeholder-count="5">
+                <label class="rd-opt" style="{{o.style}}">
+                  <input type="radio" name="rd-start" checked="{{o.on}}" onChange="{{o.pick}}" style="position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none">
+                  <span style="{{o.iconStyle}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.icon}}"></path></svg></span>
+                  <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+                    <span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                      <span style="font-size:15px;line-height:24px;font-weight:600;color:var(--text-hi)">{{o.title}}</span>
+                      <sc-if value="{{o.hasBadge}}" hint-placeholder-val="{{no}}"><span style="{{o.badgeStyle}}">{{o.badge}}</span></sc-if>
+                    </span>
+                    <span style="font-size:13px;line-height:20px;color:var(--text-toned)">{{o.desc}}</span>
+                  </span>
+                  <span aria-hidden="true" style="{{o.dot}}"></span>
+                </label>
+              </sc-for>
+            </div>
+          </fieldset>
+        </section>
+
+        
+        <section class="rd-move" aria-labelledby="rd-h5" style="{{panel5}}">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <h2 id="rd-h5" style="margin:0;font-size:22px;line-height:32px;font-weight:700;color:var(--text-hi)">{{arrivalTitle}}</h2>
+            <p style="margin:0;font-size:14px;line-height:22px;color:var(--text-toned)">This is what we set up from your answers. Edit any stop now, or later in settings.</p>
+          </div>
+          <dl style="margin:0;display:flex;flex-direction:column">
+            <sc-for list="{{summary}}" as="r" hint-placeholder-count="4">
+              <div style="{{r.wrap}}">
+                <dt style="flex:0 0 160px;display:flex;align-items:center;gap:12px;font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)"><span aria-hidden="true" style="width:20px;height:20px;border-radius:50%;background:var(--primary-soft);display:flex;align-items:center;justify-content:center;flex:none;margin:3px"><span style="transform:none;color:var(--primary);font-size:11px;line-height:16px;font-weight:700">{{r.n}}</span></span>{{r.k}}</dt>
+                <dd style="margin:0;flex:1 1 260px;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px">
+                  <span style="font-size:14px;line-height:22px;color:var(--text-toned)">{{r.v}}</span>
+                  <button type="button" class="rd-btn" onClick="{{r.edit}}" aria-label="{{r.aria}}" style="flex:none;display:inline-flex;align-items:center;min-height:44px;padding-inline:12px;border:none;border-radius:8px;background:transparent;color:var(--primary);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">Edit</button>
+                </dd>
+              </div>
+            </sc-for>
+          </dl>
+        </section>
+      </div>
+
+      <sc-if value="{{onRoad}}" hint-placeholder-val="{{yes}}">
+        <div style="display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding:16px 28px;margin-top:28px;background:var(--bg-muted);border-block-start:1px solid var(--border-muted)">
+          <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:20px;color:var(--text-muted)"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>{{reassurance}}</span>
+          <div style="margin-inline-start:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <sc-if value="{{canBack}}" hint-placeholder-val="{{no}}">
+              <button type="button" class="rd-btn" onClick="{{back}}" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding-inline:18px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer">Back</button>
+            </sc-if>
+            <button type="submit" class="rd-btn" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding-inline:26px;border-radius:10px;border:none;background:var(--primary-solid);color:#ffffff;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">{{nextLabel}}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </button>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{arrived}}" hint-placeholder-val="{{no}}">
+        <div style="display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;padding:16px 28px;margin-top:28px;background:var(--bg-muted);border-block-start:1px solid var(--border-muted)">
+          <span style="font-size:13px;line-height:20px;color:var(--text-muted)">The draft is saved, and nothing is published until you decide.</span>
+          <div style="margin-inline-start:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <a href="{{draftHref}}" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding-inline:18px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-size:15px;font-weight:500;text-decoration:none;box-sizing:border-box">{{draftLabel}}</a>
+            <a href="HomeEn.dc.html" style="display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding-inline:26px;border-radius:10px;background:var(--primary-solid);color:#ffffff;font-size:15px;font-weight:600;text-decoration:none;box-sizing:border-box">Enter the workspace
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+            </a>
+          </div>
+        </div>
+      </sc-if>
+    </form>
+  </main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":1280,"height":940}}'>
+const LOGO_WHITE = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+const LIGHT = {
+  canvas: '#f9fafb', bg: '#ffffff', bgMuted: '#f9fafb', bgElevated: '#f3f4f6',
+  border: '#e5e7eb', borderMuted: '#f3f4f6', borderAccented: '#d1d5db',
+  text: '#374151', textHi: '#111827', textToned: '#4b5563', textMuted: '#58606e',
+  primary: '#4f46e5', primarySolid: '#4f46e5', primarySoft: '#eaeeff', selectedBg: '#f5f6ff',
+  secondary: '#006270', secondarySoft: '#e9f1f3',
+  heroBg: '#f3f4f6', heroText: '#111827', heroToned: '#4b5563', heroMuted: '#58606e',
+  heroBorder: '#e5e7eb', heroAccent: '#4f46e5', heroRing: 'rgba(255,255,255,0.22)', heroLine: 'transparent',
+  saduGround: '#1e1b4b', saduMotif: '#ffffff', saduA: '#4f46e5', saduB: '#0697ab', saduThread: '#c53630',
+  artDune: '#23245e', artBack: '#312e81', artWall: '#3730a3', artTrim: '#4338ca',
+  artHole: '#1e1b4b', artLamp: '#fbbf24', artMoon: '#e0e7ff', artStar: '#ffffff', artGround: '#14123a',
+  road: '#2b2873', roadEdge: 'rgba(255,255,255,0.2)', lane: 'rgba(255,255,255,0.5)',
+  car: '#f5f6ff', carGlass: '#1e1b4b', signBoard: '#006270',
+  shadowWindow: '0 40px 80px -24px rgba(17,24,39,0.45)'
+};
+const DARK = {
+  canvas: '#0f0f12', bg: '#16171a', bgMuted: '#1b1c1f', bgElevated: '#222326',
+  border: '#27272b', borderMuted: '#1e1f22', borderAccented: '#393a3f',
+  text: '#dddee1', textHi: '#f4f5f7', textToned: '#c3c4c8', textMuted: '#a0a1a7',
+  primary: '#818cf8', primarySolid: '#4f46e5', primarySoft: '#212330', selectedBg: '#1b1d25',
+  secondary: '#66c6d8', secondarySoft: '#1e292d',
+  heroBg: '#121316', heroText: '#f4f5f7', heroToned: '#c3c4c8', heroMuted: '#a0a1a7',
+  heroBorder: '#27272b', heroAccent: '#818cf8', heroRing: 'rgba(255,255,255,0.14)', heroLine: 'transparent',
+  saduGround: '#16171a', saduMotif: '#e0e7ff', saduA: '#6366f1', saduB: '#37b0c4', saduThread: '#ec5c51',
+  artDune: '#181a2b', artBack: '#1f2135', artWall: '#292c48', artTrim: '#363a60',
+  artHole: '#121320', artLamp: '#e9a23b', artMoon: '#c7d2fe', artStar: '#e0e7ff', artGround: '#0a0b14',
+  road: '#1f2133', roadEdge: 'rgba(255,255,255,0.12)', lane: 'rgba(255,255,255,0.32)',
+  car: '#dfe3f5', carGlass: '#121320', signBoard: '#0d5964',
+  shadowWindow: '0 40px 80px -24px rgba(0,0,0,0.7)'
+};
+function tokenVars(t) {
+  return Object.keys(t)
+    .map((k) => '--' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()) + ':' + t[k])
+    .join(';');
+}
+
+const STOPS = ['Organization', 'Measurement areas', 'Team', 'First survey'];
+const NUMS = ['1', '2', '3', '4'];
+const REMAIN = ['Last stop', 'One stop left', 'Two stops left', '3 stops left'];
+const REASSURE = [
+  'Nothing is published yet.',
+  'You can change this later in settings.',
+  'Invitations are sent after onboarding finishes.',
+  'Creates a draft. Nothing is published yet.'
+];
+const SECTORS = [
+  { id: 'me', label: 'Monitoring and evaluation', measures: ['field', 'me'] },
+  { id: 'health', label: 'Health', measures: ['field', 'sat'] },
+  { id: 'edu', label: 'Education', measures: ['sat', 'acad'] },
+  { id: 'gov', label: 'Government', measures: ['sat', 'me'] },
+  { id: 'market', label: 'Market research', measures: ['sat', 'field'] }
+];
+const MEASURES = [
+  { id: 'field', title: 'Field surveys', desc: 'Home and field visits, with or without a connection.', icon: 'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z' },
+  { id: 'sat', title: 'Customer satisfaction', desc: 'Exit interviews, service evaluation and follow-up.', icon: 'M21 12a9 9 0 1 1-9-9M9 11l3 3 8-8' },
+  { id: 'me', title: 'Monitoring and evaluation indicators', desc: 'Program tracking with targets and baselines.', icon: 'M3 3v18h18M7 15v3M12 10v8M17 6v12' },
+  { id: 'acad', title: 'Academic research', desc: 'Structured studies with consent forms and export.', icon: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z' }
+];
+const ROLES = [
+  { id: 'editor', label: 'Editor', desc: 'Builds surveys' },
+  { id: 'collector', label: 'Field collector', desc: 'Uses the field app' }
+];
+const TPL = {
+  baseline: { title: 'Household baseline', desc: 'Demographics, assets and services — 32 questions.', icon: 'M3 10.5 12 3l9 7.5M5 9.5V21h14V9.5M10 21v-6h4v6' },
+  service: { title: 'Service evaluation', desc: 'A short exit interview with a satisfaction scale.', icon: 'M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2ZM18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1' }
+};
+const OTHER_STARTS = [
+  { id: 'ask', title: 'Ask Moasherat builds it for you', desc: 'Photograph your paper form or describe what you want, and the questions are built.', badge: 'Standard plan', icon: 'M3 8.5A2.5 2.5 0 0 1 5.5 6H7l2-3h6l2 3h1.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5ZM15.5 13a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Z' },
+  { id: 'blank', title: 'Blank survey', desc: 'All question types are ready in the editor.', icon: 'M12 5v14M5 12h14' },
+  { id: 'import', title: 'Import from KoBo / ODK', desc: 'An XLSForm form with its logic as is.', icon: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3' }
+];
+
+// The road: a gentle polyline from the start (off-canvas right) to the city (left).
+const RP = [[1500, 312], [1340, 306], [1130, 296], [905, 306], [680, 292], [455, 302], [215, 296], [-60, 302]];
+const STOP_X = [1340, 1130, 905, 680, 455, 215];
+const LAMP_X = [1398, 1236, 1016, 790, 566, 352, 96];
+const LAMP_KEYS = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
+const SIGN_KEYS = ['a', 'b', 'c', 'd'];
+const SCENE = (function buildScene() {
+  const r = (n) => Math.round(n * 10) / 10;
+  const roadY = (x) => {
+    for (let i = 0; i < RP.length - 1; i++) {
+      const a = RP[i], b = RP[i + 1];
+      if (x <= a[0] && x >= b[0]) return a[1] + (b[1] - a[1]) * (a[0] - x) / (a[0] - b[0]);
+    }
+    return RP[RP.length - 1][1];
+  };
+  const ang = (i) => Math.atan((RP[i + 1][1] - RP[i][1]) / (RP[i + 1][0] - RP[i][0])) * 180 / Math.PI;
+  const len = [0];
+  for (let i = 1; i < RP.length; i++) len.push(len[i - 1] + Math.hypot(RP[i][0] - RP[i - 1][0], RP[i][1] - RP[i - 1][1]));
+  const poses = STOP_X.map((x, k) => ({ x: x, y: r(RP[k + 1][1] + 5), a: r((ang(k) + ang(k + 1)) / 2), s: r(len[k + 1]) }));
+  const road = {
+    d: 'M' + RP.map((p) => p[0] + ' ' + p[1]).join('L'),
+    total: Math.ceil(len[len.length - 1]),
+    poles: '', posts: '', gantry: ''
+  };
+  const rect = (x, y, w, h) => 'M' + r(x) + ' ' + r(y) + 'h' + r(w) + 'v' + r(h) + 'h' + r(-w) + 'Z';
+  const triUp = (x, b, w, h) => 'M' + r(x) + ' ' + r(b) + 'L' + r(x + w / 2) + ' ' + r(b - h) + 'L' + r(x + w) + ' ' + r(b) + 'Z';
+  const tris = (x0, x1, b, w, h, gap) => {
+    const out = [];
+    const n = Math.max(0, Math.floor((x1 - x0 + gap) / (w + gap)));
+    let x = x0 + (x1 - x0 - (n * w + (n - 1) * gap)) / 2;
+    for (let i = 0; i < n; i++) { out.push(triUp(x, b, w, h)); x += w + gap; }
+    return out;
+  };
+
+  const lamps = {};
+  LAMP_X.forEach((x, i) => {
+    const y0 = roadY(x) - 13;
+    road.poles += 'M' + x + ' ' + r(y0) + 'V' + r(y0 - 70) + 'Q' + x + ' ' + r(y0 - 76) + ' ' + (x - 6) + ' ' + r(y0 - 76) + 'H' + (x - 12);
+    lamps[LAMP_KEYS[i]] = {
+      x: x,
+      head: 'M' + (x - 21) + ' ' + r(y0 - 78) + 'h10v3.6h-10Z',
+      gx: x - 16, gy: r(y0 - 73),
+      cone: 'M' + (x - 19) + ' ' + r(y0 - 74) + 'L' + (x - 46) + ' ' + r(y0 + 25) + 'L' + (x + 12) + ' ' + r(y0 + 25) + 'Z'
+    };
+  });
+
+  const signs = {};
+  SIGN_KEYS.forEach((key, i) => {
+    const x = STOP_X[i + 1] - 48;
+    const y0 = roadY(x) - 13, cy = r(y0 - 76);
+    road.posts += 'M' + (x - 1.5) + ' ' + r(y0) + 'h3v-60h-3Z';
+    const dia = (h) => 'M' + x + ' ' + r(cy - h) + 'L' + r(x + h) + ' ' + cy + 'L' + x + ' ' + r(cy + h) + 'L' + r(x - h) + ' ' + cy + 'Z';
+    signs[key] = { x: x, ny: r(cy + 5), ly: r(cy - 26), plate: dia(17), halo: dia(17), check: 'M' + (x - 6) + ' ' + cy + 'l4 4 8-8' };
+  });
+  const gy = roadY(304) - 13;
+  road.gantry = 'M302 ' + r(gy) + 'V166h4V' + r(gy) + 'Z' + 'M132 166h174v4H132Z' + 'M160 170h2v8h-2ZM268 170h2v8h-2Z';
+
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const A = { towerFar: '', towerNear: '', towerTrim: '', winDim: '', winLit: '', winArrive: '', hBack: '', hWall: '', hTrim: '', hHole: '', hLamp: '', hLampDim: '', palm: '', fronds: '', stars: '', starsDim: '', sparkles: '' };
+  const BASE = 300;
+
+  // The modern city at the destination
+  [[6, 40, 170, 0], [40, 30, 144, 1], [76, 52, 102, 0, 'najdi'], [132, 34, 180, 1], [170, 48, 128, 0, 'slant'],
+   [222, 30, 190, 1], [256, 44, 152, 0], [304, 34, 198, 1], [342, 42, 214, 0]].forEach((tw) => {
+    const x = tw[0], w = tw[1], top = tw[2], near = tw[3] === 1;
+    const body = rect(x, top, w, BASE - top);
+    if (near) A.towerNear += body; else A.towerFar += body;
+    if (tw[4] === 'najdi') A.towerFar += tris(x + 2, x + w - 2, top, 8, 10, 3).join('') + rect(x + w / 2 - 1, top - 34, 2, 34);
+    if (tw[4] === 'slant') A.towerFar += 'M' + x + ' ' + top + 'L' + (x + w) + ' ' + (top - 20) + 'L' + (x + w) + ' ' + top + 'Z';
+    A.towerTrim += rect(x, top, w, 2);
+    for (let wy = top + 10; wy < BASE - 24; wy += 10) {
+      for (let wx = x + 5; wx + 3 <= x + w - 4; wx += 7) {
+        const p = rect(wx, wy, 3, 4.5);
+        const v = rnd();
+        if (v < 0.16) A.winLit += p; else if (v < 0.5) A.winArrive += p; else A.winDim += p;
+      }
+    }
+  });
+
+  // At-Turaif at the start of the road
+  const vents = (list, every) => list.forEach((tr, i) => { if (i % every === 1) A.hLamp += tr; else A.hHole += tr; });
+  const backHouse = (x, w, top) => { A.hBack += rect(x, top, w, BASE - top) + tris(x + 2, x + w - 2, top, 7, 7, 3).join(''); };
+  const house = (x, w, top, wins, door) => {
+    A.hWall += rect(x, top, w, BASE - top) + tris(x + 2, x + w - 2, top, 8, 8, 3).join('');
+    A.hTrim += rect(x, top, w, 2);
+    vents(tris(x + 9, x + w - 9, top + 15, 6, 6, 6), 3);
+    wins.forEach((wx, i) => { const p = rect(x + wx, top + 26, 6, 9); if (i % 2 === 0) A.hLamp += p; else A.hLampDim += p; });
+    if (door != null) { A.hHole += rect(x + door, BASE - 26, 12, 26); A.hLampDim += triUp(x + door + 2, BASE - 30, 8, 6); }
+  };
+  const tower = (x, wb, wt, top) => {
+    const inset = (wb - wt) / 2;
+    A.hWall += 'M' + x + ' ' + BASE + 'L' + r(x + inset) + ' ' + top + 'L' + r(x + wb - inset) + ' ' + top + 'L' + (x + wb) + ' ' + BASE + 'Z' + tris(x + inset, x + wb - inset, top, 7, 9, 2).join('');
+    A.hTrim += rect(x + inset, top, wt, 2);
+    vents(tris(x + inset + 3, x + wb - inset - 3, top + 16, 6, 6, 4), 2);
+    [0.4, 0.68].forEach((f, i) => { const p = rect(x + wb / 2 - 2, top + (BASE - top) * f, 4, 12); if (i === 0) A.hLamp += p; else A.hHole += p; });
+  };
+  const palm = (x, h, lean) => {
+    const b = BASE - 4, tx = x + lean, ty = b - h;
+    A.palm += 'M' + x + ' ' + b + 'Q' + r(x + lean * 0.2) + ' ' + r(b - h * 0.55) + ' ' + r(tx) + ' ' + r(ty);
+    [[-26, 10], [-20, -3], [-11, -11], [1, -14], [12, -10], [22, -2], [26, 11], [-15, 16], [16, 16]].forEach((f) => {
+      A.fronds += 'M' + r(tx) + ' ' + r(ty) + 'q' + r(f[0] * 0.5) + ' ' + r(Math.min(f[1], 0) - 8) + ' ' + f[0] + ' ' + f[1];
+    });
+  };
+  backHouse(1004, 66, 262); backHouse(1150, 72, 258); backHouse(1360, 80, 262);
+  house(1036, 118, 250, [16, 54, 92], 62);
+  tower(1166, 44, 30, 212);
+  house(1222, 104, 256, [18, 72], 42);
+  house(1316, 66, 246, [26], null);
+  house(1376, 64, 254, [14, 42], null);
+  palm(1212, 56, -5); palm(1432, 64, -4);
+  palm(712, 58, 5); palm(736, 70, -6); palm(950, 60, 4);
+
+  for (let i = 0; i < 80; i++) {
+    const sx = rnd() * 1440, sy = 6 + rnd() * 200, rr = 0.6 + rnd() * 1.0, bright = rnd() > 0.6;
+    if (Math.hypot(sx - 560, sy - 92) < 64) continue;
+    const c = 'M' + r(sx - rr) + ' ' + r(sy) + 'a' + r(rr) + ' ' + r(rr) + ' 0 1 0 ' + r(2 * rr) + ' 0a' + r(rr) + ' ' + r(rr) + ' 0 1 0 ' + r(-2 * rr) + ' 0Z';
+    if (bright) A.stars += c; else A.starsDim += c;
+  }
+  [[214, 40], [470, 150], [742, 64], [905, 34], [1120, 120], [36, 70]].forEach((p) => {
+    const x = p[0], y = p[1];
+    A.sparkles += 'M' + x + ' ' + (y - 5) + 'L' + (x + 1.2) + ' ' + (y - 1.2) + 'L' + (x + 5) + ' ' + y + 'L' + (x + 1.2) + ' ' + (y + 1.2) +
+      'L' + x + ' ' + (y + 5) + 'L' + (x - 1.2) + ' ' + (y + 1.2) + 'L' + (x - 5) + ' ' + y + 'L' + (x - 1.2) + ' ' + (y - 1.2) + 'Z';
+  });
+  return { poses: poses, road: road, lamps: lamps, signs: signs, art: A };
+})();
+
+// Inverse of easeInOutCubic: when (0–1 of the trip) the car reaches a given fraction of the distance.
+const tAt = (f) => (f < 0.5 ? Math.cbrt(f / 4) : 1 - Math.cbrt(2 * (1 - f)) / 2);
+const EASE = 'cubic-bezier(.65,0,.35,1)';
+const HIDE = 'display:none';
+const PANEL = 'display:flex;flex-direction:column;gap:22px;animation:rdIn .45s ease both';
+const PILL = 'position:relative;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:18px;border-radius:999px;font-size:14px;line-height:22px;cursor:pointer;box-sizing:border-box;transition:background-color .2s,border-color .2s,color .2s;';
+const PILL_ON = PILL + 'border:1px solid var(--primary);background:var(--primary-soft);color:var(--primary);font-weight:600;';
+const PILL_OFF = PILL + 'border:1px solid var(--border-accented);background:var(--bg);color:var(--text);font-weight:500;';
+const TILE = 'position:relative;display:flex;align-items:flex-start;gap:14px;padding:16px;border-radius:12px;cursor:pointer;box-sizing:border-box;min-width:0;transition:background-color .2s,border-color .2s,box-shadow .2s;';
+const TILE_ON = TILE + 'background:var(--selected-bg);border:1px solid var(--primary);box-shadow:0 0 0 1px var(--primary);';
+const TILE_OFF = TILE + 'background:var(--bg);border:1px solid var(--border);';
+const ICON = 'width:36px;height:36px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;';
+const ICON_ON = ICON + 'background:var(--primary-soft);color:var(--primary);';
+const ICON_OFF = ICON + 'background:var(--bg-elevated);color:var(--text-toned);';
+const BOX = 'width:22px;height:22px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin-top:7px;';
+const BOX_ON = BOX + 'background:var(--primary-solid);color:#ffffff;';
+const BOX_OFF = BOX + 'border:1.5px solid var(--border-accented);background:var(--bg);';
+const DOT = 'width:20px;height:20px;border-radius:50%;flex:none;box-sizing:border-box;margin-top:8px;';
+const DOT_ON = DOT + 'border:6px solid var(--primary-solid);background:var(--bg);';
+const DOT_OFF = DOT + 'border:1.5px solid var(--border-accented);background:var(--bg);';
+const BADGE_REC = 'font-size:11px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary);';
+const BADGE_PLAN = 'font-size:11px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--secondary-soft);color:var(--secondary);';
+const NAV_BTN = 'width:34px;height:44px;display:flex;align-items:center;justify-content:center;border:none;background:transparent;padding:0;font-family:inherit;';
+const NAV_DONE = 'width:11px;height:11px;border-radius:50%;background:var(--primary-solid);display:block';
+const NAV_CUR = 'width:14px;height:14px;border-radius:50%;border:2px solid var(--primary-solid);background:var(--primary-soft);box-sizing:border-box;display:block';
+const NAV_NEXT = 'width:11px;height:11px;border-radius:50%;border:1.5px solid var(--border-accented);box-sizing:border-box;display:block';
+const countInvites = (n) => (n === 1 ? 'One invitation' : n === 2 ? 'Two invitations' : n <= 10 ? n + ' invitations' : n + ' invitation');
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { step: 1, prev: 0, rolled: false, org: '', sector: 'me', measures: ['field', 'me'], touched: false, invites: 0, role: 'editor', start: 'rec' };
+  }
+  componentDidMount() {
+    this.rollTimer = setTimeout(() => this.setState({ rolled: true }), 450);
+  }
+  componentWillUnmount() {
+    clearTimeout(this.rollTimer);
+  }
+  go(n) {
+    if (n === this.state.step && this.state.rolled) return;
+    this.setState({ prev: this.state.rolled ? this.state.step : 0, step: n, rolled: true });
+  }
+  renderVals() {
+    const v = this.__webVals();
+    const sm = this.state && this.state.mode;
+    const dark = (sm === 'dark' || sm === 'light' ? sm : this.props.mode) === 'dark';
+    v.logoBase = dark ? 'assets/d1f6c5227d268f83dab621e98cb5f539.svg' : 'assets/4e623b9718c7a74868b4879d43d1a7f8.svg';
+    v.shotMode = dark ? 'dark' : 'light';
+    return v;
+  }
+  __webVals() {
+    const mode = this.props.mode === 'dark' ? 'dark' : 'light';
+    const s = this.state;
+    const step = s.step;
+    const onRoad = step < 5;
+
+    // Where the car is, where it came from, and how long the drive takes.
+    const ci = s.rolled ? step : 0;
+    const pi = s.rolled ? s.prev : 0;
+    const pose = SCENE.poses[ci], from = SCENE.poses[pi];
+    const hops = Math.abs(ci - pi);
+    const dur = Math.round((1.1 + 0.45 * Math.max(1, hops)) * 100) / 100;
+    const span = from.x - pose.x;
+    const at = (x) => {
+      if (!span) return 0;
+      const f = Math.max(0, Math.min(1, (from.x - x) / span));
+      return Math.round(tAt(f) * dur * 100) / 100;
+    };
+    const litAt = (idx, x) => idx === 5 || x >= SCENE.poses[idx].x - 4;
+
+    const lamps = {};
+    LAMP_KEYS.forEach((k) => {
+      const L = SCENE.lamps[k];
+      const on = litAt(ci, L.x);
+      const delay = on !== litAt(pi, L.x) ? at(L.x) : 0;
+      const tr = ';transition:opacity .5s ease ' + delay + 's';
+      lamps[k] = {
+        head: L.head, cone: L.cone, gx: L.gx, gy: L.gy,
+        headStyle: 'fill:' + (on ? 'var(--art-lamp)' : 'var(--art-trim)') + ';transition:fill .3s ease ' + delay + 's',
+        glowStyle: 'opacity:' + (on ? 1 : 0) + tr,
+        coneStyle: 'fill:var(--art-lamp);opacity:' + (on ? 0.13 : 0) + tr
+      };
+    });
+
+    const sd = Math.round(dur * 0.85 * 100) / 100;
+    const signs = {};
+    SIGN_KEYS.forEach((k, i) => {
+      const n = i + 1, S = SCENE.signs[k];
+      const done = n < step, cur = n === step;
+      const tr = ';transition:fill .4s ease ' + sd + 's,stroke .4s ease ' + sd + 's';
+      signs[k] = {
+        x: S.x, ny: S.ny, ly: S.ly, plate: S.plate, halo: S.halo, check: S.check,
+        plateStyle: (done ? 'fill:var(--primary-solid);stroke:var(--hero-ring)' : cur ? 'fill:var(--hero-accent);stroke:#ffffff' : 'fill:var(--hero-bg);stroke:var(--hero-border)') + tr,
+        numStyle: done ? 'display:none' : 'font-family:inherit;font-size:14px;font-weight:700;fill:' + (cur ? 'var(--hero-bg)' : 'var(--hero-muted)'),
+        checkStyle: done ? 'stroke:#ffffff' : 'display:none',
+        labelStyle: 'font-family:inherit;font-size:13px;' + (cur ? 'font-weight:600;fill:var(--hero-text)' : 'font-weight:500;fill:var(--hero-muted)'),
+        haloStyle: cur ? 'stroke:var(--hero-accent);transform-box:fill-box;transform-origin:center;opacity:0;animation:rdHalo 2.2s ease-out ' + sd + 's infinite' : 'display:none'
+      };
+    });
+
+    const T = SCENE.road.total;
+    const dash = ';stroke-dasharray:' + T + ' ' + T + ';stroke-dashoffset:' + Math.round((T - pose.s) * 10) / 10 + ';transition:stroke-dashoffset ' + dur + 's ' + EASE;
+    const arriving = ci === 5;
+    const arriveDelay = arriving && pi !== 5 ? Math.round(dur * 0.9 * 100) / 100 : 0;
+
+    // Answers, with smart defaults carried from one stop to the next.
+    const sector = SECTORS.find((x) => x.id === s.sector) || SECTORS[0];
+    const picked = MEASURES.filter((m) => s.measures.indexOf(m.id) > -1);
+    const has = (id) => s.measures.indexOf(id) > -1;
+    const recKey = has('field') || has('me') || has('acad') || !s.measures.length ? 'baseline' : 'service';
+    const altKey = recKey === 'baseline' ? 'service' : 'baseline';
+    const startList = [
+      Object.assign({ id: 'rec', badge: 'Recommended', full: true }, TPL[recKey]),
+      Object.assign({ id: 'alt' }, TPL[altKey])
+    ].concat(OTHER_STARTS);
+    const chosen = startList.find((o) => o.id === s.start) || startList[0];
+    const role = ROLES.find((x) => x.id === s.role) || ROLES[0];
+    const summary = [
+      { k: STOPS[0], v: (s.org || 'No name yet') + ' · ' + sector.label },
+      { k: STOPS[1], v: picked.length ? picked.map((m) => m.title).join(', ') : 'Not set yet' },
+      { k: STOPS[2], v: s.invites ? countInvites(s.invites) + ' · ' + role.label : 'You’ll invite them later' },
+      { k: STOPS[3], v: chosen.title }
+    ].map((row, i) => ({
+      n: NUMS[i], k: row.k, v: row.v, aria: 'Edit ' + row.k,
+      wrap: 'display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;padding:10px 0;' + (i > 0 ? 'border-block-start:1px solid var(--border-muted);' : ''),
+      edit: () => this.go(i + 1)
+    }));
+
+    return {
+      shell: tokenVars(mode === 'dark' ? DARK : LIGHT) +
+        ";background:var(--canvas);color:var(--text);font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:22px;min-height:1240px;position:relative",
+      logoWhite: LOGO_WHITE,
+      art: SCENE.art,
+      road: SCENE.road,
+      lamps: lamps,
+      signs: signs,
+      yes: true,
+      no: false,
+      onRoad: onRoad,
+      arrived: !onRoad,
+      sceneLabel: ci === 0
+        ? 'Onboarding path: your car sets off from At-Turaif toward the first stop'
+        : onRoad
+          ? 'Onboarding path: you are at the stop ' + step + ' of 4, ' + STOPS[step - 1] + ', and the city is at the end of the road'
+          : 'Onboarding path: you’ve reached the workspace and the city lit up',
+      carStyle: 'transform:translate(' + pose.x + 'px,' + pose.y + 'px) rotate(' + pose.a + 'deg);transition:transform ' + dur + 's ' + EASE,
+      trail: 'stroke:var(--hero-accent)' + dash,
+      trailGlow: 'stroke:var(--hero-accent);opacity:0.22' + dash,
+      cityStyle: 'fill:var(--art-lamp);opacity:' + (arriving ? 0.85 : 0) + ';transition:opacity 1.2s ease ' + arriveDelay + 's',
+      gantryGlow: 'fill:var(--hero-accent);opacity:' + (arriving ? 0.3 : 0) + ';transition:opacity .8s ease ' + arriveDelay + 's',
+      liveMsg: onRoad ? 'Stop ' + step + ' of 4: ' + STOPS[step - 1] : 'You’ve arrived. Your workspace is ready.',
+      stopNum: onRoad ? NUMS[step - 1] : '',
+      meterTop: onRoad ? 'Stop ' + step + ' of 4 · ' + REMAIN[4 - step] : 'End of the road',
+      stopName: onRoad ? STOPS[step - 1] : 'Workspace',
+      dots: STOPS.map((label, i) => {
+        const n = i + 1, done = n < step, cur = n === step;
+        return {
+          locked: !done,
+          aria: 'Stop ' + n + ': ' + label + (done ? ' — completed, go back to it' : cur ? ' — you are here' : ' — not reached yet'),
+          current: cur ? 'step' : 'false',
+          style: NAV_BTN + (done ? 'cursor:pointer;' : 'cursor:default;'),
+          inner: done ? NAV_DONE : cur ? NAV_CUR : NAV_NEXT,
+          go: () => this.go(n)
+        };
+      }),
+      panel1: step === 1 ? PANEL : HIDE,
+      panel2: step === 2 ? PANEL : HIDE,
+      panel3: step === 3 ? PANEL : HIDE,
+      panel4: step === 4 ? PANEL : HIDE,
+      panel5: step === 5 ? PANEL : HIDE,
+      onOrg: (e) => this.setState({ org: ((e && e.target && e.target.value) || '').trim() }),
+      sectors: SECTORS.map((c) => ({
+        label: c.label, on: c.id === s.sector, style: c.id === s.sector ? PILL_ON : PILL_OFF,
+        pick: () => this.setState({ sector: c.id, measures: this.state.touched ? this.state.measures : c.measures.slice() })
+      })),
+      sectorName: sector.label,
+      measures: MEASURES.map((m) => {
+        const on = has(m.id);
+        return {
+          title: m.title, desc: m.desc, icon: m.icon, on: on,
+          style: on ? TILE_ON : TILE_OFF, iconStyle: on ? ICON_ON : ICON_OFF, box: on ? BOX_ON : BOX_OFF,
+          tick: on ? 'display:block' : 'display:none',
+          toggle: () => {
+            const cur = this.state.measures;
+            this.setState({ touched: true, measures: cur.indexOf(m.id) > -1 ? cur.filter((x) => x !== m.id) : cur.concat([m.id]) });
+          }
+        };
+      }),
+      onInvite: (e) => {
+        const v = (e && e.target && e.target.value) || '';
+        const n = v.split(/[\s,;]+/).filter((x) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(x)).length;
+        if (n !== this.state.invites) this.setState({ invites: n });
+      },
+      inviteHint: s.invites === 0
+        ? 'Separate the addresses with commas, or leave it empty to invite them later.'
+        : (s.invites === 1 ? 'One invitation ready' : s.invites === 2 ? 'Two invitations ready' : countInvites(s.invites) + ' ready') +
+          ' — ' + (s.invites > 3 ? 'The first 3 are sent after onboarding, and the rest after you upgrade.' : 'Sent after onboarding finishes.'),
+      roles: ROLES.map((o) => ({
+        label: o.label, desc: o.desc, on: o.id === s.role, style: o.id === s.role ? PILL_ON : PILL_OFF,
+        subStyle: 'font-size:12px;line-height:18px;font-weight:400;color:' + (o.id === s.role ? 'var(--primary)' : 'var(--text-muted)'),
+        pick: () => this.setState({ role: o.id })
+      })),
+      starts: startList.map((o) => {
+        const on = o.id === chosen.id;
+        return {
+          title: o.title, desc: o.desc, icon: o.icon, badge: o.badge || '', hasBadge: !!o.badge,
+          badgeStyle: o.id === 'rec' ? BADGE_REC : BADGE_PLAN, on: on,
+          style: (on ? TILE_ON : TILE_OFF) + (o.full ? 'grid-column:1/-1;' : ''),
+          iconStyle: on ? ICON_ON : ICON_OFF, dot: on ? DOT_ON : DOT_OFF,
+          pick: () => this.setState({ start: o.id })
+        };
+      }),
+      arrivalTitle: s.org ? 'The workspace' + s.org + 'is ready.' : 'Everything is in its place.',
+      summary: summary,
+      draftHref: chosen.id === 'ask' ? 'ChatStartEn.dc.html' : 'SurveyCreateEn.dc.html',
+      draftLabel: chosen.id === 'ask' ? 'Open Ask Moasherat' : chosen.id === 'import' ? 'Import the form in the editor' : 'Open the draft in the editor',
+      reassurance: onRoad ? REASSURE[step - 1] : '',
+      canBack: onRoad && step > 1,
+      nextLabel: step < 4 ? 'Continue' : 'Finish the journey',
+      submit: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        this.go(Math.min(5, this.state.step + 1));
+      },
+      back: () => this.go(Math.max(1, this.state.step - 1))
+    };
+  }
+}
+</script>
+</body>
+</html>

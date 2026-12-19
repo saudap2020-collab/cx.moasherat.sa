@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مؤشرات — المشرف (جوّال)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+[style*="--hit"]::after{content:"";position:absolute;inset-block:min(0px,calc(50% - 22px));inset-inline:min(0px,calc(50% - 22px))}
+[data-theme="custom"] h1,[data-theme="custom"] h2,[data-theme="custom"] h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif !important;letter-spacing:0 !important}
+[data-theme="custom"] a,[data-theme="custom"] button,[data-theme="custom"] input,[data-theme="custom"] select,[data-theme="custom"] textarea{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .22s ease,transform .18s ease,filter .18s ease}
+[data-theme="custom"] button:not(:disabled):hover{filter:brightness(1.05)}
+[data-theme="custom"] button:not(:disabled):active{transform:translateY(1px)}
+[data-theme="custom"] a:focus-visible,[data-theme="custom"] button:focus-visible,[data-theme="custom"] [tabindex]:focus-visible{outline:2px solid #0697ab !important;outline-offset:2px}
+[data-theme="custom"] input:focus,[data-theme="custom"] textarea:focus,[data-theme="custom"] select:focus{outline:none;border-color:#0697ab !important;box-shadow:0 0 0 3px rgba(6,151,171,.18) !important}
+[data-theme="custom"] ::selection{background:rgba(6,151,171,.24)}
+[data-theme="custom"] [data-frame-nav] a:not([aria-current="page"]):hover{background:rgba(255,255,255,.07) !important;color:#ffffff !important}
+[data-theme="custom"] [data-frame-nav] button:hover{background:rgba(255,255,255,.08) !important;color:#ffffff !important}
+[data-theme="custom"] [data-lift]{transition:transform .22s ease,box-shadow .22s ease}
+[data-theme="custom"] [data-lift]:hover{transform:translateY(-3px)}
+[data-idc-main] > *{animation:idcSettle .6s cubic-bezier(.2,.7,.2,1) both}
+[data-idc-main] > *:nth-child(2){animation-delay:.04s}
+[data-idc-main] > *:nth-child(3){animation-delay:.08s}
+[data-idc-main] > *:nth-child(4){animation-delay:.12s}
+[data-idc-main] > *:nth-child(n+5){animation-delay:.16s}
+@keyframes idcSettle{from{transform:translateY(10px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){[data-idc-main] > *{animation:none}[data-lift]:hover{transform:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Reem+Kufi:wght@500;600;700&amp;display=swap" rel="stylesheet">
+</helmet>
+<div data-theme="custom" style="{{shell}}">
+  <div style="{{stage}}">
+    <aside style="{{panel}}">
+      <img src="{{logoSrc}}" alt="مؤشرات" style="height:26px;width:auto;align-self:flex-start">
+      <h1 style="{{roleTitle}}">المشرف</h1>
+      <p style="{{roleDesc}}">يرى حالة منطقته وفرقها، ويفرز ما يُصعَّد إليه، ويقرّر الاستثناءات بين الفرق: إعادة التوزيع، والسعة، والمواقع البديلة. جرّب: القرارات ← إغلاق طريق ← طبّق البديل.</p>
+      <span style="{{listLabel}}">الشاشات</span>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{screenList}}" as="s" hint-placeholder-count="7">
+          <button onClick="{{s.pick}}" style="{{s.style}}"><span>{{s.label}}</span><span style="{{codeStyle}}" dir="ltr">{{s.code}}</span></button>
+        </sc-for>
+      </div>
+      <button onClick="{{toggleMode}}" style="{{themeBtn}}">{{themeWord}}</button>
+    </aside>
+
+    <div style="{{phone}}">
+      <div style="{{statusBar}}"><span dir="ltr">09:42</span><span dir="ltr" style="display:flex;gap:5px;align-items:center"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"></rect><rect x="4.5" y="5" width="3" height="6" rx="1"></rect><rect x="9" y="2.5" width="3" height="8.5" rx="1"></rect><rect x="13.5" y="0" width="3" height="11" rx="1"></rect></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="currentColor" opacity="0.5"></rect><rect x="2" y="2" width="15" height="8" rx="1.8" fill="currentColor"></rect></svg></span></div>
+      <div style="{{screen}}">
+
+          <!-- S01 · Zone overview -->
+          <sc-if value="{{s_overview}}" hint-placeholder-val="{{yes}}">
+            <div style="{{topRow}}"><div><h2 style="{{h1}}">نظرة على المنطقة</h2><div style="{{sub}}">المنطقة 1 · 3 مجموعات · متزامن 09:42</div></div><span style="{{roleChip}}">مشرف</span></div>
+            <div style="{{seg}};background:transparent;border:1px solid var(--border-accented);padding:3px"><sc-for list="{{segBtns}}" as="x" hint-placeholder-count="2"><button onClick="{{x.pick}}" style="{{x.style}}">{{x.label}}</button></sc-for></div>
+            <sc-if value="{{segSup}}" hint-placeholder-val="{{yes}}">
+              <span style="{{sectionCap}}">حالة المنطقة</span>
+              <div style="{{cardPad}}">
+                <div style="{{stat3}}"><div><span style="{{statN}}">3</span><span style="{{muted}}">فرق</span></div><div><span style="{{statN}}">18</span><span style="{{muted}}">عضوًا</span></div><div><span style="{{statN}}">11</span><span style="{{muted}}">نشطون</span></div></div>
+                <div style="display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-block-start:1px solid var(--border-muted)"><span style="{{muted}}">وتيرة المنطقة</span><span style="{{pillOk}}">على المسار</span></div>
+              </div>
+              <span style="{{sectionCap}}">تحتاج انتباهًا</span>
+              <div style="{{attn}}">
+                <button onClick="{{goQueue}}" style="{{attnRow}};border-block-end:1px solid var(--warning-ring)"><span style="{{attnIcon}}">!</span><span style="flex:1"><span style="{{bold}};display:block">قرارات معلّقة</span><span style="{{muted}}">2 بانتظار المراجعة</span></span><span style="{{linkSm}}">مراجعة ‹</span></button>
+                <button onClick="{{goTeams}}" style="{{attnRow}};border-block-end:1px solid var(--warning-ring)"><span style="{{attnIcon}}">10</span><span style="flex:1"><span style="{{bold}};display:block">المجموعة 10</span><span style="{{muted}}">عضو يحتاج دعمًا</span></span><span style="{{linkSm}}">الفريق ‹</span></button>
+                <button onClick="{{goTeams}}" style="{{attnRow}}"><span style="{{attnIcon}}">12</span><span style="flex:1"><span style="{{bold}};display:block">المجموعة 12</span><span style="{{muted}}">تأخّر التأكيد · 18 دقيقة</span></span><span style="{{linkSm}}">الفريق ‹</span></button>
+              </div>
+              <span style="{{sectionCap}}">الفرق</span>
+              <div style="{{card}}">
+                <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+                  <div style="{{g.style}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{groupIcon}}"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg><span style="flex:1"><span style="{{bold}};display:block">{{g.name}}</span><span style="{{muted}}">{{g.meta}}</span></span><span style="{{g.tone}}">{{g.st}}</span></div>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{segMine}}" hint-placeholder-val="{{no}}">
+              <div style="{{infoBox}}">المشرف يجمع أيضًا: شاشات «مهامي» في فيغما (S24 إلى S36) هي شاشات المسؤول نفسها — الخطة، والمحطة، والوصول، والزيارة، والنتيجة — بدور المشرف.</div>
+            </sc-if>
+          </sc-if>
+
+          <!-- S02 · Teams & groups -->
+          <sc-if value="{{s_teams}}" hint-placeholder-val="{{no}}">
+            <div style="{{topRow}}"><div><h2 style="{{h1}}">الفرق والمجموعات</h2><div style="{{sub}}">المنطقة 1 · 18 عضوًا</div></div><span style="{{roleChip}}">مشرف</span></div>
+            <sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+              <div style="{{cardPad}};display:flex;flex-direction:column;gap:6px">
+                <div style="display:flex;align-items:center;gap:10px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{groupIcon}}"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg><span style="{{bold}};font-size:15.5px">{{g.name}}</span><span style="{{g.pill}};margin-inline-start:auto">{{g.st}}</span></div>
+                <span style="{{toned}}">{{g.meta}}</span>
+                <span style="{{muted}}">{{g.note}}</span>
+              </div>
+            </sc-for>
+          </sc-if>
+
+          <!-- S05 · Decision queue -->
+          <sc-if value="{{s_queue}}" hint-placeholder-val="{{no}}">
+            <div style="{{topRow}}"><div><h2 style="{{h1}}">طابور القرارات</h2><div style="{{sub}}">التصعيدات · الاعتمادات بين الفرق · حُدّث 09:42</div></div></div>
+            <div style="{{cardPad}};padding:10px 6px"><div style="{{qStats}}"><div><span style="{{statN}}">12</span><span style="{{muted}}">الإجمالي</span></div><div><span style="{{statN}}">5</span><span style="{{muted}}">فرز</span></div><div><span style="{{statN}}">2</span><span style="{{muted}}">بحاجة لقرار</span></div><div><span style="{{statN}}">5</span><span style="{{muted}}">محلولة</span></div></div></div>
+            <div style="{{qfWrap}}"><sc-for list="{{qfBtns}}" as="x" hint-placeholder-count="4"><button onClick="{{x.pick}}" style="{{x.style}}">{{x.label}}</button></sc-for></div>
+            <sc-for list="{{queue}}" as="q" hint-placeholder-count="4">
+              <sc-if value="{{q.showSec}}" hint-placeholder-val="{{yes}}"><span style="{{sectionCap}};margin-top:2px">{{q.sec}}</span></sc-if>
+              <button onClick="{{q.go}}" style="{{q.style}}">
+                <span style="display:flex;align-items:center;gap:10px"><span style="{{badge}}" dir="ltr">{{q.code}}</span><span style="flex:1;min-width:0"><span style="{{bold}};display:block">{{q.h}}</span><span style="{{muted}}">{{q.b}}</span></span></span>
+                <span style="display:flex;align-items:center"><span style="{{q.stStyle}}">{{q.st}}</span><span style="{{muted}};margin-inline-start:auto">{{q.at}}</span></span>
+              </button>
+            </sc-for>
+          </sc-if>
+
+          <!-- S19–S21 · Alternative location -->
+          <sc-if value="{{s_alt}}" hint-placeholder-val="{{no}}">
+            <div style="{{backRow}}"><button onClick="{{goQueue}}" aria-label="رجوع" style="{{backBtn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"></path></svg></button><span style="{{backTitle}}">اختر موقعًا بديلًا</span></div>
+            <div style="{{cardPad}};display:flex;flex-direction:column;gap:4px">
+              <span style="{{place}};font-size:17px">مركز خدمة منى · المحطة 3</span>
+              <span style="{{toned}}"><bdi dir="ltr">CMP-087</bdi> · تقييم · المطلوب 7</span>
+              <span style="{{muted}}">E03 · إغلاق طريق · مكتمل 0 من 7</span>
+              <span style="{{muted}};padding-top:6px;margin-top:4px;border-block-start:1px solid var(--border-muted)">المسؤول C-12 · المجموعة 12</span>
+            </div>
+            <sc-if value="{{notApplied}}" hint-placeholder-val="{{yes}}">
+              <div style="{{section}}"><span style="{{sectionCap}}">اختر بديلًا</span><span style="{{muted}}">2 ممكنان</span></div>
+              <sc-for list="{{alts}}" as="a" hint-placeholder-count="2">
+                <button onClick="{{a.pick}}" style="{{a.style}}"><span style="{{circleN}}">{{a.n}}</span><span style="flex:1;display:flex;flex-direction:column"><span style="{{bold}};font-size:16px">{{a.name}}</span><span style="{{toned}}">{{a.zone}}</span><span style="{{muted}}">{{a.meta}}</span></span><span style="{{a.radio}}"></span></button>
+              </sc-for>
+              <div style="{{btnRow}};margin-top:auto"><button onClick="{{goQueue}}" style="{{btnO}};border-radius:999px">إلغاء</button><button onClick="{{apply}}" style="{{btnP}};border-radius:999px">طبّق البديل</button></div>
+            </sc-if>
+            <sc-if value="{{applied}}" hint-placeholder-val="{{no}}">
+              <div style="{{okBanner}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>{{appliedText}}</span></div>
+              <button onClick="{{reset}}" style="{{linkBtn}};align-self:flex-start">جرّب بديلًا آخر</button>
+            </sc-if>
+          </sc-if>
+
+          <sc-if value="{{s_inbox}}" hint-placeholder-val="{{no}}">
+            <div style="{{topRow}}"><h2 style="{{h1}}">الوارد</h2><span style="{{roleChip}}">{{roleName}}</span></div>
+            <div style="{{card}}">
+              <sc-for list="{{inbox}}" as="m" hint-placeholder-count="4">
+                <div style="{{m.style}}">
+                  <sc-if value="{{m.unread}}" hint-placeholder-val="{{yes}}"><span style="{{dot}}"></span></sc-if>
+                  <div style="flex:1;min-width:0"><div style="{{bold}}">{{m.h}}</div><div style="{{toned}}">{{m.b}}</div><div style="{{muted}}">{{m.at}}</div></div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{s_profile}}" hint-placeholder-val="{{no}}">
+            <div style="{{topRow}}"><h2 style="{{h1}}">حسابي</h2></div>
+            <div style="{{cardPad}};display:flex;align-items:center;gap:12px"><span style="{{avatar}}">ب</span><div><div style="{{bold}};font-size:16px">{{profileName}}</div><div style="{{toned}}">{{profileRole}}</div><div style="{{muted}}">{{profileScope}}</div></div></div>
+            <div style="{{card}}">
+              <div style="{{profRow}};{{line}}"><span>المظهر</span><div style="{{seg}};width:150px"><sc-for list="{{themeSeg}}" as="x" hint-placeholder-count="2"><button onClick="{{x.pick}}" style="{{x.style}}">{{x.label}}</button></sc-for></div></div>
+              <div style="{{profRow}};{{line}}"><span>اللغة</span><span style="{{muted}}">العربية</span></div>
+              <div style="{{profRow}};{{line}}"><span>الإشعارات</span><span style="{{muted}}">مفعّلة</span></div>
+              <div style="{{profRow}}"><span style="{{signOut}}">تسجيل الخروج</span></div>
+            </div>
+          </sc-if>
+      </div>
+      <sc-if value="{{showTabs}}" hint-placeholder-val="{{yes}}">
+        <nav aria-label="تنقّل التطبيق" style="{{tabBar}}">
+          <sc-for list="{{tabs}}" as="x" hint-placeholder-count="4">
+            <button onClick="{{x.pick}}" style="{{x.style}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{x.icon}}"></path></svg>{{x.label}}</button>
+          </sc-for>
+        </nav>
+      </sc-if>
+    </div>
+
+    <aside style="{{notesBox}}">
+      <sc-for list="{{notes}}" as="n" hint-placeholder-count="4">
+        <div style="{{noteCard}}"><span style="{{noteH}}">{{n.h}}</span><span style="{{noteB}}">{{n.b}}</span></div>
+      </sc-for>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["light","dark"],"default":"light","section":"المظهر"},"$preview":{"width":1280,"height":1000}}'>
+const LOGO_BLACK = 'assets/4e623b9718c7a74868b4879d43d1a7f8.svg';
+const LOGO_WHITE = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+const LIGHT = {
+  canvas: '#f4efe5', bg: '#fffdf8', bgMuted: '#f8f4ec', bgElevated: '#f0eadf', bgAccented: '#e6ddcc',
+  border: '#e6ddcc', borderMuted: '#f0eadf', borderAccented: '#d6cab4',
+  text: '#35324b', textHi: '#1b1931', textToned: '#4a4660', textMuted: '#5a556b',
+  primary: '#4f46e5', primaryFill: '#4f46e5', primarySoft: 'rgba(79,70,229,0.10)',
+  primaryTint: 'rgba(79,70,229,0.05)', primaryRing: 'rgba(79,70,229,0.25)', neutralSoft: '#f0eadf',
+  success: '#065f46', successSoft: 'rgba(6,95,70,0.10)',
+  info: '#1d4ed8', infoSoft: 'rgba(29,78,216,0.10)',
+  warning: '#92400e', warningSoft: 'rgba(146,64,14,0.10)', warningRing: 'rgba(146,64,14,0.25)',
+  error: '#a52421', errorSoft: 'rgba(165,36,33,0.10)', errorRing: 'rgba(165,36,33,0.30)',
+  s1: '#4f46e5', s2: '#0697ab', s3: '#d97706', s4: '#7c3aed',
+  grid: '#f0eadf', axis: '#d6cab4',
+  scrim: 'rgba(27,25,49,0.45)',
+  shadowCard: '0 1px 2px rgba(27,25,49,0.05), 0 14px 30px -20px rgba(27,25,49,0.28)',
+  shadowPop: '0 12px 32px -8px rgba(27,25,49,0.22), 0 2px 8px -2px rgba(27,25,49,0.10)'
+};
+const DARK = {
+  canvas: '#0d0c1b', bg: '#16142a', bgMuted: '#1a1830', bgElevated: '#211f3b', bgAccented: '#312e52',
+  border: '#2a2746', borderMuted: '#1d1b34', borderAccented: '#3d3a62',
+  text: '#e3ded1', textHi: '#f7f3ea', textToned: '#ccc6b8', textMuted: '#a8a2b7',
+  primary: '#818cf8', primaryFill: '#4f46e5', primarySoft: 'rgba(129,140,248,0.14)',
+  primaryTint: 'rgba(129,140,248,0.07)', primaryRing: 'rgba(129,140,248,0.30)', neutralSoft: '#211f3b',
+  success: '#34d399', successSoft: 'rgba(52,211,153,0.14)',
+  info: '#60a5fa', infoSoft: 'rgba(96,165,250,0.14)',
+  warning: '#fbbf24', warningSoft: 'rgba(251,191,36,0.14)', warningRing: 'rgba(251,191,36,0.30)',
+  error: '#ff8b7e', errorSoft: 'rgba(255,139,126,0.14)', errorRing: 'rgba(255,139,126,0.30)',
+  s1: '#6366f1', s2: '#0697ab', s3: '#d97706', s4: '#a78bfa',
+  grid: '#1d1b34', axis: '#3d3a62',
+  scrim: 'rgba(0,0,0,0.60)',
+  shadowCard: '0 18px 36px -22px rgba(0,0,0,0.75)',
+  shadowPop: '0 12px 32px -8px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.05)'
+};
+function tokenVars(t) {
+  return Object.keys(t)
+    .map((k) => '--' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()) + ':' + t[k])
+    .join(';');
+}
+
+const ROLE_NAME = 'مشرف';
+const SCREENS = [
+  { id: 'overview', label: 'نظرة على المنطقة', code: 'S01 · M19' },
+  { id: 'teams', label: 'الفرق والمجموعات', code: 'S02 · M19' },
+  { id: 'queue', label: 'طابور القرارات', code: 'S05 · M20' },
+  { id: 'alt', label: 'اختيار موقع بديل', code: 'S19–S21 · M22' },
+  { id: 'inbox', label: 'الوارد', code: 'S06 · M15' },
+  { id: 'profile', label: 'حسابي', code: 'S07 · M16' }
+];
+const TABS = [
+  { label: 'نظرة عامة', icon: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z', ids: ['overview', 'inbox'] },
+  { label: 'الفرق', icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8', ids: ['teams'] },
+  { label: 'القرارات', icon: 'M9 3h6v3H9zM6 5h2v2h8V5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM9 13.5l2 2 4-4', ids: ['queue', 'alt'] },
+  { label: 'حسابي', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1', ids: ['profile'] }
+];
+const PROFILE = ['خالد العتيبي', 'مشرف · المنطقة 1', '3 مجموعات · 18 عضوًا'];
+const INBOX = [
+  ['صُعّد إليك BP-204', 'قائدة المجموعة 10 صعّدت طلب المسؤول B-04.', '09:34', true],
+  ['تأخّر التأكيد في المجموعة 12', 'لم يفتح 2 من 7 خطتهما بعد 18 دقيقة.', '09:20', true],
+  ['زال التأخير المروري', 'حُلّ تأخير المحطة 1 دون تغيير في الخطة.', '06:20', false]
+];
+const GROUPS = [
+  ['المجموعة 10', '6 أعضاء · 3 نشطون', 'يحتاج دعمًا', 'warn', 'B-04 لا يستطيع المتابعة · BP-204'],
+  ['المجموعة 11', '5 أعضاء · 4 نشطون', 'على المسار', 'ok', 'كل المحطات في وقتها'],
+  ['المجموعة 12', '7 أعضاء · 4 نشطون', 'تأخّر المزامنة', 'warn', 'لم يؤكّد 2 استلام الخطة']
+];
+const QUEUE = [
+  { k: 'review', sec: 'بانتظار الفرز', code: 'B04', h: 'رُفض الدخول', b: 'المسؤول B-04 لا يستطيع بدء العمل في فندق النور.', st: 'تعذّر البدء · الخطة دون تغيير', tone: 'err', at: 'أُبلغ 09:28' },
+  { k: 'decide', sec: 'بحاجة إلى قرارك', code: 'E03', h: 'إغلاق طريق', b: 'تعذّر الوصول إلى المحطة 3 بسبب أعمال صيانة.', st: 'مصعَّد · الخطة في خطر', tone: 'warn', at: 'أُبلغ 08:47' },
+  { k: 'decide', sec: 'بحاجة إلى قرارك', code: 'E07', h: 'نقص في الطاقم', b: 'لا يكفي الطاقم للمحطات اللاحقة.', st: 'مصعَّد · الخطة في خطر', tone: 'warn', at: 'أُبلغ 07:15' },
+  { k: 'done', sec: 'حُلّت مؤخرًا', code: 'R01', h: 'زال التأخير المروري', b: 'حُلّ تأخير المحطة 1.', st: 'محلول · بلا تغيير', tone: 'ok', at: 'حُلّ 06:20' }
+];
+const QF = [['all', 'الكل'], ['review', 'فرز'], ['decide', 'بحاجة لقرار'], ['done', 'محلولة']];
+const ALTS = [
+  { id: 'a', n: '3', name: 'السوق المركزي', zone: 'المنطقة 1', meta: '12 دقيقة · الدخول مؤكَّد' },
+  { id: 'b', n: '4', name: 'مركز خدمة منى', zone: 'المنطقة 1', meta: '18 دقيقة · الدخول مؤكَّد' }
+];
+const NOTES = [
+  ['الشاشات من فيغما', 'الصفحة 09 · Screens · Supervisor: نظرة المنطقة S01، والفرق S02، وطابور القرارات S05، واختيار الموقع البديل S19 وتطبيقه S21. والمشرف يجمع أيضًا («مهامي»، S24–S36).'],
+  ['القرار يصل الجميع', 'تطبيق موقع بديل يُبلغ المسؤول والقائد ويُسجَّل تغييرًا في الخطة v12؛ وفي فيغما حالات للتعارض (S23) وانعدام البديل (S22) والقرار القديم (S17).'],
+  ['الطابور يتصفّى', 'أزرار الفلترة تعمل: الكل، فرز، بحاجة لقرار، محلولة. والضغط على «إغلاق طريق» يفتح اختيار الموقع البديل.'],
+
+  ['معرّفات موحّدة', 'المسؤول B-04 في المجموعة 10، ومحطته الأولى فندق النور، وطلبه BP-204 — كما في لوحة الإدارة. ملف فيغما يخلط «المسؤول 142 · المجموعة 23» و«B-04 · المجموعة 10» في الحالة نفسها، فوحّدناها.'],
+  ['نظام مؤشرات', 'الألوان والخط IBM Plex Sans Arabic والوضعان من نظام مؤشرات، لا من نظام فيغما الأزرق. والنصوص عربية أولًا.']
+];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: null, scr: 'overview', seg: 'sup', qf: 'all', alt: 'a', applied: false };
+  }
+  renderVals() {
+    return __idcLayer(this.__baseVals(), this);
+  }
+  __baseVals() {
+    const mode = this.state.mode ?? this.props.mode ?? 'light';
+    const t = mode === 'dark' ? DARK : LIGHT;
+    const font = "font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif";
+    const card = 'background:' + t.bg + ';border:1px solid ' + t.border + ';border-radius:14px;box-shadow:' + t.shadowCard;
+    const scr = SCREENS.some((s) => s.id === this.state.scr) ? this.state.scr : SCREENS[0].id;
+    const cur = SCREENS.find((s) => s.id === scr);
+    const P = (k) => {
+      const c = k === 'ok' ? [t.success, t.successSoft] : k === 'warn' ? [t.warning, t.warningSoft]
+        : k === 'err' ? [t.error, t.errorSoft] : k === 'info' ? [t.info, t.infoSoft] : [t.textToned, t.neutralSoft];
+      return 'display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:17px;padding:2px 9px;border-radius:999px;white-space:nowrap;flex:none;background:' + c[1] + ';color:' + c[0] + ';';
+    };
+    const goto = (id) => () => this.setState({ scr: id });
+    const btn = 'display:flex;align-items:center;justify-content:center;gap:6px;height:44px;padding-inline:14px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;box-sizing:border-box;text-decoration:none;' + font + ';';
+    const seg = this.state.seg === 'mine' ? 'mine' : 'sup';
+    const qf = QF.some((x) => x[0] === this.state.qf) ? this.state.qf : 'all';
+    const alt = this.state.alt === 'b' ? 'b' : 'a';
+    const applied = this.state.applied === true;
+    const altObj = ALTS.find((a) => a.id === alt);
+    const shownQ = QUEUE.filter((q) => qf === 'all' || q.k === qf);
+    return {
+      shell: tokenVars(t) + ';background:var(--canvas);color:var(--text);' + font + ';font-size:14px;line-height:22px;min-height:1000px',
+      stage: 'display:flex;align-items:flex-start;justify-content:center;gap:40px;padding:56px 40px;box-sizing:border-box;min-height:1000px;',
+      logoSrc: mode === 'dark' ? LOGO_WHITE : LOGO_BLACK,
+      panel: 'flex:0 1 340px;min-width:260px;display:flex;flex-direction:column;gap:14px;',
+      roleTitle: 'margin:6px 0 0;font-size:24px;line-height:32px;font-weight:600;color:' + t.textHi + ';',
+      roleDesc: 'margin:0;font-size:13.5px;line-height:22px;color:' + t.textToned + ';',
+      listLabel: 'font-size:11px;line-height:16px;font-weight:600;letter-spacing:0.04em;color:' + t.textMuted + ';margin-top:6px;',
+      screenList: SCREENS.map((s) => ({ label: s.label, code: s.code, pick: goto(s.id),
+        style: 'display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;cursor:pointer;text-align:start;font-size:13.5px;;min-height:44px;' + font + ';' +
+          (s.id === scr ? 'border:1px solid ' + t.primary + ';background:' + t.primarySoft + ';color:' + t.primary + ';font-weight:600;' : 'border:1px solid ' + t.border + ';background:' + t.bg + ';color:' + t.text + ';') })),
+      codeStyle: 'margin-inline-start:auto;font-size:11px;color:' + t.textMuted + ';font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:400;',
+      themeBtn: 'display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:44px;padding-inline:14px;border-radius:10px;border:1px solid ' + t.borderAccented + ';background:' + t.bg + ';color:' + t.text + ';cursor:pointer;font-size:13px;' + font,
+      themeWord: mode === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن',
+      toggleMode: () => this.setState({ mode: mode === 'dark' ? 'light' : 'dark' }),
+      phone: 'width:390px;height:844px;flex:none;border-radius:48px;border:11px solid ' + (mode === 'dark' ? '#262337' : '#16142a') + ';background:' + t.canvas +
+        ';box-shadow:0 30px 60px -20px rgba(0,0,0,0.35);overflow:hidden;position:relative;display:flex;flex-direction:column;box-sizing:content-box;',
+      statusBar: 'height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding-inline:26px;font-size:13px;font-weight:600;color:' + t.textHi + ';',
+      screen: 'flex:1;min-height:0;overflow:hidden;padding:4px 16px 14px;display:flex;flex-direction:column;gap:10px;',
+      tabBar: 'flex:none;height:78px;display:grid;grid-template-columns:repeat(4,1fr);border-block-start:1px solid ' + t.border + ';background:' + t.bg + ';padding-bottom:14px;box-sizing:border-box;',
+      showTabs: cur.tabs !== false,
+      tabs: TABS.map((x) => {
+        const on = x.ids.indexOf(scr) !== -1;
+        return { label: x.label, icon: x.icon, pick: goto(x.ids[0]),
+          style: 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:transparent;cursor:pointer;font-size:11px;' + font + ';' +
+            (on ? 'color:' + t.primary + ';font-weight:600;' : 'color:' + t.textMuted + ';') };
+      }),
+      notesBox: 'flex:0 1 330px;min-width:240px;display:flex;flex-direction:column;gap:12px;',
+      notes: NOTES.map((n) => ({ h: n[0], b: n[1] })),
+      noteCard: card + ';padding:14px 16px;display:flex;flex-direction:column;gap:5px;',
+      noteH: 'font-size:13px;line-height:19px;font-weight:600;color:' + t.textHi + ';',
+      noteB: 'font-size:12.5px;line-height:20px;color:' + t.textToned + ';',
+
+      h1: 'margin:0;font-size:25px;line-height:33px;font-weight:700;color:' + t.textHi + ';',
+      sub: 'font-size:12.5px;line-height:18px;color:' + t.textToned + ';',
+      roleChip: 'margin-inline-start:auto;font-size:11.5px;line-height:17px;padding:3px 10px;border-radius:999px;border:1px solid ' + t.borderAccented + ';color:' + t.text + ';background:' + t.bg + ';flex:none;',
+      topRow: 'display:flex;align-items:flex-start;gap:8px;',
+      backRow: 'display:flex;align-items:center;gap:10px;min-height:36px;',
+      backBtn: 'width:34px;height:34px;border-radius:999px;border:none;background:' + t.bgAccented + ';color:' + t.textHi + ';display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0;',
+      backTitle: 'font-size:16px;line-height:24px;font-weight:600;color:' + t.textHi + ';',
+      card: card + ';',
+      cardPad: card + ';padding:12px 14px;',
+      pubCard: card + ';padding:9px 12px;display:flex;align-items:center;gap:10px;',
+      pubPill: P('ok') + 'border:1px solid ' + t.success + ';',
+      pubMeta: 'display:flex;flex-direction:column;font-size:11.5px;line-height:16px;color:' + t.textToned + ';',
+      big: 'font-size:28px;line-height:34px;font-weight:700;color:' + t.textHi + ';font-variant-numeric:tabular-nums;',
+      place: 'font-size:19px;line-height:26px;font-weight:700;color:' + t.textHi + ';',
+      bold: 'font-size:14px;line-height:21px;font-weight:600;color:' + t.textHi + ';',
+      muted: 'font-size:12px;line-height:18px;color:' + t.textMuted + ';',
+      toned: 'font-size:13px;line-height:20px;color:' + t.textToned + ';',
+      section: 'display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:2px;',
+      sectionH: 'font-size:14.5px;line-height:21px;font-weight:600;color:' + t.textHi + ';',
+      sectionCap: 'font-size:11px;line-height:16px;font-weight:600;letter-spacing:0.04em;color:' + t.textMuted + ';',
+      line: 'border-block-end:1px solid ' + t.borderMuted + ';',
+      btnP: btn + 'flex:1;border:none;background:' + t.primaryFill + ';color:#fffdf8;',
+      btnO: btn + 'flex:1;border:1.5px solid ' + t.primary + ';background:' + t.bg + ';color:' + t.primary + ';',
+      btnRow: 'display:flex;gap:10px;',
+      pillOk: P('ok'), pillWarn: P('warn'), pillErr: P('err'), pillInfo: P('info'), pillNeutral: P('neutral'),
+      pillOutline: 'display:inline-flex;align-items:center;font-size:11.5px;line-height:17px;padding:2px 9px;border-radius:999px;border:1px solid ' + t.borderAccented + ';color:' + t.text + ';flex:none;white-space:nowrap;',
+      okBanner: 'display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:12px;background:' + t.successSoft + ';color:' + t.success + ';font-size:12.5px;line-height:19px;',
+      infoBox: 'padding:10px 12px;border-radius:12px;border:1px solid ' + t.border + ';background:' + t.bg + ';font-size:12px;line-height:19px;color:' + t.textToned + ';',
+      seg: 'display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:12px;background:' + t.bgAccented + ';',
+      inbox: INBOX.map((m, i) => ({ h: m[0], b: m[1], at: m[2], unread: m[3] === true,
+        style: 'display:flex;gap:10px;padding:12px 14px;' + (i < INBOX.length - 1 ? 'border-block-end:1px solid ' + t.borderMuted + ';' : '') })),
+      dot: 'width:8px;height:8px;border-radius:999px;background:' + t.primary + ';flex:none;margin-top:6px;',
+      dotOff: 'width:8px;height:8px;flex:none;',
+      profileName: PROFILE[0], profileRole: PROFILE[1], profileScope: PROFILE[2],
+      avatar: 'width:56px;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;background:' + t.primaryFill + ';color:#fffdf8;flex:none;',
+      themeSeg: [['light', 'فاتح'], ['dark', 'داكن']].map((x) => ({ label: x[1], pick: () => this.setState({ mode: x[0] }),
+        style: 'min-height:44px;border:none;border-radius:10px;cursor:pointer;font-size:13px;' + font + ';' + (x[0] === mode ? 'background:' + t.bg + ';color:' + t.textHi + ';font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,0.12);' : 'background:transparent;color:' + t.textToned + ';') })),
+      profRow: 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;font-size:13.5px;color:' + t.text + ';',
+      signOut: 'color:' + t.error + ';font-weight:600;',
+      s_overview: scr === 'overview',
+      s_teams: scr === 'teams',
+      s_queue: scr === 'queue',
+      s_alt: scr === 'alt',
+      s_inbox: scr === 'inbox',
+      s_profile: scr === 'profile',
+      goOverview: goto('overview'), goTeams: goto('teams'), goQueue: goto('queue'), goAlt: goto('alt'),
+      segBtns: [['sup', 'الإشراف'], ['mine', 'مهامي']].map((x) => ({ label: x[1], pick: () => this.setState({ seg: x[0] }),
+        style: 'min-height:44px;border:none;border-radius:10px;cursor:pointer;font-size:13.5px;' + font + ';' + (x[0] === seg ? 'background:' + t.primaryFill + ';color:#fffdf8;font-weight:600;' : 'background:transparent;color:' + t.textToned + ';') })),
+      segSup: seg === 'sup', segMine: seg === 'mine',
+      stat3: 'display:grid;grid-template-columns:repeat(3,1fr);text-align:center;',
+      statN: 'font-size:24px;line-height:30px;font-weight:700;color:' + t.textHi + ';display:block;',
+      attn: 'border-radius:14px;border:1px solid ' + t.warningRing + ';background:' + t.warningSoft + ';overflow:hidden;',
+      attnRow: 'display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:10px 12px;border:none;background:transparent;cursor:pointer;text-align:start;;min-height:44px;' + font + ';',
+      attnIcon: 'width:30px;height:30px;border-radius:999px;border:1.5px solid ' + t.warning + ';color:' + t.warning + ';display:flex;align-items:center;justify-content:center;flex:none;font-weight:700;font-size:13px;',
+      linkSm: 'font-size:12.5px;font-weight:600;color:' + t.primary + ';flex:none;',
+      groups: GROUPS.map((g, i) => ({ name: g[0], meta: g[1], st: g[2], note: g[4], tone: 'font-size:12px;font-weight:500;flex:none;color:' + (g[3] === 'ok' ? t.success : t.warning) + ';',
+        pill: P(g[3]), style: 'display:flex;align-items:center;gap:10px;padding:10px 12px;' + (i < GROUPS.length - 1 ? 'border-block-end:1px solid ' + t.borderMuted + ';' : '') })),
+      groupIcon: 'color:' + t.primary + ';flex:none;',
+      qStats: 'display:grid;grid-template-columns:repeat(4,1fr);text-align:center;',
+      qfBtns: QF.map((x) => ({ label: x[1], pick: () => this.setState({ qf: x[0] }),
+        style: 'min-height:44px;border:none;border-radius:10px;cursor:pointer;font-size:12.5px;' + font + ';' + (x[0] === qf ? 'background:' + t.bg + ';color:' + t.primary + ';font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,0.12);' : 'background:transparent;color:' + t.textToned + ';') })),
+      qfWrap: 'display:grid;grid-template-columns:repeat(4,1fr);padding:3px;border-radius:12px;background:' + t.bgAccented + ';',
+      queue: shownQ.map((q, i) => ({ sec: q.sec, showSec: i === 0 || shownQ[i - 1].sec !== q.sec, code: q.code, h: q.h, b: q.b, st: q.st, at: q.at,
+        stStyle: 'font-size:11.5px;font-weight:500;color:' + (q.tone === 'err' ? t.error : q.tone === 'warn' ? t.warning : t.success) + ';',
+        go: q.code === 'E03' ? goto('alt') : () => this.setState({ qf: q.k }),
+        style: card + ';padding:10px 12px;display:flex;flex-direction:column;gap:4px;width:100%;box-sizing:border-box;cursor:pointer;text-align:start;;min-height:44px;' + font + ';' })),
+      badge: 'width:36px;height:36px;border-radius:999px;background:' + t.textToned + ';color:' + t.bg + ';display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;',
+      alts: ALTS.map((a) => ({ n: a.n, name: a.name, zone: a.zone, meta: a.meta, pick: () => this.setState({ alt: a.id }),
+        radio: 'width:22px;height:22px;border-radius:999px;box-sizing:border-box;flex:none;' + (a.id === alt ? 'border:6px solid ' + t.primary + ';' : 'border:1.5px solid ' + t.primary + ';'),
+        style: card + ';padding:12px 14px;display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;cursor:pointer;text-align:start;;min-height:44px;' + font + ';' + (a.id === alt ? 'border:1.5px solid ' + t.primary + ';' : '') })),
+      circleN: 'width:40px;height:40px;border-radius:999px;border:1.5px solid ' + t.primary + ';color:' + t.textHi + ';display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;flex:none;',
+      applied: applied, notApplied: !applied,
+      apply: () => this.setState({ applied: true }),
+      reset: () => this.setState({ applied: false }),
+      appliedText: 'طُبِّق الموقع البديل «' + altObj.name + '» للمحطة 3. أُبلغ المسؤول B-04 وقائدة المجموعة 10، وسُجّل التغيير في الخطة v12.',
+      linkBtn: 'border:none;background:transparent;padding:0;cursor:pointer;font-size:13px;font-weight:600;color:;position:relative;--hit:1;' + t.primary + ';' + font,
+      roleName: ROLE_NAME,
+      yes: true,
+      no: false
+    };
+  }
+}
+
+/* ---- custom theme «هوية مخصصة»: night sidebar, parchment surfaces, Kufi display, one lamp ---- */
+const __IDC_KUFI = "'Reem Kufi','IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif";
+const __IDC = {
+  light: {
+    card: '0 1px 0 rgba(255,255,255,0.9) inset, 0 1px 2px rgba(27,25,49,0.05), 0 14px 30px -20px rgba(27,25,49,0.28)',
+    btn: 'linear-gradient(180deg,#5b52f0 0%,#4338ca 100%)',
+    btnShadow: 'inset 0 1px 0 rgba(255,255,255,0.22), 0 8px 18px -10px rgba(67,56,202,0.75)',
+    texture: "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20d%3D%22M18%204%2032%2018%2018%2032%204%2018Z%22%20fill%3D%22none%22%20stroke%3D%22%231b1931%22%20stroke-opacity%3D%220.035%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M18%2015%2021%2018%2018%2021%2015%2018Z%22%20fill%3D%22%231b1931%22%20fill-opacity%3D%220.04%22%2F%3E%3C%2Fsvg%3E')",
+    nav: 'linear-gradient(180deg,#24215c 0%,#1b1947 46%,#141238 100%)',
+    bar: 'rgba(244,239,229,0.86)', ink: '#1b1931', muted: '#5a556b', line: '#e6ddcc', chip: '#fffdf8'
+  },
+  dark: {
+    card: '0 1px 0 rgba(255,255,255,0.04) inset, 0 18px 36px -22px rgba(0,0,0,0.75)',
+    btn: 'linear-gradient(180deg,#625af2 0%,#4338ca 100%)',
+    btnShadow: 'inset 0 1px 0 rgba(255,255,255,0.18), 0 8px 20px -10px rgba(0,0,0,0.8)',
+    texture: "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20d%3D%22M18%204%2032%2018%2018%2032%204%2018Z%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.035%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M18%2015%2021%2018%2018%2021%2015%2018Z%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.04%22%2F%3E%3C%2Fsvg%3E')",
+    nav: 'linear-gradient(180deg,#15132f 0%,#100f26 50%,#0b0a1c 100%)',
+    bar: 'rgba(13,12,27,0.86)', ink: '#f7f3ea', muted: '#a8a2b7', line: '#2a2746', chip: '#16142a'
+  }
+};
+function __idcHijri() {
+  try {
+    return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  } catch (e) {
+    return '';
+  }
+}
+function __idcStyle(s, T) {
+  if (typeof s !== 'string' || s.length < 8 || s.indexOf(':') < 0 || !/(^|;)\s*[a-z-]+\s*:/.test(s)) return s;
+  let o = s;
+  if (/background:\s*#4f46e5/i.test(o) && /(^|;)\s*color:\s*#fff/i.test(o)) {
+    o = o.replace(/background:\s*#4f46e5/i, 'background:' + T.btn);
+    if (!/box-shadow/.test(o)) o = o.replace(/;?\s*$/, ';box-shadow:' + T.btnShadow);
+    o = o.replace(/border-radius:\s*8px/, 'border-radius:10px');
+  }
+  if (/border-radius:\s*1[24]px/.test(o) && /border:\s*1px solid/.test(o) && /background:\s*(#fffdf8|#16142a|var\(--bg\))/i.test(o) && !/(^|;)\s*height:/.test(o)) {
+    o = o.replace(/border-radius:\s*12px/, 'border-radius:16px');
+    if (!/box-shadow:\s*(?!none)/.test(o)) o = o.replace(/;?\s*box-shadow:\s*none/, '').replace(/;?\s*$/, ';box-shadow:' + T.card);
+  }
+  const fs = /font-size:\s*(\d+(?:\.\d+)?)px/.exec(o);
+  if (fs && +fs[1] >= 22 && !/font-family/.test(o)) o = o.replace(/;?\s*$/, ';font-family:' + __IDC_KUFI);
+  return o;
+}
+function __idcWalk(v, T, d) {
+  if (d > 7 || v == null) return v;
+  if (typeof v === 'string') return __idcStyle(v, T);
+  if (Array.isArray(v)) return v.map((x) => __idcWalk(x, T, d + 1));
+  if (typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = typeof v[k] === 'function' ? v[k] : __idcWalk(v[k], T, d + 1);
+    return o;
+  }
+  return v;
+}
+function __idcLayer(v, self) {
+  const __st = (self && self.state) || {};
+  const m = [__st.theme, __st.mode, __st.colorMode].find((x) => x === 'dark' || x === 'light') || ((self && self.props && self.props.mode) || 'light');
+  const dark = v.isDark !== undefined ? !!v.isDark : m === 'dark';
+  const T = dark ? __IDC.dark : __IDC.light;
+  const out = __idcWalk(v, T, 0);
+  out.isDark = dark; out.isLight = !dark; out.idcYes = true; out.idcNo = false;
+  if (typeof out.toggleMode !== 'function') out.toggleMode = () => self.setState({ mode: dark ? 'light' : 'dark' });
+  if (!out.themeLabel) out.themeLabel = dark ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن';
+  const vars = '--idc-card-shadow:' + T.card + ';--idc-btn:' + T.btn + ';--idc-btn-shadow:' + T.btnShadow + ';--idc-kufi:' + __IDC_KUFI;
+  if (typeof out.shell === 'string') out.shell = out.shell.replace(/;?\s*$/, ';') + vars + ';background-image:' + T.texture + ';background-size:36px 36px';
+  const W = 'rgba(255,255,255,';
+  const kufi = 'font-family:' + __IDC_KUFI + ';';
+  if (typeof __IDC_NIGHTBAR !== 'undefined' && __IDC_NIGHTBAR) out.logoSrc = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+  out.idcEd = {
+    bar: 'position:relative;padding:10px 24px 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#ffffff;background:' + T.nav.replace('180deg', '170deg') +
+      ';--text-hi:#ffffff;--text:#e9e6f5;--text-toned:rgba(255,255,255,0.8);--text-muted:rgba(255,255,255,0.64)',
+    weave: 'position:absolute;inset-inline:0;bottom:0;height:4px;pointer-events:none;background:repeating-linear-gradient(90deg,#4f46e5 0 12px,#100e2c 12px 14px,#0697ab 14px 22px,#100e2c 22px 24px,#c53630 24px 26px,#100e2c 26px 28px,#f2b33d 28px 30px,#100e2c 30px 32px)'
+  };
+  return out;
+}
+</script>
+</body>
+</html>

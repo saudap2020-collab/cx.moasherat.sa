@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Saud — the character</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</helmet>
+<div style="{{root}}">
+  <svg viewBox="0 0 120 128" width="100%" height="100%" role="img" aria-label="{{label}}" style="display:block;overflow:visible">
+    <ellipse cx="60" cy="121" rx="24" ry="3.5" fill="#000000" opacity="0.16"></ellipse>
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 -1.8;0 0" dur="3.4s" begin="{{anim}}" repeatCount="indefinite"></animateTransform>
+
+      
+      <g style="{{show.listening}}">
+        <path d="M60 -2L122 58L60 118L-2 58Z" fill="none" stroke="#93dae7" stroke-width="2" stroke-linejoin="round" opacity="0">
+          <animate attributeName="opacity" values="0.9;0" dur="1.4s" begin="{{anim}}" repeatCount="indefinite"></animate>
+        </path>
+        <path d="M60 -12L132 58L60 128L-12 58Z" fill="none" stroke="#93dae7" stroke-width="1.5" stroke-linejoin="round" opacity="0">
+          <animate attributeName="opacity" values="0;0.6;0" dur="1.4s" begin="{{anim}}" repeatCount="indefinite"></animate>
+        </path>
+      </g>
+
+      
+      <path d="M60 6L112 58L60 110L8 58Z" fill="#4f46e5" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"></path>
+      <path d="M33 37H87" fill="none" stroke="#c53630" stroke-width="2"></path>
+      <path d="M36.5 35L40 29L43.5 35ZM46.5 35L50 29L53.5 35ZM56.5 35L60 29L63.5 35ZM66.5 35L70 29L73.5 35ZM76.5 35L80 29L83.5 35Z" fill="#ffffff"></path>
+      <g style="{{show.thinking}}">
+        <path d="M36.5 35L40 29L43.5 35Z" fill="#fbbf24" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.2s" begin="{{anim}}" repeatCount="indefinite"></animate></path>
+        <path d="M46.5 35L50 29L53.5 35Z" fill="#fbbf24" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.2s" begin="{{anim2}}" repeatCount="indefinite"></animate></path>
+        <path d="M56.5 35L60 29L63.5 35Z" fill="#fbbf24" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.2s" begin="{{anim3}}" repeatCount="indefinite"></animate></path>
+        <path d="M66.5 35L70 29L73.5 35Z" fill="#fbbf24" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.2s" begin="{{anim4}}" repeatCount="indefinite"></animate></path>
+        <path d="M76.5 35L80 29L83.5 35Z" fill="#fbbf24" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="1.2s" begin="{{anim5}}" repeatCount="indefinite"></animate></path>
+      </g>
+
+      
+      <path d="M60 42L84 66L60 90L36 66Z" fill="#93dae7"></path>
+      <g style="{{show.cheeks}}">
+        <path d="M44 69.4L46.6 72L44 74.6L41.4 72ZM76 69.4L78.6 72L76 74.6L73.4 72Z" fill="#ec5c51"></path>
+      </g>
+
+      <g style="{{show.eyesIdle}}">
+        <g transform="translate(52 64)"><rect x="-2.6" y="-4.6" width="5.2" height="9.2" rx="2.6" fill="#1e1b4b"><animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 0.15;1 1" keyTimes="0;0.92;0.96;1" dur="4.5s" begin="{{anim}}" repeatCount="indefinite"></animateTransform></rect></g>
+        <g transform="translate(68 64)"><rect x="-2.6" y="-4.6" width="5.2" height="9.2" rx="2.6" fill="#1e1b4b"><animateTransform attributeName="transform" type="scale" values="1 1;1 1;1 0.15;1 1" keyTimes="0;0.92;0.96;1" dur="4.5s" begin="{{anim}}" repeatCount="indefinite"></animateTransform></rect></g>
+      </g>
+      <g style="{{show.eyesWide}}">
+        <circle cx="52" cy="64" r="4.4" fill="#1e1b4b"></circle><circle cx="68" cy="64" r="4.4" fill="#1e1b4b"></circle>
+        <circle cx="53.5" cy="62.4" r="1.3" fill="#ffffff"></circle><circle cx="69.5" cy="62.4" r="1.3" fill="#ffffff"></circle>
+      </g>
+      <g style="{{show.eyesUp}}">
+        <rect x="52" y="56.5" width="5" height="8.5" rx="2.5" fill="#1e1b4b"></rect><rect x="68" y="56.5" width="5" height="8.5" rx="2.5" fill="#1e1b4b"></rect>
+      </g>
+      <g style="{{show.eyesFocus}}">
+        <path d="M48 64h8M64 64h8" fill="none" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"></path>
+      </g>
+      <g style="{{show.eyesHappy}}">
+        <path d="M48 66q4-6 8 0M64 66q4-6 8 0" fill="none" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"></path>
+      </g>
+      <g style="{{show.eyesUnsure}}">
+        <rect x="49.4" y="59.4" width="5.2" height="9.2" rx="2.6" fill="#1e1b4b"></rect><circle cx="68" cy="64.5" r="2.4" fill="#1e1b4b"></circle>
+        <path d="M64 56.5l7-2" fill="none" stroke="#1e1b4b" stroke-width="2" stroke-linecap="round"></path>
+      </g>
+
+      <path d="M55 75q5 4 10 0" fill="none" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round" style="{{show.mouthSmile}}"></path>
+      <circle cx="60" cy="76.5" r="2.3" fill="#1e1b4b" style="{{show.mouthO}}"></circle>
+      <path d="M56 76.5q4-2 8 0" fill="none" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round" style="{{show.mouthHmm}}"></path>
+      <path d="M54 77q3-3 6 0t6 0" fill="none" stroke="#1e1b4b" stroke-width="2.2" stroke-linecap="round" style="{{show.mouthWavy}}"></path>
+
+      
+      <path d="M60 110c3 4 8 4 8 9" fill="none" stroke="#c53630" stroke-width="1.8" stroke-linecap="round" style="{{show.thread}}"></path>
+
+      
+      <g style="{{show.working}}">
+        <path d="M60 110V114" fill="none" stroke="#c53630" stroke-width="1.8"></path>
+        <rect x="36" y="114" width="48" height="6" rx="1.5" fill="#e0e7ff"></rect>
+        <rect x="36" y="114" width="0" height="6" rx="1.5" fill="#0697ab">
+          <animate attributeName="width" values="0;48;48" keyTimes="0;0.85;1" dur="1.8s" begin="{{anim}}" repeatCount="indefinite"></animate>
+        </rect>
+      </g>
+
+      
+      <g style="{{show.done}}">
+        <circle cx="96" cy="20" r="11" fill="#ffffff" stroke="#0697ab" stroke-width="2"></circle>
+        <path d="M91 20.5l3.5 3.5 6.5-7" fill="none" stroke="#0697ab" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
+      </g>
+      
+      <g style="{{show.unsure}}">
+        <circle cx="96" cy="20" r="11" fill="#ffffff" stroke="#4f46e5" stroke-width="2"></circle>
+        <text x="96" y="26.5" text-anchor="middle" style="font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif;font-size:17px;font-weight:700;fill:#4f46e5">?</text>
+      </g>
+    </g>
+  </svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["idle","listening","thinking","working","done","unsure"],"default":"idle","section":"Saud"},"size":{"editor":"int","default":160,"min":20,"max":400,"section":"Saud"},"still":{"editor":"boolean","default":false,"section":"Saud"},"$preview":{"width":160,"height":160}}'>
+const LABELS = {
+  idle: 'Saud, your assistant in Moasherat', listening: 'Saud is listening', thinking: 'Saud is thinking about your request',
+  working: 'Saud is working on your task', done: 'Saud finished the task', unsure: 'Saud needs clarification from you'
+};
+const PARTS = {
+  idle: ['eyesIdle', 'mouthSmile', 'cheeks', 'thread'],
+  listening: ['listening', 'eyesWide', 'mouthO', 'cheeks', 'thread'],
+  thinking: ['thinking', 'eyesUp', 'mouthHmm', 'thread'],
+  working: ['working', 'eyesFocus'],
+  done: ['done', 'eyesHappy', 'mouthSmile', 'cheeks', 'thread'],
+  unsure: ['unsure', 'eyesUnsure', 'mouthWavy', 'thread']
+};
+const ALL = ['listening', 'thinking', 'working', 'done', 'unsure', 'cheeks', 'thread', 'eyesIdle', 'eyesWide', 'eyesUp', 'eyesFocus', 'eyesHappy', 'eyesUnsure', 'mouthSmile', 'mouthO', 'mouthHmm', 'mouthWavy'];
+
+class Component extends DCLogic {
+  renderVals() {
+    const state = PARTS[this.props.state] ? this.props.state : 'idle';
+    const size = Math.max(20, Number(this.props.size) || 160);
+    let reduce = false;
+    try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { reduce = false; }
+    const still = this.props.still === true || this.props.still === 'true' || reduce;
+    const show = {};
+    ALL.forEach((k) => { show[k] = PARTS[state].indexOf(k) > -1 ? 'display:inline' : 'display:none'; });
+    return {
+      root: 'display:inline-flex;width:' + size + 'px;height:' + size + 'px;line-height:0;vertical-align:middle;flex:none',
+      label: LABELS[state],
+      show: show,
+      anim: still ? 'indefinite' : '0s',
+      anim2: still ? 'indefinite' : '0.2s',
+      anim3: still ? 'indefinite' : '0.4s',
+      anim4: still ? 'indefinite' : '0.6s',
+      anim5: still ? 'indefinite' : '0.8s'
+    };
+  }
+}
+</script>
+</body>
+</html>

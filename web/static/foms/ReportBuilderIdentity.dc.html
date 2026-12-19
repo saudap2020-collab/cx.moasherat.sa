@@ -1,0 +1,2063 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مؤشرات — التقارير</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@media (min-width:860px){[data-frame-nav]{position:sticky !important;top:0;align-self:flex-start !important;height:100vh;box-sizing:border-box;overflow-y:auto;scrollbar-width:thin}}
+[data-shell="app"] h1{font-size:28px !important;line-height:36px !important;font-weight:600 !important}
+[data-theme="base"] a,[data-theme="base"] button,[data-theme="base"] input,[data-theme="base"] select,[data-theme="base"] textarea{transition:background-color .15s ease,color .15s ease,border-color .15s ease,box-shadow .2s ease,transform .15s ease,filter .15s ease}
+[data-theme="base"] button:not(:disabled):hover{filter:brightness(0.96)}
+[data-theme="base"] button:not(:disabled):active{transform:translateY(1px)}
+[data-theme="base"] a:focus-visible,[data-theme="base"] button:focus-visible,[data-theme="base"] [tabindex]:focus-visible{outline:2px solid #4f46e5 !important;outline-offset:2px}
+[data-theme="base"] input:focus,[data-theme="base"] textarea:focus,[data-theme="base"] select:focus{outline:none;border-color:#4f46e5 !important;box-shadow:0 0 0 3px rgba(79,70,229,.15) !important}
+[data-theme="base"] ::selection{background:rgba(79,70,229,.18)}
+[data-theme="base"] [data-frame-nav] a:not([aria-current="page"]):hover{background:var(--frame-hover) !important;color:var(--frame-hover-ink) !important}
+[data-theme="base"] [data-frame-nav] button:hover{background:var(--frame-hover) !important;filter:none}
+[data-theme="base"] [data-lift]{transition:transform .2s ease,box-shadow .2s ease}
+[data-theme="base"] [data-lift]:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(27,25,49,.35)}
+[data-stretch]::after{content:"";position:absolute;inset:0}
+[data-theme="base"] li:has([data-stretch]):hover{background:var(--frame-hover)}
+[data-theme="custom"] li:has([data-stretch]):hover{background:rgba(124,116,255,0.06)}
+[style*="--hit"]::after{content:"";position:absolute;inset-block:min(0px,calc(50% - 22px));inset-inline:min(0px,calc(50% - 22px))}
+@media (prefers-reduced-motion:reduce){[data-theme="base"] [data-lift]:hover{transform:none}[data-theme="base"] button:not(:disabled):active{transform:none}}
+[data-theme="custom"] h1,[data-theme="custom"] h2,[data-theme="custom"] h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif !important;letter-spacing:0 !important}
+[data-theme="custom"] a,[data-theme="custom"] button,[data-theme="custom"] input,[data-theme="custom"] select,[data-theme="custom"] textarea{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .22s ease,transform .18s ease,filter .18s ease}
+[data-theme="custom"] button:not(:disabled):hover{filter:brightness(1.05)}
+[data-theme="custom"] button:not(:disabled):active{transform:translateY(1px)}
+[data-theme="custom"] a:focus-visible,[data-theme="custom"] button:focus-visible,[data-theme="custom"] [tabindex]:focus-visible{outline:2px solid #0697ab !important;outline-offset:2px}
+[data-theme="custom"] input:focus,[data-theme="custom"] textarea:focus,[data-theme="custom"] select:focus{outline:none;border-color:#0697ab !important;box-shadow:0 0 0 3px rgba(6,151,171,.18) !important}
+[data-theme="custom"] ::selection{background:rgba(6,151,171,.24)}
+[data-theme="custom"] [data-frame-nav] a:not([aria-current="page"]):hover{background:rgba(255,255,255,.07) !important;color:#ffffff !important}
+[data-theme="custom"] [data-frame-nav] button:hover{background:rgba(255,255,255,.08) !important;color:#ffffff !important}
+[data-theme="custom"] [data-lift]{transition:transform .22s ease,box-shadow .22s ease}
+[data-theme="custom"] [data-lift]:hover{transform:translateY(-3px)}
+[data-idc-main] > *{animation:idcSettle .6s cubic-bezier(.2,.7,.2,1) both}
+[data-idc-main] > *:nth-child(2){animation-delay:.04s}
+[data-idc-main] > *:nth-child(3){animation-delay:.08s}
+[data-idc-main] > *:nth-child(4){animation-delay:.12s}
+[data-idc-main] > *:nth-child(n+5){animation-delay:.16s}
+@keyframes idcSettle{from{transform:translateY(10px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){[data-idc-main] > *{animation:none}[data-lift]:hover{transform:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Reem+Kufi:wght@500;600;700&amp;display=swap" rel="stylesheet">
+</helmet>
+<div data-theme="custom" data-shell="app" style="{{shell}}">
+  <div style="display:flex;flex-wrap:wrap;min-height:1400px">
+    <nav aria-label="التنقل الرئيسي" data-frame-nav style="{{fn.style}}">
+      <svg aria-hidden="true" width="100%" height="100%" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1"><defs><pattern id="idcLattice" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M15 3 27 15 15 27 3 15Z" fill="none" stroke="#fffdf8" stroke-opacity="0.05" stroke-width="1"></path><path d="M15 12.5 17.5 15 15 17.5 12.5 15Z" fill="#fffdf8" fill-opacity="0.06"></path></pattern><radialGradient id="idcMoon" cx="0.85" cy="0" r="0.9"><stop offset="0" stop-color="#9fb4ff" stop-opacity="0.22"></stop><stop offset="1" stop-color="#9fb4ff" stop-opacity="0"></stop></radialGradient></defs><rect width="100%" height="100%" fill="url(#idcLattice)"></rect><rect width="100%" height="420" fill="url(#idcMoon)"></rect></svg>
+      <svg aria-hidden="true" width="8" height="100%" style="position:absolute;top:0;bottom:0;inset-inline-end:0;width:8px;height:100%;pointer-events:none"><defs><pattern id="idcSelvedge" width="8" height="22" patternUnits="userSpaceOnUse"><rect width="8" height="22" fill="#100e2c"></rect><rect width="8" height="1.6" fill="#c53630"></rect><path d="M4 4 7.2 11 4 18 .8 11Z" fill="#0697ab"></path><path d="M4 7.6 5.6 11 4 14.4 2.4 11Z" fill="#f2b33d"></path><rect y="20.4" width="8" height="1.6" fill="#4f46e5"></rect></pattern></defs><rect width="8" height="100%" fill="url(#idcSelvedge)"></rect></svg>
+      <sc-if value="{{fn.full}}" hint-placeholder-val="{{fYes}}">
+        <div style="display:flex;align-items:center;gap:8px;padding:2px 4px">
+          <img src="{{fn.logo}}" alt="مؤشرات" style="height:26px;width:auto;display:block">
+          <button type="button" onClick="{{fn.toggleNav}}" aria-expanded="true" aria-label="{{fn.navLabel}}" title="{{fn.navLabel}}" style="{{fn.collapseBtn}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+          </button>
+        </div>
+
+        <button type="button" aria-label="تبديل الجهة، الحالية: أمانة العاصمة المقدسة" style="{{fn.org}}">
+          <span aria-hidden="true" style="{{fn.orgMark}}">أ</span>
+          <span style="display:flex;flex-direction:column;min-width:0;flex:1;text-align:start">
+            <span style="{{fn.orgName}}">أمانة العاصمة المقدسة</span>
+            <span style="{{fn.orgMeta}}">مساحة العمل · 24 عضوًا</span>
+          </span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;opacity:0.6"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"></path></svg>
+        </button>
+
+        <a href="AppLauncherIdentity.dc.html" style="{{fn.search}}">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span style="flex:1;min-width:0">{{fn.searchLabel}}</span>
+          <kbd dir="ltr" style="{{fn.kbd}}">⌘K</kbd>
+        </a>
+
+        <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+          <sc-for list="{{fn.groups}}" as="fg" hint-placeholder-count="2">
+            <span style="{{fg.labelStyle}}">{{fg.title}}</span>
+            <sc-for list="{{fg.items}}" as="fi" hint-placeholder-count="6">
+              <a href="{{fi.href}}" aria-current="{{fi.current}}" style="{{fi.style}}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{fi.iconStyle}}"><path d="{{fi.icon}}"></path></svg>
+                <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{fi.label}}</span>
+                <span aria-hidden="true" style="{{fi.mark}}"></span>
+              </a>
+            </sc-for>
+          </sc-for>
+        </div>
+
+        <div style="{{fn.plan}}">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="{{fn.planName}}">الخطة القياسية</span>
+            <span style="{{fn.planChip}}">تجربة · 11 يومًا</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:18px">
+              <span style="{{fn.planLabel}}">{{fn.creditLabel}}</span>
+              <span style="{{fn.planValue}}">62%</span>
+            </div>
+            <span role="meter" aria-label="{{fn.creditLabel}}" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" style="{{fn.meter}}"><span style="{{fn.meterFill}}"></span></span>
+          </div>
+          <a href="BillingIdentity.dc.html" style="{{fn.planLink}}">ترقية الخطة</a>
+        </div>
+
+        <div style="{{fn.userRow}}">
+          <a href="SettingsIdentity.dc.html" style="{{fn.user}}">
+            <span aria-hidden="true" style="{{fn.avatar}}">ب</span>
+            <span style="display:flex;flex-direction:column;min-width:0">
+              <span style="{{fn.userName}}">البراء حبيب الله</span>
+              <span style="{{fn.userRole}}">مالك المساحة</span>
+            </span>
+          </a>
+          <button type="button" onClick="{{toggleMode}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" style="{{fn.iconBtn}}">
+            <sc-if value="{{isDark}}" hint-placeholder-val="{{fNo}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"></path></svg>
+            </sc-if>
+            <sc-if value="{{isLight}}" hint-placeholder-val="{{fYes}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"></path></svg>
+            </sc-if>
+          </button>
+          <a href="ReportBuilderIdentityEn.dc.html" aria-label="التبديل إلى الإنجليزية" title="التبديل إلى الإنجليزية" style="{{fn.iconBtn}};display:inline-flex;align-items:center;justify-content:center;text-decoration:none"><span dir="ltr">En</span></a>
+        </div>
+      </sc-if>
+      <sc-if value="{{fn.mini}}" hint-placeholder-val="{{fNo}}">
+        <button type="button" onClick="{{fn.toggleNav}}" aria-expanded="false" aria-label="{{fn.navLabel}}" title="{{fn.navLabel}}" style="{{fn.railBtn}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <button type="button" aria-label="تبديل الجهة، الحالية: أمانة العاصمة المقدسة" title="أمانة العاصمة المقدسة" style="{{fn.railOrg}}">
+          <span aria-hidden="true" style="{{fn.orgMark}}">أ</span>
+        </button>
+        <a href="AppLauncherIdentity.dc.html" aria-label="{{fn.searchLabel}} (⌘K)" title="{{fn.searchLabel}} ⌘K" style="{{fn.railSearch}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        </a>
+        <sc-for list="{{fn.groups}}" as="fg" hint-placeholder-count="2">
+          <span aria-hidden="true" style="{{fg.miniSep}}"></span>
+          <sc-for list="{{fg.items}}" as="fi" hint-placeholder-count="6">
+            <a href="{{fi.href}}" aria-current="{{fi.current}}" aria-label="{{fi.label}}" title="{{fi.label}}" style="{{fi.miniStyle}}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{fi.iconStyle}}"><path d="{{fi.icon}}"></path></svg>
+              <span aria-hidden="true" style="{{fi.miniMark}}"></span>
+            </a>
+          </sc-for>
+        </sc-for>
+        <a href="BillingIdentity.dc.html" aria-label="{{fn.creditLabel}}: 62%، ترقية الخطة" title="{{fn.creditLabel}}: 62%" style="{{fn.railCredit}}">
+          <svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke-width="3.5" style="{{fn.ringTrack}}"></circle><circle cx="18" cy="18" r="14" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="54.5 88" transform="rotate(-90 18 18)" style="{{fn.ringFill}}"></circle></svg>
+        </a>
+        <a href="SettingsIdentity.dc.html" aria-label="البراء حبيب الله، مالك المساحة" title="البراء حبيب الله" style="{{fn.railUser}}">
+          <span aria-hidden="true" style="{{fn.avatar}}">ب</span>
+        </a>
+        <button type="button" onClick="{{toggleMode}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" style="{{fn.iconBtn}}">
+          <sc-if value="{{isDark}}" hint-placeholder-val="{{fNo}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"></path></svg>
+          </sc-if>
+          <sc-if value="{{isLight}}" hint-placeholder-val="{{fYes}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"></path></svg>
+          </sc-if>
+        </button>
+      </sc-if>
+    </nav>
+    <div data-idc-main style="flex:999 1 560px;min-width:0">
+      <header style="{{fb.style}}">
+        <nav aria-label="مسار الصفحة" style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
+          <a href="{{fb.rootHref}}" style="{{fb.crumbLink}}">{{fb.root}}</a>
+          <span aria-hidden="true" style="{{fb.sep}}"></span>
+          <span aria-current="page" style="{{fb.crumbCur}}">{{fb.current}}</span>
+        </nav>
+        <span style="{{fb.date}}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="{{fb.dateIcon}}"></path></svg>
+          <span>{{fb.dateText}}</span>
+        </span>
+        <button type="button" aria-label="الإشعارات، 3 جديدة" title="الإشعارات" style="{{fb.iconBtn}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+          <span aria-hidden="true" style="{{fb.dot}}"></span>
+        </button>
+        <span aria-hidden="true" style="{{fb.weave}}"></span>
+      </header>
+
+
+  <!-- Page header + tabs (RbPanel shell: p-5 sm:p-10) -->
+  <div style="background:var(--bg);border-block-end:1px solid var(--border);padding:24px 40px 0">
+    <div style="max-width:1240px;margin-inline:auto">
+      <div style="display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px">
+        <div style="min-width:0">
+          <h1 style="margin:0 0 4px;font-size:28px;line-height:36px;font-weight:600;letter-spacing:-0.01em;color:var(--text-hi);font-family:var(--idc-kufi)">التقارير</h1>
+          <p style="margin:0;font-size:13px;line-height:20px;color:var(--text-toned)">صمّم قوالب التقارير وحوّل إجابات الاستبيانات إلى ملفات <span dir="ltr">PDF</span>.</p>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px"><span style="{{planBadge}}">مميّز · <span dir="ltr">reports.pdf</span></span><span style="font-size:12px;line-height:16px;color:var(--text-muted)">يُولَّد بـ <span dir="ltr">Gotenberg</span> · <span dir="ltr">PDF/A</span></span></div>
+        </div>
+        <div style="margin-inline-start:auto;display:flex;gap:10px;flex-wrap:wrap">
+          <button style="{{outlineButtonStyle}}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"></path></svg>
+            استيراد <span dir="ltr">JSON</span>
+          </button>
+          <button style="{{outlineButtonStyle}}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+            إنشاء التقارير
+          </button>
+          <button style="{{primaryButtonStyle}}">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            تقرير جديد
+          </button>
+        </div>
+      </div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap">
+        <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="5">
+          <button onClick="{{tb.pick}}" style="{{tb.style}}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="{{tb.icon}}"></path></svg>
+            {{tb.label}}
+            <sc-if value="{{tb.hasBadge}}" hint-placeholder-val="{{no}}">
+              <span style="{{tb.badge}}">{{tb.badgeText}}</span>
+            </sc-if>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <!-- TEMPLATES LIBRARY -->
+  <sc-if value="{{isLibrary}}" hint-placeholder-val="{{yes}}">
+    <div style="padding:24px 40px 44px;max-width:1240px;margin-inline:auto;width:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start">
+
+      <!-- Main column -->
+      <div style="min-width:0;display:flex;flex-direction:column;gap:18px">
+
+        <!-- Suggestions -->
+        <div style="{{cardStyle}}">
+          <div style="{{panelHeader}}">
+            <span style="{{tilePrimary}}">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"></path><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path></svg>
+            </span>
+            <div style="min-width:0;flex:1">
+              <h2 style="{{panelTitle}}">يمكن لـ3 استبيانات استخدام تقرير لديك بالفعل</h2>
+              <p style="{{panelDesc}}">اربط تقريرًا موجودًا بدل إنشاء قالب جديد.</p>
+            </div>
+            <button aria-label="إخفاء الاقتراحات" style="{{ghostIconStyle}}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+            </button>
+          </div>
+          <div style="display:flex;flex-direction:column">
+            <sc-for list="{{suggestions}}" as="s" hint-placeholder-count="2">
+              <div style="{{rowStyle}};display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+                <bdi style="font-size:13px;line-height:20px;color:var(--text-hi);font-weight:500">{{s.survey}}</bdi>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="stroke:var(--text-muted);flex:none;transform:rotate(180deg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+                <bdi style="font-size:13px;line-height:20px;color:var(--text)">{{s.report}}</bdi>
+                <div style="margin-inline-start:auto;display:flex;align-items:center;gap:10px">
+                  <span style="width:48px;height:4px;border-radius:999px;background:var(--bg-accented);overflow:hidden;display:block"><span style="{{s.bar}}"></span></span>
+                  <span style="font-size:12px;line-height:16px;color:var(--text-muted);font-variant-numeric:tabular-nums">تطابق {{s.pct}}%</span>
+                  <button style="{{linkButtonStyle}}">ربط</button>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <div style="flex:1 1 180px;max-width:280px;display:flex;align-items:center;gap:9px;background:var(--bg);border:1px solid var(--border-accented);border-radius:10px;padding-inline:12px;height:44px">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="stroke:var(--text-muted);flex:none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input type="search" placeholder="ابحث في القوالب" aria-label="ابحث في القوالب" style="{{searchStyle}}">
+          </div>
+          <select aria-label="تصفية حسب الاستبيان" style="{{selectStyle}}">
+            <option selected>كل الاستبيانات</option>
+            <option>خط الأساس الأسري</option>
+          </select>
+          <div style="display:flex;gap:0">
+            <button style="{{segFirst}}">الكل</button>
+            <button style="{{segMid}}">المنشورة</button>
+            <button style="{{segMid}}">المسودات</button>
+            <button style="{{segLast}}">التلقائية</button>
+          </div>
+        </div>
+
+        <!-- Template grid -->
+        <div style="display:grid;grid-template-columns:repeat(3, minmax(190px, 1fr));gap:16px">
+          <sc-for list="{{templates}}" as="tp" hint-placeholder-count="5">
+            <div style="{{cardStyle}};overflow:hidden;display:flex;flex-direction:column;min-width:0">
+              <!-- thumbnail band -->
+              <div style="background:var(--bg-muted);padding:20px 16px 0;display:flex;justify-content:center">
+                <div style="width:80px;aspect-ratio:210/297;background:var(--paper);box-shadow:0 1px 2px 0 rgba(27,25,49,0.10);padding:8px 7px;box-sizing:border-box;display:flex;flex-direction:column;gap:3px">
+                  <span style="width:16px;height:16px;border-radius:50%;border:3px solid #4f46e5;display:block"></span>
+                  <span style="width:100%;height:4px;background:#4f46e5;display:block;margin-bottom:2px"></span>
+                  <span style="height:6px;background:#e6ddcc;display:block"></span>
+                  <span style="height:6px;border-bottom:1px solid #e6ddcc;display:block"></span>
+                  <span style="height:6px;background:#e6ddcc;display:block"></span>
+                  <span style="height:6px;border-bottom:1px solid #e6ddcc;display:block"></span>
+                  <span style="height:6px;background:#e6ddcc;display:block"></span>
+                </div>
+              </div>
+              <!-- body -->
+              <div style="border-block-start:1px solid var(--border);padding:14px 16px;display:flex;flex-direction:column;gap:7px;flex:1">
+                <h3 dir="auto" style="margin:0;font-size:14px;line-height:21px;font-weight:600;color:var(--text-hi)">{{tp.title}}</h3>
+                <span style="display:flex;align-items:center;gap:7px;font-size:12px;line-height:16px;color:var(--text-muted);min-width:0">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M9 3h6v3H9zM6 5h2v2h8V5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"></path></svg>
+                  <bdi style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{tp.survey}}</bdi>
+                </span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto">
+                  <span style="{{tp.badge}}">{{tp.status}}</span>
+                  <sc-if value="{{tp.fromAuto}}" hint-placeholder-val="{{no}}">
+                    <span style="{{autoBadge}}">من التقرير التلقائي</span>
+                  </sc-if>
+                </div>
+              </div>
+              <!-- footer -->
+              <div style="border-block-start:1px solid var(--border);background:var(--bg-muted);padding:8px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                <span style="font-size:11.5px;line-height:16px;color:var(--text-muted)">عُدّل في {{tp.edited}}</span>
+                <div style="margin-inline-start:auto;display:flex;align-items:center;gap:4px">
+                  <button style="{{smallOutlineStyle}}">فتح</button>
+                  <button aria-label="المزيد من الإجراءات" style="{{ghostIconStyle}}">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+
+          <!-- add tile -->
+          <button style="{{addTileStyle}}">
+            <span style="width:36px;height:36px;border-radius:8px;background:var(--bg-elevated);display:flex;align-items:center;justify-content:center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="stroke:var(--text-toned)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            </span>
+            <span style="font-size:14px;line-height:22px;font-weight:500;color:var(--text-hi)">تقرير جديد</span>
+            <span style="font-size:12px;line-height:17px;color:var(--text-muted);max-width:208px">أنشئ تقريرًا من استبيان، أو ابدأ بتقرير فارغ، أو انسخ تقريرًا موجودًا.</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Aside -->
+      <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+
+        <!-- Automatic -->
+        <div style="{{cardStyle}}">
+          <div style="{{panelHeader}}">
+            <span style="{{tilePrimary}}">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"></path></svg>
+            </span>
+            <div style="min-width:0;flex:1">
+              <h2 style="{{panelTitle}}">التقارير التلقائية</h2>
+            </div>
+            <span style="{{successBadge}}">مفعّلة</span>
+          </div>
+          <div style="padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;align-items:baseline;gap:8px">
+              <span style="font-size:26px;line-height:34px;font-weight:600;color:var(--text-hi);font-family:var(--idc-kufi)">9</span>
+              <span style="font-size:12.5px;line-height:18px;color:var(--text-toned)">استبيانات يحصل كلٌّ منها على ملف <span dir="ltr">PDF</span> مبني من أسئلته دون الحاجة إلى قالب.</span>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column">
+            <sc-for list="{{autoSurveys}}" as="a" hint-placeholder-count="3">
+              <div style="{{rowStyle}};display:flex;align-items:center;gap:10px">
+                <bdi style="flex:1;min-width:0;font-size:13px;line-height:20px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{a}}</bdi>
+                <span style="font-size:12.5px;font-weight:500;color:var(--primary);flex:none">تخصيص</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="{{panelFooter}};display:flex;align-items:center;gap:10px">
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:var(--primary)">عرض الاستبيانات الـ 9</span>
+            <button aria-label="الإعدادات" style="{{ghostIconStyle}};margin-inline-start:auto">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.56-1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.08a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56h.08a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.08a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.56 1Z"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Brand -->
+        <div style="{{cardStyle}}">
+          <div style="{{panelHeader}}">
+            <span style="{{tilePrimary}}">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 0 1 0-18c4.97 0 9 3.58 9 8 0 2.5-2 4-4 4h-2a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21Z"></path><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor"></circle><circle cx="12" cy="7.5" r="1.2" fill="currentColor"></circle><circle cx="16.5" cy="10.5" r="1.2" fill="currentColor"></circle></svg>
+            </span>
+            <div style="min-width:0;flex:1">
+              <h2 style="{{panelTitle}}">الهوية البصرية</h2>
+            </div>
+            <span style="{{neutralBadge}}">تستخدمها 4 تقارير</span>
+          </div>
+          <div style="padding:14px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <span style="width:80px;height:48px;border-radius:6px;border:1px solid var(--border);background:var(--bg-muted);display:flex;align-items:center;justify-content:center;flex:none">
+              <img src="{{logoBlack}}" alt="" style="height:20px;width:auto;display:block">
+            </span>
+            <div style="display:flex;gap:6px">
+              <span style="{{dotPrimary}}"></span>
+              <span style="{{dotTeal}}"></span>
+              <span style="{{dotRed}}"></span>
+              <span style="{{dotNavy}}"></span>
+            </div>
+          </div>
+          <div style="{{panelFooter}}">
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:var(--primary)">تعديل الهوية البصرية</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- EDITOR -->
+  <sc-if value="{{isEditor}}" hint-placeholder-val="{{no}}">
+    <div>
+      <div style="{{routeNote}}">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="stroke:var(--text-muted);flex:none;margin-top:2px" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M12 11v5"></path></svg>
+        <span style="font-size:12px;line-height:18px;color:var(--text-toned)">المحرر مسار مستقل — <code dir="ltr" style="{{kbd}}">/reports/templates/:id</code> — ويُخفي ترويسة الصفحة وتبويباتها ويقلّص الشريط الجانبي إلى أيقونات. اللوحات الجانبية تظهر من <code dir="ltr" style="{{kbd}}">xl</code> فقط، وتصبح أدراجًا منزلقة تحتها.</span>
+      </div>
+
+      <!-- Editor header -->
+      <div style="background:var(--bg);border-block-end:1px solid var(--border);padding:8px 12px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0">
+          <button aria-label="العودة إلى التقارير" style="{{ghostIconStyle}}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:rotate(180deg)"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+          </button>
+          <div style="min-width:0">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <h2 dir="auto" style="margin:0;font-size:15px;line-height:23px;font-weight:600;color:var(--text-hi)">تقرير التفتيش الميداني</h2>
+              <span style="{{neutralBadge}}">مسودة</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;line-height:16px;color:var(--text-muted)">
+              <span style="color:var(--primary);font-weight:500">3 استبيانات مرتبطة</span>
+              <span>·</span>
+              <span style="text-decoration:underline;text-underline-offset:2px">النسخة المنشورة: الإصدار 4</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px">
+          <div style="display:flex;gap:2px;background:var(--bg-elevated);border-radius:8px;padding:2px" role="group" aria-label="وضع المحرر">
+            <button style="{{modeOn}}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>
+              التصميم
+            </button>
+            <button style="{{modeOff}}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M4 16h16M10 4v16"></path></svg>
+              البيانات
+            </button>
+          </div>
+          <button aria-label="تراجع" style="{{ghostIconStyle}}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform:scaleX(-1)"><path d="M9 14 4 9l5-5"></path><path d="M4 9h11a5 5 0 0 1 0 10h-3"></path></svg>
+          </button>
+          <button aria-label="إعادة" style="{{ghostIconStyle}};opacity:0.5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"></path><path d="M4 9h11a5 5 0 0 1 0 10h-3"></path></svg>
+          </button>
+        </div>
+
+        <div style="margin-inline-start:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button style="{{smallOutlineStyle}}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-inline-end:6px;vertical-align:-2px"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            معاينة <span dir="ltr">PDF</span>
+          </button>
+          <button style="{{editorPrimaryStyle}}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13.5 2.5 21 10 18.5M14 7l3 3M9.5 16.5 7.5 14.5M20.5 3.5c-3 0-7 1.5-10 6l-3 4.5 2.5 2.5 4.5-3c4.5-3 6-7 6-10Z"></path></svg>
+            نشر
+          </button>
+          <button aria-label="إجراءات أخرى" style="{{ghostIconStyle}}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Next steps bar, with the save state pinned at its end -->
+      <section aria-label="الخطوات التالية" style="background:var(--bg);border-block-end:1px solid var(--border);padding:8px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <h2 style="margin:0;font-size:11px;line-height:16px;font-weight:600;letter-spacing:0.04em;color:var(--text-muted);flex:none">الخطوات التالية</h2>
+        <ol style="list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:4px;flex-wrap:wrap;min-width:0">
+          <sc-for list="{{nextSteps}}" as="s" hint-placeholder-count="4">
+            <li style="display:flex;align-items:center;gap:4px">
+              <span style="{{s.pill}}">
+                <span style="{{s.circle}}">{{s.n}}</span>
+                {{s.label}}
+                <sc-if value="{{s.hasCount}}" hint-placeholder-val="{{no}}">
+                  <span style="{{s.countBadge}}">{{s.count}}</span>
+                </sc-if>
+              </span>
+              <sc-if value="{{s.notLast}}" hint-placeholder-val="{{yes}}">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="stroke:var(--text-dimmed);flex:none;transform:rotate(180deg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+              </sc-if>
+            </li>
+          </sc-for>
+        </ol>
+        <span role="status" style="margin-inline-start:auto;font-size:12px;line-height:16px;color:var(--text-muted);flex:none">حُفظت المسودة للتو</span>
+      </section>
+
+      <div style="display:flex;flex-wrap:wrap;align-items:stretch;min-height:820px">
+
+        <!-- Side panel: 300px, three tabs, Data default -->
+        <div style="flex:1 1 260px;max-width:300px;background:var(--bg);border-inline-end:1px solid var(--border);box-sizing:border-box;display:flex;flex-direction:column;min-width:0">
+          <div style="display:flex;gap:2px;border-block-end:1px solid var(--border);padding-inline:8px" role="tablist" aria-label="اللوحة الجانبية">
+            <sc-for list="{{panelTabs}}" as="pt" hint-placeholder-count="3">
+              <button onClick="{{pt.pick}}" style="{{pt.style}}">{{pt.label}}</button>
+            </sc-for>
+          </div>
+
+          <!-- Data tab -->
+          <sc-if value="{{panelData}}" hint-placeholder-val="{{yes}}">
+            <div style="display:flex;flex-direction:column;min-width:0">
+              <div style="padding:12px;display:flex;flex-direction:column;gap:8px;border-block-end:1px solid var(--border-muted)">
+                <label for="rb-src-survey" style="font-size:12px;line-height:16px;color:var(--text-muted)">الأسئلة من</label>
+                <select id="rb-src-survey" style="{{propInput}}">
+                  <option selected>خط الأساس الأسري</option>
+                </select>
+                <span style="font-size:11.5px;line-height:16px;color:var(--text-muted)">الاستبيان المرتبط 1 من 3</span>
+                <div style="display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border-accented);border-radius:8px;padding-inline:10px;height:32px">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke:var(--text-muted);flex:none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+                  <input type="search" placeholder="ابحث في الأسئلة والحقول" aria-label="ابحث في الأسئلة والحقول" style="{{searchStyleSm}}">
+                </div>
+              </div>
+
+              <div style="padding:10px 12px 4px">
+                <h3 style="margin:0;font-size:11.5px;line-height:16px;font-weight:500;color:var(--text-muted)">أسئلة الاستبيان</h3>
+              </div>
+              <div style="padding-inline:8px;display:flex;align-items:center;gap:7px;height:32px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke:var(--text-muted);flex:none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+                <span style="font-size:12.5px;font-weight:500;color:var(--text-hi);flex:1;min-width:0">بيانات الأسرة</span>
+                <span style="font-size:11px;color:var(--text-muted)">6</span>
+                <span aria-label="إضافة جدول إجابات «بيانات الأسرة»" style="{{ghostIconSmall}}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M4 16h16M10 4v16"></path></svg>
+                </span>
+              </div>
+              <div style="display:flex;flex-direction:column;padding-inline:8px;padding-bottom:8px">
+                <sc-for list="{{dataFields}}" as="d" hint-placeholder-count="6">
+                  <button style="{{fieldRowStyle}}">
+                    <span style="{{d.tile}}">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{d.icon}}"></path></svg>
+                    </span>
+                    <span style="flex:1;min-width:0;text-align:start;font-size:12.5px;line-height:18px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{d.label}}</span>
+                    <sc-if value="{{d.used}}" hint-placeholder-val="{{no}}">
+                      <span style="font-size:11px;color:var(--text-muted);flex:none">في الصفحة</span>
+                    </sc-if>
+                  </button>
+                </sc-for>
+              </div>
+
+              <div style="padding:8px 12px 4px;border-block-start:1px solid var(--border-muted)">
+                <h3 style="margin:0;font-size:11.5px;line-height:16px;font-weight:500;color:var(--text-muted)">المحسوبة</h3>
+              </div>
+              <div style="display:flex;flex-direction:column;padding-inline:8px;padding-bottom:6px">
+                <button style="{{fieldRowStyle}}">
+                  <span style="{{tileSmall}}">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M8 6h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2"></path></svg>
+                  </span>
+                  <span style="flex:1;min-width:0;text-align:start;font-size:12.5px;line-height:18px;color:var(--text)">درجة الالتزام</span>
+                  <span style="font-size:11px;color:var(--text-muted);flex:none">المتوسط %</span>
+                </button>
+                <span style="font-size:11.5px;line-height:17px;color:var(--primary);font-weight:500;padding:6px 10px">+ حقل محسوب جديد</span>
+              </div>
+
+              <div style="padding:8px 12px 4px;border-block-start:1px solid var(--border-muted)">
+                <h3 style="margin:0;font-size:11.5px;line-height:16px;font-weight:500;color:var(--text-muted)">التسليم</h3>
+              </div>
+              <div style="display:flex;flex-direction:column;padding-inline:8px;padding-bottom:8px">
+                <sc-for list="{{submissionFields}}" as="sf" hint-placeholder-count="3">
+                  <button style="{{fieldRowStyle}}">
+                    <span style="{{tileSmall}}">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"></path></svg>
+                    </span>
+                    <span style="flex:1;min-width:0;text-align:start;font-size:12.5px;line-height:18px;color:var(--text)">{{sf}}</span>
+                  </button>
+                </sc-for>
+              </div>
+
+              <div style="margin-top:auto;border-block-start:1px solid var(--border);padding:10px 12px">
+                <span style="font-size:11.5px;line-height:17px;color:var(--text-muted)">اسحب سؤالًا إلى الصفحة، أو اكتب <code dir="ltr" style="{{kbd}}">@</code> في أي نص. اسحب قسمًا كاملًا لإضافة جدول إجاباته.</span>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- Blocks tab -->
+          <sc-if value="{{panelBlocks}}" hint-placeholder-val="{{no}}">
+            <div style="display:flex;flex-direction:column;min-width:0">
+              <sc-for list="{{blockGroups}}" as="g" hint-placeholder-count="3">
+                <div style="padding:10px 12px 2px">
+                  <h3 style="margin:0;font-size:11.5px;line-height:16px;font-weight:500;color:var(--text-muted)">{{g.title}}</h3>
+                </div>
+                <div style="display:flex;flex-direction:column;padding-inline:8px;padding-bottom:4px">
+                  <sc-for list="{{g.items}}" as="b" hint-placeholder-count="5">
+                    <button style="{{blockRowStyle}}">
+                      <span style="{{tileSmall}}">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{b.icon}}"></path></svg>
+                      </span>
+                      <span style="flex:1;min-width:0;display:flex;flex-direction:column;text-align:start">
+                        <span style="font-size:12.5px;line-height:18px;font-weight:500;color:var(--text-hi)">{{b.label}}</span>
+                        <span style="font-size:11px;line-height:16px;color:var(--text-muted)">{{b.desc}}</span>
+                      </span>
+                    </button>
+                  </sc-for>
+                </div>
+              </sc-for>
+              <div style="margin-top:auto;border-block-start:1px solid var(--border);padding:10px 12px">
+                <span style="font-size:11.5px;line-height:17px;color:var(--text-muted)">انقر على عنصر لإضافته عند المؤشر، أو اسحبه إلى الصفحة.</span>
+              </div>
+            </div>
+          </sc-if>
+
+          <!-- Outline tab -->
+          <sc-if value="{{panelOutline}}" hint-placeholder-val="{{no}}">
+            <div style="display:flex;flex-direction:column;min-width:0;padding-block:8px">
+              <sc-for list="{{outline}}" as="o" hint-placeholder-count="7">
+                <button style="{{o.style}}">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="{{o.icon}}"></path></svg>
+                  <span style="flex:1;min-width:0;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{o.label}}</span>
+                  <sc-if value="{{o.notAdded}}" hint-placeholder-val="{{no}}">
+                    <span style="font-size:11px;color:var(--text-muted);flex:none">غير مضاف</span>
+                  </sc-if>
+                </button>
+              </sc-for>
+              <div style="margin-top:auto;border-block-start:1px solid var(--border);padding:10px 12px">
+                <span style="font-size:11.5px;line-height:17px;color:var(--text-muted)">انقر للانتقال إلى عنوان أو عنصر.</span>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <!-- Canvas: grey workbench, page in real mm geometry -->
+        <div style="flex:999 1 400px;min-width:0;background:var(--bg-accented);padding:20px 20px 10px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:0">
+
+          <div style="width:100%;max-width:520px;background:var(--paper);border-radius:2px;box-shadow:0 1px 3px rgba(27,25,49,0.14);box-sizing:border-box;position:relative;padding:40px 30px 26px;display:flex;flex-direction:column;gap:14px;color:#1b1931">
+
+            <!-- running header band, drawn inside the top margin -->
+            <div style="position:absolute;top:0;inset-inline:30px;height:30px;border-block-end:1px dashed #4f46e5;display:flex;align-items:center;gap:8px;user-select:none">
+              <img src="{{logoBlack}}" alt="الشعار" style="max-height:60%;max-width:84px;width:auto;display:block">
+              <span style="margin-inline-start:auto;font-size:9px;line-height:12px;color:#5a556b">صفحة ١ من ٦</span>
+              <span style="position:absolute;top:-9px;inset-inline-start:0;background:#eef2ff;color:#4338ca;font-size:9px;line-height:14px;padding:0 6px;border-radius:999px;white-space:nowrap">الترويسة · تتكرر في كل صفحة</span>
+            </div>
+
+            <h2 style="margin:0;font-size:18px;line-height:28px;font-weight:600;color:#1b1931">تقرير التفتيش الميداني</h2>
+            <p style="margin:0;font-size:11.5px;line-height:19px;color:#35324b">
+              زيارة المركز بتاريخ <span style="{{chipQuestion}}">@ تاريخ_الزيارة</span> من قِبل <span style="{{chipPerson}}">@ الاسم الكامل</span>، وبلغت درجة الالتزام <span style="{{chipCalc}}">@ درجة الالتزام</span>.
+            </p>
+
+            <!-- answerTable node (RbNodeFrame), selected -->
+            <div style="{{nodeFrameSelected}}">
+              <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;font-size:11px;color:#5a556b">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" style="color:#9aa0ab;flex:none" aria-hidden="true"><circle cx="9" cy="6" r="1.3"></circle><circle cx="15" cy="6" r="1.3"></circle><circle cx="9" cy="12" r="1.3"></circle><circle cx="15" cy="12" r="1.3"></circle><circle cx="9" cy="18" r="1.3"></circle><circle cx="15" cy="18" r="1.3"></circle></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#5a556b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 4h16v16H4zM4 10h16M4 16h16M10 4v16"></path></svg>
+                <span style="font-weight:500;color:#1b1931">جدول الإجابات</span>
+                <span style="margin-inline-start:auto">في «بيانات الأسرة»</span>
+              </div>
+              <div style="padding:0 10px 10px;display:flex;flex-direction:column">
+                <sc-for list="{{answerRows}}" as="r" hint-placeholder-count="4">
+                  <div style="{{r.row}}">
+                    <span style="font-size:11px;line-height:18px;color:#35324b">{{r.label}}</span>
+                    <span style="{{valueChip}}">{{r.value}}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+
+            <!-- callout -->
+            <div style="background:#fff7ed;box-shadow:inset 0 0 0 1px #fed7aa;border-radius:6px;padding:9px 11px;display:flex;align-items:flex-start;gap:8px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><path d="M12 9v4M12 17h.01"></path><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"></path></svg>
+              <span style="font-size:11px;line-height:18px;color:#7c2d12">تحتاج ثلاث ملاحظات إلى متابعة خلال أسبوعين.</span>
+            </div>
+
+            <div style="padding-block-start:8px;border-block-start:1px solid #e6ddcc;display:flex;align-items:center;gap:8px">
+              <span style="font-size:9px;line-height:12px;color:#5a556b">مقدَّم من مؤشرات</span>
+            </div>
+          </div>
+
+          <!-- page-break row, drawn as an overlay inside the page -->
+          <div style="width:100%;max-width:520px;display:flex;align-items:center;gap:8px;padding-block:8px;font-size:11px;color:var(--text-muted)">
+            <span style="display:inline-flex;align-items:center;gap:5px;background:var(--bg-elevated);border-radius:4px;padding:2px 6px;font-size:10.5px">
+              <img src="{{logoBlack}}" alt="" style="height:11px;max-width:46px;object-fit:contain;display:block">
+              تتكرر الترويسة
+            </span>
+            <span style="flex:1;height:1px;background:var(--bg-accented)"></span>
+            <span style="background:var(--bg-elevated);border-radius:999px;padding:2px 9px;box-shadow:inset 0 0 0 1px var(--border);white-space:nowrap">الصفحة ٢ من ٦ · فاصل تلقائي</span>
+            <span style="flex:1;height:1px;background:var(--bg-accented)"></span>
+          </div>
+
+          <!-- status pill + sheet switch, in their own row under the page -->
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px;padding-block:8px 4px">
+            <span role="status" style="{{pageMapPill}}">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+              ٦ صفحات
+            </span>
+            <div style="{{sheetSwitch}}" role="group" aria-label="صفحات التقرير">
+              <span style="{{sheetOff}}">الغلاف</span>
+              <span style="{{sheetOn}}">المتن</span>
+              <span style="{{sheetOff}}">الختام <span style="color:var(--text-dimmed)">+</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inspector: 328px -->
+        <div style="flex:1 1 280px;max-width:328px;background:var(--bg);border-inline-start:1px solid var(--border);box-sizing:border-box;display:flex;flex-direction:column;min-width:0">
+          <h2 style="margin:0;border-block-end:1px solid var(--border);padding:12px 16px;font-size:13.5px;line-height:20px;font-weight:600;color:var(--text-hi)">إعدادات العنصر</h2>
+          <div style="padding:12px;display:flex;flex-direction:column;gap:12px">
+
+            <!-- block identity card -->
+            <div style="{{inspectorCard}}">
+              <div style="display:flex;align-items:center;gap:9px;padding:11px 14px">
+                <span style="{{tileSmall}}">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M4 16h16M10 4v16"></path></svg>
+                </span>
+                <div style="min-width:0">
+                  <h3 style="margin:0;font-size:14px;line-height:21px;font-weight:600;color:var(--text-hi)">جدول الإجابات</h3>
+                  <span style="font-size:11.5px;line-height:16px;color:var(--text-muted)">في بداية التقرير</span>
+                </div>
+              </div>
+              <div style="border-block-start:1px solid var(--border-muted);background:var(--bg-muted);padding:7px 14px">
+                <span style="font-size:11.5px;line-height:17px;color:var(--text-toned)">الأسئلة وإجاباتها، في صف لكل سؤال.</span>
+              </div>
+            </div>
+
+            <!-- rows card -->
+            <div style="{{inspectorCard}}">
+              <div style="display:flex;align-items:center;gap:9px;padding:10px 14px">
+                <h3 style="margin:0;font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi);flex:1;min-width:0">الصفوف</h3>
+                <span style="{{warnBadge}}">1 ليست في هذا الاستبيان</span>
+              </div>
+              <div style="border-block-start:1px solid var(--border-muted);display:flex;flex-direction:column">
+                <sc-for list="{{inspectorRows}}" as="ir" hint-placeholder-count="4">
+                  <div style="{{ir.row}}">
+                    <span style="flex:1;min-width:0;display:flex;flex-direction:column">
+                      <span style="font-size:12.5px;line-height:18px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ir.label}}</span>
+                      <sc-if value="{{ir.missing}}" hint-placeholder-val="{{no}}">
+                        <span style="font-size:11px;line-height:16px;color:var(--warning)">غير موجود في هذا الاستبيان</span>
+                      </sc-if>
+                    </span>
+                    <span style="display:flex;gap:1px;flex:none">
+                      <span aria-hidden="true" style="{{ghostIconSmall}}">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"></path></svg>
+                      </span>
+                      <span aria-hidden="true" style="{{ghostIconSmall}}">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+                      </span>
+                      <span aria-hidden="true" style="{{ghostIconSmall}}">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+                      </span>
+                    </span>
+                  </div>
+                </sc-for>
+              </div>
+              <div style="border-block-start:1px solid var(--border-muted);background:var(--bg-muted);padding:8px 14px">
+                <span style="font-size:11.5px;line-height:17px;color:var(--primary);font-weight:500">+ إضافة سؤال</span>
+              </div>
+            </div>
+
+            <!-- layout card -->
+            <div style="{{inspectorCard}}">
+              <div style="padding:10px 14px">
+                <h3 style="margin:0;font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">التخطيط</h3>
+              </div>
+              <div style="border-block-start:1px solid var(--border-muted);padding:11px 14px;display:flex;flex-direction:column;gap:7px">
+                <label style="{{layoutOn}}">
+                  <input type="radio" name="rb-layout" checked style="position:absolute;opacity:0;width:0;height:0">
+                  <span style="font-size:12.5px;line-height:18px;font-weight:500;color:var(--text-hi)">جدول</span>
+                  <span style="font-size:11px;line-height:16px;color:var(--text-muted)">التسمية والإجابة جنبًا إلى جنب</span>
+                </label>
+                <label style="{{layoutOff}}">
+                  <input type="radio" name="rb-layout" style="position:absolute;opacity:0;width:0;height:0">
+                  <span style="font-size:12.5px;line-height:18px;font-weight:500;color:var(--text-hi)">عمودان</span>
+                  <span style="font-size:11px;line-height:16px;color:var(--text-muted)">زوجان من الأسئلة والإجابات في كل صف</span>
+                </label>
+                <label style="{{layoutOff}}">
+                  <input type="radio" name="rb-layout" style="position:absolute;opacity:0;width:0;height:0">
+                  <span style="font-size:12.5px;line-height:18px;font-weight:500;color:var(--text-hi)">بطاقات</span>
+                  <span style="font-size:11px;line-height:16px;color:var(--text-muted)">الإجابة أسفل التسمية، للإجابات الطويلة</span>
+                </label>
+              </div>
+              <div style="border-block-start:1px solid var(--border-muted);display:flex;flex-direction:column">
+                <label style="{{inspectorRowPlain}}">
+                  <span style="flex:1;min-width:0;display:flex;flex-direction:column">
+                    <span style="font-size:12.5px;line-height:18px;color:var(--text)">تخطي الأسئلة بلا إجابة</span>
+                    <span style="font-size:11px;line-height:16px;color:var(--text-muted)">تُحذف الصفوف التي لا إجابة لها</span>
+                  </span>
+                  <input type="checkbox" checked style="{{checkbox}}">
+                </label>
+                <label style="{{inspectorRowPlain}}">
+                  <span style="flex:1;min-width:0;display:flex;flex-direction:column">
+                    <span style="font-size:12.5px;line-height:18px;color:var(--text)">تكرار التسميات بعد فاصل الصفحة</span>
+                    <span style="font-size:11px;line-height:16px;color:var(--text-muted)">يُبقي الجداول الطويلة مقروءة</span>
+                  </span>
+                  <input type="checkbox" checked style="{{checkbox}}">
+                </label>
+              </div>
+            </div>
+
+            <!-- visibility card -->
+            <div style="{{inspectorCard}}">
+              <div style="display:flex;align-items:center;gap:9px;padding:10px 14px">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="stroke:var(--text-toned);flex:none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                <h3 style="margin:0;font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">الظهور</h3>
+              </div>
+              <div style="border-block-start:1px solid var(--border-muted);padding:10px 14px">
+                <span style="font-size:12.5px;line-height:19px;color:var(--text)">يظهر دائمًا</span>
+              </div>
+              <div style="border-block-start:1px solid var(--border-muted);background:var(--bg-muted);padding:8px 14px;display:flex;align-items:center;gap:8px">
+                <span style="font-size:11.5px;line-height:17px;color:var(--primary);font-weight:500">+ إظهاره فقط عندما…</span>
+                <span style="margin-inline-start:auto;font-size:11px;color:var(--text-muted)">اختياري</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- JOBS -->
+  <sc-if value="{{isJobs}}" hint-placeholder-val="{{no}}">
+    <div style="padding:20px 40px 44px;max-width:1240px;margin-inline:auto;width:100%;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start">
+
+      <div style="min-width:0;display:flex;flex-direction:column;gap:16px">
+        <p style="margin:0;font-size:13px;line-height:20px;color:var(--text-toned)">تشغيلات جماعية تحوّل تسليمات كثيرة إلى ملفات <span dir="ltr">PDF</span>. تستمر المهمة ما دام من بدأها مسجّلًا دخوله.</p>
+
+        <!-- summary cards -->
+        <div style="display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:12px">
+          <div style="{{cardStyle}};padding:16px">
+            <span style="font-size:13px;line-height:20px;color:var(--text-muted)">قيد التشغيل الآن</span>
+            <div style="font-size:24px;line-height:32px;font-weight:600;color:var(--text-hi);font-variant-numeric:tabular-nums;font-family:var(--idc-kufi)">1</div>
+            <span style="font-size:11.5px;line-height:16px;color:var(--text-muted)">ملفات <span dir="ltr">PDF</span> المتبقية (188)</span>
+          </div>
+          <div style="{{cardStyle}};padding:16px">
+            <span style="font-size:13px;line-height:20px;color:var(--text-muted)">ملفات <span dir="ltr">PDF</span> المنشأة</span>
+            <div style="font-size:24px;line-height:32px;font-weight:600;color:var(--text-hi);font-variant-numeric:tabular-nums;font-family:var(--idc-kufi)">1,204</div>
+            <span style="font-size:11.5px;line-height:16px;color:var(--text-muted)">آخر 7 أيام</span>
+          </div>
+          <div style="{{cardStyle}};padding:16px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+            <div style="min-width:0">
+              <span style="font-size:13px;line-height:20px;color:var(--text-muted)">ملفات <span dir="ltr">PDF</span> التي فشلت</span>
+              <div style="font-size:24px;line-height:32px;font-weight:600;color:var(--text-hi);font-variant-numeric:tabular-nums;font-family:var(--idc-kufi)">4</div>
+              <span style="font-size:11.5px;line-height:16px;color:var(--text-muted)">في مهام مكتملة (1)</span>
+            </div>
+            <button style="{{smallOutlineStyle}}">إعادة محاولة الكل</button>
+          </div>
+        </div>
+
+        <!-- filters -->
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+          <div style="flex:1 1 180px;max-width:280px;display:flex;align-items:center;gap:9px;background:var(--bg);border:1px solid var(--border-accented);border-radius:10px;padding-inline:12px;height:44px">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="stroke:var(--text-muted);flex:none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input type="search" placeholder="ابحث في المهام أو التقارير أو الاستبيانات" aria-label="بحث" style="{{searchStyleSm}}">
+          </div>
+          <div style="display:flex;gap:0" role="group" aria-label="الحالة">
+            <button style="{{segFirst}}">الكل</button>
+            <button style="{{segMid}}">قيد التشغيل</button>
+            <button style="{{segMid}}">متوقفة</button>
+            <button style="{{segMid}}">مكتملة</button>
+            <button style="{{segLast}}">فيها إخفاقات</button>
+          </div>
+          <select aria-label="الفترة" style="{{selectStyle}}">
+            <option selected>آخر 30 يومًا</option>
+            <option>آخر 7 أيام</option>
+            <option>كل الأوقات</option>
+          </select>
+        </div>
+
+        <!-- jobs table -->
+        <div style="border:1px solid var(--border);border-radius:8px;overflow:hidden">
+          <div style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse;min-width:620px">
+              <thead>
+                <tr style="background:var(--bg-muted);color:var(--text-muted);font-size:11.5px;line-height:16px">
+                  <th style="text-align:start;font-weight:500;padding:8px 14px;width:30%">المهمة</th>
+                  <th style="text-align:start;font-weight:500;padding:8px 10px;width:16%">الحالة</th>
+                  <th style="text-align:start;font-weight:500;padding:8px 10px;width:19%">التقدّم</th>
+                  <th style="text-align:start;font-weight:500;padding:8px 10px;width:16%">البدء</th>
+                  <th style="text-align:end;font-weight:500;padding:8px 14px;width:19%"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">الإجراءات</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <sc-for list="{{jobs}}" as="j" hint-placeholder-count="4">
+                  <tr style="border-block-start:1px solid var(--border-muted);vertical-align:top">
+                    <td style="padding:11px 14px">
+                      <bdi style="display:block;font-size:12.5px;line-height:18px;font-weight:500;color:var(--text-hi)">{{j.title}}</bdi>
+                      <span style="display:block;font-size:11px;line-height:16px;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{j.source}}</span>
+                    </td>
+                    <td style="padding:11px 10px">
+                      <span style="{{j.badge}}">{{j.status}}</span>
+                      <sc-if value="{{j.hasReason}}" hint-placeholder-val="{{no}}">
+                        <span style="display:block;margin-top:4px;font-size:11px;line-height:15px;color:var(--text-muted)">{{j.reason}}</span>
+                      </sc-if>
+                    </td>
+                    <td style="padding:11px 10px">
+                      <div style="height:6px;border-radius:999px;background:var(--bg-elevated);overflow:hidden"><div style="{{j.bar}}"></div></div>
+                      <span style="display:block;margin-top:4px;font-size:11px;line-height:15px;color:var(--text-muted);font-variant-numeric:tabular-nums">{{j.progress}}</span>
+                    </td>
+                    <td style="padding:11px 10px;font-size:11px;line-height:16px;color:var(--text-muted)">{{j.started}}</td>
+                    <td style="padding:11px 14px">
+                      <div style="display:flex;align-items:center;gap:4px;justify-content:flex-end">
+                        <button style="{{smallOutlineStyle}}">{{j.action}}</button>
+                        <span aria-hidden="true" style="{{ghostIconSmall}}">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>
+                        </span>
+                      </div>
+                    </td>
+                  </tr>
+                </sc-for>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--text-muted)">
+          <span style="font-variant-numeric:tabular-nums">1–4 من 4 مهمة</span>
+          <span style="margin-inline-start:auto">لكل صفحة 25</span>
+        </div>
+      </div>
+
+      <!-- aside -->
+      <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+        <div style="{{cardStyle}}">
+          <div style="{{panelHeader}}">
+            <span style="{{tilePrimary}}">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M12 11v5"></path></svg>
+            </span>
+            <h2 style="{{panelTitle}};flex:1;min-width:0">كيف تعمل المهام</h2>
+          </div>
+          <dl style="margin:0;display:flex;flex-direction:column">
+            <div style="{{rowStyle}}">
+              <dt style="font-size:12.5px;line-height:18px;font-weight:500;color:var(--text-hi)">على جلستك</dt>
+              <dd style="margin:0;font-size:12px;line-height:18px;color:var(--text-muted)">تصنع المهمة الملفات باسم من بدأها، فترى ما يمكنه رؤيته.</dd>
+            </div>
+            <div style="{{rowStyle}}">
+              <dt style="font-size:12.5px;line-height:18px;font-weight:500;color:var(--text-hi)">تتوقف إذا غادرت</dt>
+              <dd style="margin:0;font-size:12px;line-height:18px;color:var(--text-muted)">إذا سجّل خروجه تنتظر، ويمكن لأي شخص لديه صلاحية التقارير استئنافها على جلسته.</dd>
+            </div>
+            <div style="padding:11px 16px">
+              <dt style="font-size:12.5px;line-height:18px;font-weight:500;color:var(--text-hi)">تعيد المحاولة وحدها</dt>
+              <dd style="margin:0;font-size:12px;line-height:18px;color:var(--text-muted)">يُعاد تشغيل كل ملف فشل حتى عدد المحاولات المحدد في الإعدادات.</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div style="{{cardStyle}}">
+          <div style="{{panelHeader}}">
+            <span style="{{tilePrimary}}">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+            </span>
+            <h2 style="{{panelTitle}};flex:1;min-width:0">الإنشاء التلقائي اليومي</h2>
+            <span style="{{successBadge}}">مفعّل لاستبيانين</span>
+          </div>
+          <div style="padding:12px 16px;display:flex;flex-direction:column;gap:8px">
+            <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px;font-size:12.5px;line-height:18px">
+              <span style="color:var(--text-muted)">آخر تشغيل</span>
+              <span style="color:var(--text)">اليوم 07:12 · ملفات PDF (36)</span>
+              <span style="color:var(--text-muted)">التشغيل التالي</span>
+              <span style="color:var(--text)">غدًا، بعد 07:00</span>
+            </div>
+            <span style="font-size:11.5px;line-height:17px;color:var(--text-muted)">مرة واحدة في اليوم على الأكثر، عند أول زيارة من شخص لديه صلاحية. لا شيء يعمل في الخلفية.</span>
+          </div>
+          <div style="{{panelFooter}};display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <button style="{{smallOutlineStyle}}">تشغيل الآن</button>
+            <span style="font-size:12px;font-weight:500;color:var(--primary)">اختيار الاستبيانات</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- BRAND KITS — master / detail, not a card grid -->
+  <sc-if value="{{isBrand}}" hint-placeholder-val="{{no}}">
+    <div style="padding:20px 40px 44px;max-width:1240px;margin-inline:auto;width:100%;box-sizing:border-box;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start">
+
+      <!-- Kit rail -->
+      <nav aria-label="الهوية البصرية" style="display:flex;flex-direction:column;gap:6px;min-width:0">
+        <h2 style="margin:0 0 2px;font-size:11px;line-height:16px;font-weight:600;letter-spacing:0.04em;color:var(--text-muted)">الهوية البصرية</h2>
+        <sc-for list="{{kits}}" as="k" hint-placeholder-count="3">
+          <button style="{{k.railStyle}}">
+            <span style="display:flex;gap:4px;flex:none;margin-top:3px">
+              <span style="{{k.dotPrimary}}"></span>
+              <span style="{{k.dotAccent}}"></span>
+            </span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;text-align:start">
+              <bdi style="font-size:12.5px;line-height:18px;color:var(--text-hi);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{k.title}}</bdi>
+              <span style="font-size:11px;line-height:16px;color:var(--text-muted)">{{k.sub}}</span>
+            </span>
+          </button>
+        </sc-for>
+        <button style="{{smallOutlineStyle}};margin-top:4px;justify-content:center;width:100%">+ هوية بصرية جديدة</button>
+      </nav>
+
+      <!-- Detail -->
+      <div style="min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start">
+
+        <div style="min-width:0;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap">
+            <div style="flex:1 1 220px;min-width:0;display:flex;flex-direction:column;gap:5px">
+              <label for="rb-kit-name" style="{{propLabel}}">الاسم</label>
+              <input id="rb-kit-name" type="text" dir="auto" value="هوية أمانة العاصمة المقدسة" style="{{propInput}}">
+              <span style="font-size:11px;line-height:16px;color:var(--text-muted)">يظهر في اختيار الهوية داخل محرر التقرير، ويجب أن يكون فريدًا.</span>
+            </div>
+            <button style="{{smallOutlineStyle}}">نسخ</button>
+            <span aria-hidden="true" style="{{ghostIconStyle}}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.5"></circle><circle cx="12" cy="12" r="1.5"></circle><circle cx="19" cy="12" r="1.5"></circle></svg>
+            </span>
+          </div>
+
+          <!-- Panel: logo -->
+          <div style="{{cardStyle}}">
+            <div style="{{panelHeader}}">
+              <span style="{{tilePrimary}}">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3zM3 15l5-5 4 4 3-3 6 6"></path></svg>
+              </span>
+              <h2 style="{{panelTitle}};flex:1;min-width:0">الشعار</h2>
+            </div>
+            <div style="display:flex;flex-direction:column">
+              <div style="{{brandRow}}">
+                <div style="{{brandLabel}}">
+                  <span style="{{settingTitle}}">الشعار على الصفحات الفاتحة</span>
+                </div>
+                <div style="flex:1;min-width:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                  <span style="width:96px;height:48px;border-radius:6px;background:#fffdf8;box-shadow:inset 0 0 0 1px var(--border);display:flex;align-items:center;justify-content:center;padding:6px;box-sizing:border-box;flex:none">
+                    <img src="{{logoBlack}}" alt="" style="max-height:100%;max-width:100%;object-fit:contain;display:block">
+                  </span>
+                  <button style="{{tinyOutlineStyle}}">استبدال</button>
+                  <span aria-label="إزالة الشعار" style="{{ghostIconSmall}}">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"></path></svg>
+                  </span>
+                </div>
+              </div>
+              <div style="{{brandRowLast}}">
+                <div style="{{brandLabel}}">
+                  <span style="{{settingTitle}}">الشعار على الأغلفة الداكنة</span>
+                  <span style="{{settingHint}}">اختياري · يُستخدم الشعار الفاتح إن لم يوجد</span>
+                </div>
+                <div style="flex:1;min-width:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                  <span style="width:96px;height:48px;border-radius:6px;background:#1E1B4B;box-shadow:inset 0 0 0 1px var(--border);display:flex;align-items:center;justify-content:center;padding:6px;box-sizing:border-box;flex:none">
+                    <img src="{{logoWhite}}" alt="" style="max-height:100%;max-width:100%;object-fit:contain;display:block">
+                  </span>
+                  <button style="{{tinyOutlineStyle}}">استبدال</button>
+                </div>
+              </div>
+            </div>
+            <div style="{{panelFooter}}">
+              <span style="font-size:11.5px;line-height:17px;color:var(--text-muted)"><span dir="ltr">PNG</span> أو <span dir="ltr">JPEG</span> أو <span dir="ltr">WebP</span>. يُرفع كل شعار مرة واحدة ويُحفظ كرابط، مثل صور الاستبيانات.</span>
+            </div>
+          </div>
+
+          <!-- Panel: colours -->
+          <div style="{{cardStyle}}">
+            <div style="{{panelHeader}}">
+              <span style="{{tilePrimary}}">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 0 1 0-18c4.97 0 9 3.58 9 8 0 2.5-2 4-4 4h-2a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21Z"></path></svg>
+              </span>
+              <h2 style="{{panelTitle}};flex:1;min-width:0">الألوان</h2>
+            </div>
+            <div style="display:flex;flex-direction:column">
+              <sc-for list="{{brandColors}}" as="c" hint-placeholder-count="4">
+                <div style="{{c.row}}">
+                  <div style="{{brandLabel}}">
+                    <span style="{{settingTitle}}">{{c.name}}</span>
+                    <span style="{{settingHint}}">{{c.hint}}</span>
+                  </div>
+                  <div style="flex:1;min-width:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                    <span style="{{c.swatch}}" aria-hidden="true"></span>
+                    <input type="text" dir="ltr" value="{{c.hex}}" aria-label="القيمة السداسية" style="{{hexInput}}">
+                    <sc-if value="{{c.warn}}" hint-placeholder-val="{{no}}">
+                      <span style="font-size:11px;line-height:16px;color:var(--warning);flex:1;min-width:140px">النص الأبيض على هذا اللون صعب القراءة. اختر لونًا أغمق.</span>
+                    </sc-if>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+
+          <!-- Panel: typography -->
+          <div style="{{cardStyle}}">
+            <div style="{{panelHeader}}">
+              <span style="{{tilePrimary}}">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h16v2M9 19h6M12 5v14"></path></svg>
+              </span>
+              <h2 style="{{panelTitle}};flex:1;min-width:0">الخطوط</h2>
+            </div>
+            <div style="display:flex;flex-direction:column">
+              <div style="{{brandRow}}">
+                <div style="{{brandLabel}}"><span style="{{settingTitle}}">العناوين</span></div>
+                <div style="flex:1;min-width:0;display:flex;gap:8px;flex-wrap:wrap">
+                  <select aria-label="خط العناوين" style="{{propInput}};max-width:200px"><option selected>IBM Plex Sans Arabic</option></select>
+                  <select aria-label="سُمك العناوين" style="{{propInput}};max-width:120px"><option selected>عريض</option><option>شبه عريض</option></select>
+                </div>
+              </div>
+              <div style="{{brandRow}}">
+                <div style="{{brandLabel}}"><span style="{{settingTitle}}">نص المتن</span></div>
+                <select aria-label="خط المتن" style="{{propInput}};flex:1;max-width:200px"><option selected>IBM Plex Sans Arabic</option></select>
+              </div>
+              <div style="{{brandRowLast}}">
+                <div style="{{brandLabel}}"><span style="{{settingTitle}}">حجم المتن</span></div>
+                <select aria-label="حجم المتن" style="{{propInput}};flex:1;max-width:100px"><option selected>11 pt</option><option>12 pt</option></select>
+              </div>
+            </div>
+            <div style="{{panelFooter}}">
+              <span style="font-size:11.5px;line-height:17px;color:var(--text-muted)">الخطوط تأتي من التطبيق، وهي اليوم <span dir="ltr">IBM Plex Sans Arabic</span> الذي يغطي العربية والإنجليزية.</span>
+            </div>
+          </div>
+
+          <!-- Panel: page -->
+          <div style="{{cardStyle}}">
+            <div style="{{panelHeader}}">
+              <span style="{{tilePrimary}}">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h11l5 5v13H4zM15 3v5h5"></path></svg>
+              </span>
+              <h2 style="{{panelTitle}};flex:1;min-width:0">إعدادات الصفحة الافتراضية</h2>
+            </div>
+            <div style="display:flex;flex-direction:column">
+              <div style="{{brandRow}}">
+                <div style="{{brandLabel}}"><span style="{{settingTitle}}">الورق</span></div>
+                <select aria-label="الورق" style="{{propInput}};flex:1;max-width:200px">
+                  <option selected><span dir="ltr">A4</span> · طولي</option>
+                  <option>A4 · عرضي</option>
+                  <option>Letter · طولي</option>
+                </select>
+              </div>
+              <label style="{{brandRowInline}}">
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column">
+                  <span style="{{settingTitle}}">الشعار في الترويسة</span>
+                  <span style="{{settingHint}}">في كل صفحة بعد الغلاف</span>
+                </span>
+                <input type="checkbox" checked style="{{checkbox}}">
+              </label>
+              <label style="{{brandRowInline}}">
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column">
+                  <span style="{{settingTitle}}">أرقام الصفحات</span>
+                  <span style="{{settingHint}}">أسفل الصفحة</span>
+                </span>
+                <input type="checkbox" checked style="{{checkbox}}">
+              </label>
+              <div style="{{brandRowLast}}">
+                <div style="{{brandLabel}}"><span style="{{settingTitle}}">نص التذييل</span></div>
+                <input type="text" dir="auto" value="مقدَّم من مؤشرات" style="{{propInput}};flex:1;max-width:280px">
+              </div>
+            </div>
+          </div>
+
+          <!-- save bar -->
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <span style="font-size:12px;line-height:18px;color:var(--text-muted)">تُحدَّث التقارير أعلاه عند إنشائها في المرة القادمة.</span>
+            <div style="margin-inline-start:auto;display:flex;gap:8px">
+              <button style="{{smallOutlineStyle}};opacity:0.5">تجاهل التغييرات</button>
+              <button style="{{primaryButtonStyle}}">حفظ التغييرات</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right aside: preview + used by -->
+        <aside aria-label="المعاينة" style="display:flex;flex-direction:column;gap:18px;min-width:0">
+          <div style="{{cardStyle}}">
+            <div style="{{panelHeader}}">
+              <span style="{{tilePrimary}}">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              </span>
+              <h2 style="{{panelTitle}};flex:1;min-width:0">المعاينة</h2>
+            </div>
+            <div style="padding:16px;border-block-start:1px solid var(--border-muted)">
+              <!-- miniature sample page, live-bound to the draft -->
+              <div aria-hidden="true" style="border-radius:8px;overflow:hidden;background:#fffdf8;box-shadow:inset 0 0 0 1px var(--border)">
+                <div style="background:#1E1B4B;color:#fffdf8;padding:11px 14px;display:flex;align-items:center;gap:10px">
+                  <span style="width:64px;height:32px;background:rgba(255,255,255,0.10);border-radius:4px;display:flex;align-items:center;justify-content:center;flex:none;padding:4px;box-sizing:border-box">
+                    <img src="{{logoWhite}}" alt="" style="max-height:100%;max-width:100%;object-fit:contain;display:block">
+                  </span>
+                  <span style="min-width:0">
+                    <span style="display:block;font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">هوية أمانة العاصمة المقدسة</span>
+                    <span style="display:block;font-size:10.5px;opacity:0.8">المنشأة · التاريخ</span>
+                  </span>
+                </div>
+                <div style="padding:14px;color:#1b1931">
+                  <span style="display:block;font-size:12.5px;font-weight:600;color:#4F46E5;margin-bottom:8px">الملخص</span>
+                  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">
+                    <span style="font-size:22px;line-height:28px;font-weight:700;color:#D97706;font-family:var(--idc-kufi)">4.2</span>
+                    <span style="flex:1;height:6px;border-radius:999px;background:#eef0f3;overflow:hidden"><span style="display:block;width:72%;height:6px;background:#4F46E5"></span></span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#e6ddcc;border-radius:4px;overflow:hidden">
+                    <span style="background:#1E1B4B;color:#fffdf8;font-size:10.5px;padding:5px 8px">المنطقة</span>
+                    <span style="background:#1E1B4B;color:#fffdf8;font-size:10.5px;padding:5px 8px">الدرجة</span>
+                    <span style="background:#fffdf8;font-size:10.5px;padding:5px 8px">الاستقبال</span>
+                    <span style="background:#fffdf8;font-size:10.5px;padding:5px 8px">4</span>
+                  </div>
+                </div>
+                <div style="border-block-start:1px solid #e6ddcc;padding:7px 14px;display:flex;align-items:center;gap:8px;font-size:10px;color:#5a556b">
+                  <span>مقدَّم من مؤشرات</span>
+                  <span style="margin-inline-start:auto">2</span>
+                </div>
+              </div>
+            </div>
+            <div style="{{panelFooter}}">
+              <span style="font-size:11.5px;line-height:17px;color:var(--text-muted)">صفحة نموذجية. الخطوط تأتي من التطبيق.</span>
+            </div>
+          </div>
+
+          <div style="{{cardStyle}}">
+            <div style="{{panelHeader}}">
+              <span style="{{tilePrimary}}">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+              </span>
+              <h2 style="{{panelTitle}};flex:1;min-width:0">مستخدمة في</h2>
+              <span style="{{neutralBadge}}">4</span>
+            </div>
+            <div style="display:flex;flex-direction:column">
+              <sc-for list="{{usedBy}}" as="u" hint-placeholder-count="4">
+                <div style="{{rowStyle}}">
+                  <bdi style="font-size:12.5px;line-height:18px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block">{{u}}</bdi>
+                </div>
+              </sc-for>
+            </div>
+            <div style="{{panelFooter}}">
+              <span style="font-size:11.5px;line-height:17px;color:var(--text-muted)">القيم التي غيّرها تقرير لنفسه تبقى كما هي.</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </sc-if>
+
+  <!-- SETTINGS -->
+  <sc-if value="{{isSettings}}" hint-placeholder-val="{{no}}">
+    <div style="padding:24px 40px 44px;max-width:1240px;margin-inline:auto;width:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:18px">
+      <div style="{{cardStyle}}">
+        <div style="{{panelHeader}}">
+          <span style="{{tilePrimary}}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"></path></svg>
+          </span>
+          <div style="min-width:0;flex:1">
+            <h2 style="{{panelTitle}}">التقارير التلقائية</h2>
+            <p style="{{panelDesc}}">الاستبيانات التي لا تملك تقريرًا تحصل على واحد مبني من أسئلتها.</p>
+          </div>
+          <span style="{{successBadge}}">مفعّلة</span>
+        </div>
+        <div style="display:flex;flex-direction:column">
+          <div style="{{settingRow}}">
+            <div style="{{settingLabel}}">
+              <span style="{{settingTitle}}">تفعيل التقارير التلقائية</span>
+              <span style="{{settingHint}}">إيقاف هذا الخيار يخفي التقارير التلقائية ولا يحذف شيئًا.</span>
+            </div>
+            <label style="flex:1;min-width:0;display:flex;align-items:center;gap:10px;cursor:pointer">
+              <input type="checkbox" checked style="{{checkbox}}">
+              <span style="font-size:13px;line-height:20px;color:var(--text)">مفعّلة لكل الاستبيانات</span>
+            </label>
+          </div>
+          <div style="{{settingRow}}">
+            <div style="{{settingLabel}}">
+              <span style="{{settingTitle}}">الهوية البصرية الافتراضية</span>
+              <span style="{{settingHint}}">تُطبَّق على التقارير التلقائية.</span>
+            </div>
+            <select style="{{selectStyleWide}}">
+              <option selected>هوية أمانة العاصمة المقدسة</option>
+            </select>
+          </div>
+          <div style="{{settingRowLast}}">
+            <div style="{{settingLabel}}">
+              <span style="{{settingTitle}}">التقويم والأرقام</span>
+              <span style="{{settingHint}}">تظهر في ترويسة كل تقرير.</span>
+            </div>
+            <div style="flex:1;min-width:0;display:flex;gap:10px;flex-wrap:wrap">
+              <label style="{{checkRow}}"><input type="checkbox" checked style="{{checkbox}}">التقويم الهجري</label>
+              <label style="{{checkRow}}"><input type="checkbox" checked style="{{checkbox}}">الأرقام العربية الشرقية</label>
+            </div>
+          </div>
+        </div>
+        <div style="{{panelFooter}}">
+          <span style="font-size:12px;line-height:16px;color:var(--text-muted)">يراها المسؤولون فقط.</span>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["light","dark"],"default":"light","section":"المظهر"},"$preview":{"width":1280,"height":1400}}'>
+const LOGO_BLACK = 'assets/4e623b9718c7a74868b4879d43d1a7f8.svg';
+const LOGO_WHITE = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+const LIGHT = {
+  canvas: '#f4efe5', bg: '#fffdf8', bgMuted: '#f8f4ec', bgElevated: '#f0eadf', bgAccented: '#e6ddcc',
+  border: '#e6ddcc', borderMuted: '#f0eadf', borderAccented: '#d6cab4',
+  text: '#35324b', textHi: '#1b1931', textToned: '#4a4660', textMuted: '#5a556b', textDimmed: '#9aa0ab',
+  primary: '#4f46e5', primaryFill: '#4f46e5', primarySoft: 'rgba(79,70,229,0.10)',
+  primaryTint: 'rgba(79,70,229,0.05)',
+  success: '#065f46', successSoft: 'rgba(6,95,70,0.10)',
+  info: '#1d4ed8', infoSoft: 'rgba(29,78,216,0.10)',
+  warning: '#92400e', warningSoft: 'rgba(146,64,14,0.10)',
+  error: '#a52421', errorSoft: 'rgba(165,36,33,0.10)',
+  neutralSoft: '#f0eadf', paper: '#fffdf8',
+  shadowCard: '0 1px 2px rgba(27,25,49,0.05), 0 14px 30px -20px rgba(27,25,49,0.28)'
+};
+const DARK = {
+  canvas: '#0d0c1b', bg: '#16142a', bgMuted: '#1a1830', bgElevated: '#211f3b', bgAccented: '#0e0d1c',
+  border: '#2a2746', borderMuted: '#1d1b34', borderAccented: '#3d3a62',
+  text: '#e3ded1', textHi: '#f7f3ea', textToned: '#ccc6b8', textMuted: '#a8a2b7', textDimmed: '#635c91',
+  primary: '#818cf8', primaryFill: '#4f46e5', primarySoft: 'rgba(129,140,248,0.14)',
+  primaryTint: 'rgba(129,140,248,0.07)',
+  success: '#34d399', successSoft: 'rgba(52,211,153,0.14)',
+  info: '#60a5fa', infoSoft: 'rgba(96,165,250,0.14)',
+  warning: '#fbbf24', warningSoft: 'rgba(251,191,36,0.14)',
+  error: '#ff8b7e', errorSoft: 'rgba(255,139,126,0.14)',
+  neutralSoft: '#211f3b', paper: '#fffdf8',
+  shadowCard: '0 18px 36px -22px rgba(0,0,0,0.75)'
+};
+// Tabs as the module's RbPage renders them (locales/ar.json → tabs.*),
+// plus the editor, which is really its own route.
+const TABS = [
+  { id: 'library', label: 'القوالب', icon: 'M9 3h6v3H9zM6 5h2v2h8V5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z' },
+  { id: 'editor', label: 'المحرر', icon: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z' },
+  { id: 'jobs', label: 'المهام', icon: 'M4 6h16M4 12h16M4 18h10', badge: 'قيد التشغيل (1)' },
+  { id: 'brand', label: 'الهوية البصرية', icon: 'M12 21a9 9 0 0 1 0-18c4.97 0 9 3.58 9 8 0 2.5-2 4-4 4h-2a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21Z' },
+  { id: 'settings', label: 'الإعدادات', icon: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19.4 15a1.7 1.7 0 0 0 .34 1.87a2 2 0 1 1-2.83 2.83a1.7 1.7 0 0 0-2.87 1.22V21a2 2 0 1 1-4 0a1.7 1.7 0 0 0-2.87-1.22a2 2 0 1 1-2.83-2.83A1.7 1.7 0 0 0 3 15H3a2 2 0 1 1 0-4a1.7 1.7 0 0 0 1.22-2.87a2 2 0 1 1 2.83-2.83A1.7 1.7 0 0 0 10 3V3a2 2 0 1 1 4 0a1.7 1.7 0 0 0 2.87 1.22a2 2 0 1 1 2.83 2.83A1.7 1.7 0 0 0 21 11h.09a2 2 0 1 1 0 4Z' }
+];
+const SUGGESTIONS = [
+  { survey: 'تقييم الخدمة — فرع العزيزية', report: 'تقرير التفتيش الميداني', pct: 92 },
+  { survey: 'مقابلة الخروج من العيادة', report: 'بطاقة الأداء الربعية', pct: 78 }
+];
+const TEMPLATES = [
+  { title: 'تقرير التفتيش الميداني', survey: 'خط الأساس الأسري', status: 'منشور · الإصدار 4', tone: 'success', edited: '12 أكتوبر', fromAuto: false },
+  { title: 'بطاقة الأداء الربعية', survey: 'تقييم الخدمة — فرع العزيزية', status: 'منشور · الإصدار 2', tone: 'success', edited: '8 أكتوبر', fromAuto: false },
+  { title: 'ملخّص رضا المستفيدين', survey: 'مقابلة الخروج من العيادة', status: 'مسودة · لم تُنشر بعد', tone: 'info', edited: 'أمس', fromAuto: true },
+  { title: 'تقرير مراكز الخدمة', survey: 'لم يُربط بأي استبيان بعد', status: 'مسودة · لم تُنشر بعد', tone: 'info', edited: 'قبل 3 أيام', fromAuto: false },
+  { title: 'التقرير السنوي 2025', survey: 'خط الأساس الأسري +2 أخرى', status: 'مؤرشف', tone: 'neutral', edited: '2 يناير', fromAuto: false }
+];
+const AUTO_SURVEYS = ['مقابلة الخروج من العيادة', 'مراقبة أسعار السوق', 'تقييم تهيئة الموظفين'];
+// The outline tab: cover row, top-level blocks (paragraphs and lists are
+// skipped), then the closing row.
+const OUTLINE = [
+  { label: 'الغلاف', icon: 'M4 3h16v18H4zM4 9h16' },
+  { label: 'جدول الإجابات', sel: true, icon: 'M4 4h16v16H4zM4 10h16M4 16h16M10 4v16' },
+  { label: 'تنبيه', icon: 'M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z' },
+  { label: 'الملاحظات الميدانية', icon: 'M4 6h16M4 11h16M4 16h9' },
+  { label: 'شبكة صور', icon: 'M3 5h18v14H3zM3 15l5-5 4 4 3-3 6 6' },
+  { label: 'خريطة', icon: 'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0ZM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z' },
+  { label: 'توقيع', icon: 'M3 17c4 0 4-9 8-9s4 9 8 9M3 21h18' },
+  { label: 'الصفحة الختامية', notAdded: true, icon: 'M4 3h16v18H4zM9 13l2 2 4-4' }
+];
+const NEXT_STEPS = [
+  { n: 1, label: 'صياغة المحتوى', state: 'current' },
+  { n: 2, label: 'التحقق ببيانات حقيقية', state: 'idle' },
+  { n: 3, label: 'إصلاح المشكلات', state: 'idle', count: 2 },
+  { n: 4, label: 'النشر', state: 'idle' }
+];
+const PANEL_TABS = [
+  { id: 'data', label: 'البيانات' },
+  { id: 'blocks', label: 'العناصر' },
+  { id: 'outline', label: 'المخطط' }
+];
+const DATA_FIELDS = [
+  { label: 'اسم مركز الخدمة', icon: 'M4 7h16M4 12h10', used: true },
+  { label: 'تاريخ الزيارة', icon: 'M4 6h16v15H4zM4 10h16M8 3v4M16 3v4', used: true },
+  { label: 'نوع المنشأة', icon: 'M4 7h16v10H4zM8 11l4 3 4-3' },
+  { label: 'عدد المخالفات', icon: 'M4 9h16M4 15h16M10 3 8 21M16 3l-2 18' },
+  { label: 'صور المخالفات', icon: 'M3 5h18v14H3zM3 15l5-5 4 4 3-3 6 6' },
+  { label: 'توقيع المفتّش', icon: 'M3 17c4 0 4-9 8-9s4 9 8 9M3 21h18' }
+];
+const SUBMISSION_FIELDS = ['رقم التسليم', 'تاريخ الإرسال', 'الموقع'];
+// RB_BLOCKS from editor/blocks.ts — 15 entries, this exact order. There is no
+// chart node in this module.
+const BLOCK_GROUPS = [
+  {
+    title: 'من الاستبيان',
+    items: [
+      { label: 'جدول الإجابات', desc: 'الأسئلة وإجاباتها، في صف لكل سؤال.', icon: 'M4 4h16v16H4zM4 10h16M4 16h16M10 4v16' },
+      { label: 'قسم متكرر', desc: 'يكرّر محتواه لكل إدخال في لوحة متكررة.', icon: 'M4 6h16M4 12h16M4 18h10' },
+      { label: 'شبكة صور', desc: 'صور سؤال رفع الملفات في شبكة.', icon: 'M3 5h18v14H3zM3 15l5-5 4 4 3-3 6 6' },
+      { label: 'خريطة', desc: 'خريطة لموقع التسليم.', icon: 'M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0ZM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z' },
+      { label: 'توقيع', desc: 'توقيع التُقط في الاستبيان.', icon: 'M3 17c4 0 4-9 8-9s4 9 8 9M3 21h18' }
+    ]
+  },
+  {
+    title: 'التخطيط',
+    items: [
+      { label: 'صورة', desc: 'صورة مثل شعار أو مخطط.', icon: 'M3 5h18v14H3zM3 15l5-5 4 4 3-3 6 6' },
+      { label: 'أعمدة', desc: 'ضع العناصر جنبًا إلى جنب.', icon: 'M4 4h6v16H4zM14 4h6v16h-6z' },
+      { label: 'تنبيه', desc: 'ملاحظة بارزة للتنبيه.', icon: 'M12 8h.01M12 11v5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z' },
+      { label: 'فاصل صفحة', desc: 'ابدأ المحتوى التالي في صفحة جديدة.', icon: 'M4 5h16M4 19h16M8 12h8' },
+      { label: 'خط فاصل', desc: 'خط رفيع بين الأقسام.', icon: 'M4 12h16' },
+      { label: 'جدول', desc: 'جدول تملؤه بنفسك.', icon: 'M4 4h16v16H4zM4 12h16M12 4v16' }
+    ]
+  },
+  {
+    title: 'النص',
+    items: [
+      { label: 'عنوان', desc: 'عنوان لقسم.', icon: 'M5 5v14M13 5v14M5 12h8M17 9h3v10' },
+      { label: 'فقرة', desc: 'نص عادي. اكتب @ لإضافة حقل.', icon: 'M4 6h16M4 11h16M4 16h9' },
+      { label: 'قائمة نقطية', desc: 'قائمة نقطية.', icon: 'M9 6h11M9 12h11M9 18h11M5 6h.01M5 12h.01M5 18h.01' },
+      { label: 'قائمة مرقّمة', desc: 'قائمة مرقّمة.', icon: 'M10 6h10M10 12h10M10 18h10M4 6h1v4M4 16h2v4H4' }
+    ]
+  }
+];
+const ANSWER_ROWS = [
+  { label: 'اسم مركز الخدمة', value: 'نص' },
+  { label: 'تاريخ الزيارة', value: 'تاريخ' },
+  { label: 'نوع المنشأة', value: 'اختيار واحد' },
+  { label: 'عدد المخالفات', value: 'رقم' }
+];
+const INSPECTOR_ROWS = [
+  { label: 'اسم مركز الخدمة' },
+  { label: 'تاريخ الزيارة' },
+  { label: 'نوع المنشأة' },
+  { label: 'رقم الترخيص', missing: true }
+];
+// The six job statuses from RbJobStatus, with the action the table shows for
+// each (first match wins in RbJobsTable.primary()).
+const JOBS = [
+  { title: 'تقرير التفتيش الميداني — أكتوبر', source: 'تقرير التفتيش الميداني · خط الأساس الأسري',
+    status: 'قيد التشغيل', tone: 'primary', progress: '412 من 600', pct: 69,
+    started: '26 أكتوبر 09:14 · البراء حبيب الله', action: 'فتح' },
+  { title: 'بطاقة الأداء الربعية — العزيزية', source: 'بطاقة الأداء الربعية · تقييم الخدمة',
+    status: 'مكتملة مع إخفاقات', tone: 'warning', progress: '184 من 188 · فشل (4)', pct: 98,
+    started: '25 أكتوبر 18:02 · سمير كامل', action: 'إعادة محاولة ما فشل' },
+  { title: 'ملخّص رضا المستفيدين — سبتمبر', source: 'ملخّص رضا المستفيدين · مقابلة الخروج',
+    status: 'متوقفة مؤقتًا', tone: 'warning', progress: '96 من 240', pct: 40,
+    reason: 'سجّل من بدأها خروجه: بانتظار نورة الرشيد',
+    started: '25 أكتوبر 11:30 · نورة الرشيد', action: 'استئناف' },
+  { title: 'التقرير التلقائي — مراقبة الأسعار', source: 'التقرير التلقائي · مراقبة أسعار السوق',
+    status: 'مكتملة', tone: 'success', progress: '36 من 36', pct: 100,
+    started: 'عند أول زيارة للبراء حبيب الله', action: 'تنزيل ZIP' }
+];
+// Four fixed colour roles. The contrast check tests white text on primary and
+// dark only, and has no "passes" message — a good colour just shows its hint.
+const BRAND_COLORS = [
+  { name: 'الأساسي', hint: 'العناوين وشريط الترويسة وأعمدة الرسوم', hex: '#4f46e5', checked: true, warn: false },
+  { name: 'الداكن', hint: 'خلفية الغلاف وترويسات الجداول', hex: '#1e1b4b', checked: true, warn: false },
+  { name: 'المميِّز', hint: 'الدرجات والتمييز', hex: '#d97706', checked: false, warn: false },
+  { name: 'النص', hint: 'نص المتن', hex: '#1b1931', checked: false, warn: false }
+];
+const USED_BY = ['تقرير التفتيش الميداني', 'بطاقة الأداء الربعية', 'ملخّص رضا المستفيدين', 'التقرير السنوي 2025'];
+const KITS = [
+  { title: 'هوية أمانة العاصمة المقدسة', isDefault: true, used: 'الافتراضية · تستخدمها 4 تقارير', primary: '#4f46e5', accent: '#d97706' },
+  { title: 'هوية وزارة الشؤون البلدية', isDefault: false, used: 'يستخدمها تقريران', primary: '#006270', accent: '#92400e' },
+  { title: 'هوية المشروع المشترك', isDefault: false, used: 'غير مستخدمة', primary: '#4338ca', accent: '#0697ab' }
+];
+function tokenVars(t) {
+  return Object.keys(t)
+    .map((k) => '--' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()) + ':' + t[k])
+    .join(';');
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: null, tab: 'library', panelTab: 'data' };
+  }
+  renderVals() {
+    return __idcLayer(__frameLayer(this.__frameVals(), this), this);
+  }
+  __frameVals() {
+    const mode = this.state.mode ?? this.props.mode ?? 'light';
+    const t = mode === 'dark' ? DARK : LIGHT;
+    const tab = this.state.tab;
+    const panelTab = this.state.panelTab;
+    const font = "font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif";
+    const card = 'background:' + t.bg + ';border:1px solid ' + t.border + ';border-radius:12px;box-shadow:' + t.shadowCard;
+    const propInput = 'width:100%;box-sizing:border-box;height:34px;padding-inline:10px;border-radius:8px;border:1px solid ' +
+      t.borderAccented + ';background:' + t.bg + ';color:' + t.textHi + ';font-size:13px;' + font;
+    const toneColor = { primary: t.primary, success: t.success, info: t.info, warning: t.warning, error: t.error, neutral: t.textToned };
+    const toneBg = { primary: t.primarySoft, success: t.successSoft, info: t.infoSoft, warning: t.warningSoft, error: t.errorSoft, neutral: t.neutralSoft };
+    const badge = (tone) => 'display:inline-flex;align-items:center;gap:6px;background:' + toneBg[tone] + ';color:' +
+      toneColor[tone] + ';font-size:11.5px;line-height:16px;font-weight:500;padding:3px 9px;border-radius:999px;white-space:nowrap;flex:none;';
+    const dot = (tone) => 'width:6px;height:6px;border-radius:50%;flex:none;background:' + toneColor[tone] + ';';
+    const colourDot = (hex) => 'width:20px;height:20px;border-radius:50%;display:inline-block;background:' + hex +
+      ';box-shadow:inset 0 0 0 1px rgba(27,25,49,0.12);';
+    const swatch = (hex) => 'width:30px;height:30px;border-radius:6px;display:inline-block;background:' + hex +
+      ';box-shadow:inset 0 0 0 1px rgba(27,25,49,0.10);';
+    const seg = 'height:32px;padding-inline:13px;border:1px solid ' + t.borderAccented + ';background:' + t.bg +
+      ';color:' + t.text + ';font-size:12.5px;cursor:pointer;' + font + ';';
+    const outlineBtn = 'height:32px;padding-inline:14px;border-radius:8px;border:1px solid ' + t.borderAccented +
+      ';background:' + t.bg + ';color:' + t.textHi + ';font-size:12.5px;font-weight:500;cursor:pointer;' + font;
+    const primaryBtn = 'height:32px;padding-inline:14px;border-radius:8px;border:none;background:' + t.primaryFill +
+      ';color:#fffdf8;font-size:12.5px;font-weight:500;cursor:pointer;' + font;
+    const settingRowBase = 'padding:14px 16px;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;';
+
+    return {
+      shell: tokenVars(t) + ';background:var(--canvas);color:var(--text);' + font +
+        ';font-size:14px;line-height:22px;min-height:1400px',
+      logoSrc: mode === 'dark' ? LOGO_WHITE : LOGO_BLACK,
+      logoBlack: LOGO_BLACK,
+      isDark: mode === 'dark',
+      isLight: mode !== 'dark',
+      themeLabel: mode === 'dark' ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن',
+      themeWord: mode === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن',
+      toggleMode: () => this.setState({ mode: mode === 'dark' ? 'light' : 'dark' }),
+      themeButton: 'display:inline-flex;align-items:center;gap:7px;height:34px;padding-inline:13px;border-radius:8px;border:1px solid ' +
+        t.borderAccented + ';background:' + t.bg + ';color:' + t.text + ';cursor:pointer;flex:none;' + font,
+      homeLink: 'display:inline-flex;align-items:center;height:34px;padding-inline:13px;border-radius:8px;border:1px solid ' +
+        t.borderAccented + ';background:' + t.bg + ';color:' + t.textHi +
+        ';font-size:13px;font-weight:500;text-decoration:none;flex:none;',
+
+      isLibrary: tab === 'library',
+      isEditor: tab === 'editor',
+      isJobs: tab === 'jobs',
+      isBrand: tab === 'brand',
+      isSettings: tab === 'settings',
+      tabs: TABS.map((tb) => ({
+        label: tb.label, icon: tb.icon,
+        hasBadge: !!tb.badge, badgeText: tb.badge || '',
+        pick: () => this.setState({ tab: tb.id }),
+        style: 'display:inline-flex;align-items:center;gap:7px;height:40px;padding-inline:13px;border:none;background:transparent;cursor:pointer;font-size:13.5px;' + font +
+          ';border-block-end:2px solid ' + (tab === tb.id ? t.primary : 'transparent') +
+          ';color:' + (tab === tb.id ? t.textHi : t.textToned) +
+          ';font-weight:' + (tab === tb.id ? '600' : '400') + ';',
+        badge: 'background:' + t.infoSoft + ';color:' + t.info +
+          ';font-size:11px;line-height:16px;font-weight:500;padding:1px 7px;border-radius:999px;'
+      })),
+
+      cardStyle: card,
+      panelHeader: 'padding:14px 16px;border-block-end:1px solid ' + t.borderMuted +
+        ';display:flex;align-items:flex-start;gap:11px;flex-wrap:wrap;',
+      panelTitle: 'margin:0 0 2px;font-size:15px;line-height:23px;font-weight:600;color:' + t.textHi + ';',
+      panelDesc: 'margin:0;font-size:12.5px;line-height:19px;color:' + t.textToned + ';',
+      panelFooter: 'background:' + t.bgMuted + ';border-block-start:1px solid ' + t.borderMuted +
+        ';border-end-start-radius:12px;border-end-end-radius:12px;padding:9px 16px;',
+      rowStyle: 'padding:11px 16px;border-block-end:1px solid ' + t.borderMuted + ';',
+      tilePrimary: 'width:32px;height:32px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;background:' +
+        t.primarySoft + ';color:' + t.primary + ';',
+
+      suggestions: SUGGESTIONS.map((s) => ({
+        survey: s.survey, report: s.report, pct: s.pct,
+        bar: 'display:block;width:' + s.pct + '%;height:4px;border-radius:999px;background:' + t.primaryFill + ';'
+      })),
+      linkButtonStyle: 'height:28px;padding-inline:12px;border-radius:8px;border:1px solid ' + t.primary +
+        ';background:transparent;color:' + t.primary + ';font-size:12px;font-weight:500;cursor:pointer;' + font,
+
+      templates: TEMPLATES.map((tp) => ({
+        title: tp.title, survey: tp.survey, status: tp.status, edited: tp.edited, fromAuto: tp.fromAuto,
+        badge: badge(tp.tone)
+      })),
+      autoBadge: 'background:' + t.neutralSoft + ';color:' + t.textToned +
+        ';font-size:11.5px;line-height:16px;font-weight:500;padding:3px 9px;border-radius:999px;',
+      autoSurveys: AUTO_SURVEYS,
+
+      addTileStyle: 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:192px;padding:20px;border-radius:12px;border:1px dashed ' +
+        t.borderAccented + ';background:transparent;cursor:pointer;' + font,
+
+      searchStyle: 'flex:1;min-width:0;border:none;outline:none;background:transparent;color:' + t.textHi +
+        ';font-size:14px;' + font,
+      selectStyle: 'height:36px;padding-inline:10px;border-radius:8px;border:1px solid ' + t.borderAccented +
+        ';background:' + t.bg + ';color:' + t.textHi + ';font-size:13px;' + font,
+      selectStyleWide: 'flex:1;min-width:200px;height:36px;padding-inline:10px;border-radius:8px;border:1px solid ' +
+        t.borderAccented + ';background:' + t.bg + ';color:' + t.textHi + ';font-size:13px;' + font,
+      segFirst: seg + 'border-start-start-radius:8px;border-end-start-radius:8px;background:' + t.textHi +
+        ';color:' + t.bg + ';border-color:' + t.textHi + ';font-weight:500;',
+      segMid: seg + 'border-inline-start:none;',
+      segLast: seg + 'border-inline-start:none;border-start-end-radius:8px;border-end-end-radius:8px;',
+
+      successBadge: badge('success'),
+      neutralBadge: badge('neutral'),
+      dotPrimary: colourDot('#4f46e5'),
+      dotTeal: colourDot('#0697ab'),
+      dotRed: colourDot('#c53630'),
+      dotNavy: colourDot('#23245e'),
+
+      outline: OUTLINE.map((o) => ({
+        label: o.label, icon: o.icon, notAdded: !!o.notAdded,
+        style: 'display:flex;align-items:center;gap:9px;width:calc(100% - 16px);box-sizing:border-box;margin-inline:8px;height:32px;padding-inline:8px;border-radius:6px;border:none;cursor:pointer;font-size:12.5px;' +
+          font + (o.sel
+            ? ';background:' + t.bgElevated + ';color:' + t.textHi + ';font-weight:500;'
+            : ';background:transparent;color:' + t.text + ';')
+      })),
+
+      // Editor: next steps. Exactly one step is "current"; nothing is ticked off.
+      nextSteps: NEXT_STEPS.map((s, i) => {
+        const current = s.state === 'current';
+        return {
+          n: s.n, label: s.label, notLast: i < NEXT_STEPS.length - 1,
+          hasCount: typeof s.count === 'number', count: s.count,
+          pill: 'display:inline-flex;align-items:center;gap:7px;height:28px;padding-inline:10px;border-radius:999px;font-size:12.5px;white-space:nowrap;border:1px solid ' +
+            (current ? 'color-mix(in oklab, ' + t.primary + ' 40%, transparent)' : 'transparent') + ';' +
+            (current
+              ? 'background:' + t.primarySoft + ';color:' + t.textHi + ';font-weight:600;'
+              : 'background:transparent;color:' + t.textToned + ';'),
+          circle: 'width:20px;height:20px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;' +
+            (current
+              ? 'background:' + t.primaryFill + ';color:#fffdf8;'
+              : 'background:' + t.bg + ';color:' + t.textMuted + ';box-shadow:inset 0 0 0 1px ' + t.borderAccented + ';'),
+          countBadge: 'background:' + t.warningSoft + ';color:' + t.warning +
+            ';font-size:11px;line-height:15px;font-weight:600;padding:0 6px;border-radius:999px;'
+        };
+      }),
+
+      panelTabs: PANEL_TABS.map((pt) => ({
+        label: pt.label,
+        pick: () => this.setState({ panelTab: pt.id }),
+        style: 'height:34px;padding-inline:10px;border:none;background:transparent;cursor:pointer;font-size:12.5px;' + font +
+          ';border-block-end:2px solid ' + (panelTab === pt.id ? t.primary : 'transparent') +
+          ';color:' + (panelTab === pt.id ? t.textHi : t.textToned) +
+          ';font-weight:' + (panelTab === pt.id ? '600' : '400') + ';'
+      })),
+      panelData: panelTab === 'data',
+      panelBlocks: panelTab === 'blocks',
+      panelOutline: panelTab === 'outline',
+
+      dataFields: DATA_FIELDS.map((d) => ({
+        label: d.label, icon: d.icon, used: !!d.used,
+        tile: 'width:28px;height:28px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;background:' +
+          t.primarySoft + ';color:' + t.primary + ';'
+      })),
+      submissionFields: SUBMISSION_FIELDS,
+      blockGroups: BLOCK_GROUPS,
+
+      answerRows: ANSWER_ROWS.map((r, i) => ({
+        label: r.label, value: r.value,
+        row: 'display:grid;grid-template-columns:2fr 3fr;gap:8px;align-items:center;padding:5px 8px;border-radius:4px;' +
+          (i % 2 === 1 ? 'background:#f6f7f9;' : '')
+      })),
+      valueChip: 'justify-self:start;background:#f1f2f4;color:#5a556b;font-size:10.5px;line-height:16px;padding:1px 7px;border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;',
+
+      inspectorRows: INSPECTOR_ROWS.map((r) => ({
+        label: r.label, missing: !!r.missing,
+        row: 'display:flex;align-items:center;gap:8px;padding:8px 14px;border-block-end:1px solid ' + t.borderMuted + ';'
+      })),
+
+      // Editor chrome
+      modeOn: 'display:inline-flex;align-items:center;gap:6px;height:28px;padding-inline:11px;border-radius:6px;border:none;cursor:pointer;font-size:12.5px;font-weight:500;background:' +
+        t.bg + ';color:' + t.textHi + ';box-shadow:0 1px 2px rgba(27,25,49,0.10);' + font,
+      modeOff: 'display:inline-flex;align-items:center;gap:6px;height:28px;padding-inline:11px;border-radius:6px;border:none;cursor:pointer;font-size:12.5px;background:transparent;color:' +
+        t.textToned + ';' + font,
+      editorPrimaryStyle: 'display:inline-flex;align-items:center;gap:6px;height:30px;padding-inline:14px;border-radius:8px;border:none;background:' +
+        t.primaryFill + ';color:#fffdf8;font-size:12.5px;font-weight:500;cursor:pointer;' + font,
+      searchStyleSm: 'flex:1;min-width:0;border:none;outline:none;background:transparent;color:' + t.textHi +
+        ';font-size:12.5px;' + font,
+      fieldRowStyle: 'display:flex;align-items:center;gap:9px;width:100%;box-sizing:border-box;padding:5px 8px;border-radius:6px;border:none;background:transparent;cursor:grab;' + font,
+      blockRowStyle: 'display:flex;align-items:flex-start;gap:9px;width:100%;box-sizing:border-box;padding:6px 8px;border-radius:6px;border:none;background:transparent;cursor:grab;' + font,
+      tileSmall: 'width:28px;height:28px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;background:' +
+        t.primarySoft + ';color:' + t.primary + ';',
+      ghostIconSmall: 'width:24px;height:24px;border-radius:6px;border:none;background:transparent;color:' +
+        t.textMuted + ';cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;',
+
+      nodeFrameSelected: 'border-radius:8px;background:#fffdf8;box-shadow:0 0 0 2px #4f46e5;margin-block:2px;',
+      chipQuestion: 'display:inline-flex;align-items:center;background:rgba(79,70,229,0.10);color:#4338ca;font-size:10.5px;padding:1px 7px;border-radius:999px;',
+      chipPerson: 'display:inline-flex;align-items:center;background:#f1f2f4;color:#4a4660;font-size:10.5px;padding:1px 7px;border-radius:999px;',
+      chipCalc: 'display:inline-flex;align-items:center;background:rgba(29,78,216,0.10);color:#1d4ed8;font-size:10.5px;padding:1px 7px;border-radius:999px;',
+
+      pageMapPill: 'display:inline-flex;align-items:center;gap:6px;background:' + t.bg + ';color:' + t.textMuted +
+        ';font-size:11.5px;line-height:16px;padding:4px 11px;border-radius:999px;box-shadow:inset 0 0 0 1px ' + t.border + ';',
+      sheetSwitch: 'display:flex;align-items:center;gap:2px;background:' + t.bg +
+        ';border-radius:999px;padding:2px;box-shadow:inset 0 0 0 1px ' + t.border + ';',
+      sheetOn: 'border-radius:999px;padding:3px 12px;font-size:11.5px;background:' + t.textHi + ';color:' + t.bg + ';',
+      sheetOff: 'border-radius:999px;padding:3px 12px;font-size:11.5px;color:' + t.textMuted + ';',
+
+      inspectorCard: 'border:1px solid ' + t.border + ';border-radius:12px;background:' + t.bg + ';overflow:hidden;',
+      inspectorRowPlain: 'display:flex;align-items:center;gap:10px;padding:9px 14px;cursor:pointer;border-block-end:1px solid ' + t.borderMuted + ';',
+      layoutOn: 'position:relative;display:flex;flex-direction:column;gap:2px;padding:9px 11px;border-radius:8px;cursor:pointer;background:' +
+        t.primaryTint + ';border:1px solid ' + t.primary + ';box-shadow:0 0 0 1px ' + t.primary + ';',
+      layoutOff: 'position:relative;display:flex;flex-direction:column;gap:2px;padding:9px 11px;border-radius:8px;cursor:pointer;background:' +
+        t.bg + ';border:1px solid ' + t.border + ';',
+      warnBadge: 'background:' + t.warningSoft + ';color:' + t.warning +
+        ';font-size:11px;line-height:16px;font-weight:500;padding:2px 8px;border-radius:999px;flex:none;',
+      routeNote: 'margin:14px 24px 0;padding:11px 14px;border-radius:8px;background:' + t.bgMuted +
+        ';border:1px solid ' + t.border + ';display:flex;align-items:flex-start;gap:10px;',
+      zoomChip: 'background:' + t.bg + ';color:' + t.textToned +
+        ';font-size:12px;line-height:16px;padding:5px 11px;border-radius:999px;box-shadow:inset 0 0 0 1px ' + t.border + ';',
+      fieldBlock: 'display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:6px;background:rgba(79,70,229,0.06);border:1px dashed #4f46e5;flex-wrap:wrap;',
+      fieldTag: 'background:#4f46e5;color:#fffdf8;font-size:11px;line-height:16px;font-weight:500;padding:2px 9px;border-radius:4px;',
+      chartBlock: 'padding:12px;border-radius:6px;background:rgba(79,70,229,0.04);box-shadow:0 0 0 1.5px #4f46e5;',
+      pageBreak: 'display:flex;align-items:center;justify-content:center;border-block-start:1px dashed #c3c2b7;margin-block:4px;',
+      kbd: 'background:' + t.bgElevated + ';color:' + t.textHi +
+        ';font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;padding:1px 6px;border-radius:4px;',
+      propLabel: 'font-size:12px;line-height:16px;font-weight:500;color:' + t.textHi + ';',
+      propInput: propInput,
+      switchRow: 'display:flex;align-items:flex-start;gap:10px;cursor:pointer;',
+      checkbox: 'width:16px;height:16px;accent-color:' + t.primaryFill + ';flex:none;margin-top:2px',
+      checkRow: 'display:flex;align-items:center;gap:8px;font-size:13px;line-height:20px;color:' + t.text + ';cursor:pointer;',
+
+      jobs: JOBS.map((j) => ({
+        title: j.title, source: j.source, status: j.status,
+        progress: j.progress, started: j.started, action: j.action,
+        hasReason: !!j.reason, reason: j.reason || '',
+        badge: badge(j.tone),
+        // Warning fill once something has failed and the job is no longer running.
+        bar: 'width:' + j.pct + '%;height:6px;border-radius:999px;background:' +
+          (j.tone === 'warning' ? t.warning : j.tone === 'success' ? t.success : t.primaryFill) + ';'
+      })),
+
+      kits: KITS.map((k) => ({
+        title: k.title, sub: k.used,
+        railStyle: 'display:flex;align-items:flex-start;gap:10px;width:100%;box-sizing:border-box;padding:9px 10px;border-radius:8px;cursor:pointer;text-align:start;' +
+          font + (k.isDefault
+            ? ';background:' + t.bg + ';border:1px solid ' + t.primary + ';box-shadow:0 1px 2px rgba(27,25,49,0.06);'
+            : ';background:transparent;border:1px solid transparent;'),
+        dotPrimary: 'width:14px;height:14px;border-radius:50%;display:inline-block;background:' + k.primary +
+          ';box-shadow:inset 0 0 0 1px rgba(27,25,49,0.15);',
+        dotAccent: 'width:14px;height:14px;border-radius:50%;display:inline-block;background:' + k.accent +
+          ';box-shadow:inset 0 0 0 1px rgba(27,25,49,0.15);'
+      })),
+      brandColors: BRAND_COLORS.map((c) => ({
+        name: c.name, hint: c.hint, hex: c.hex, warn: c.warn,
+        row: 'padding:12px 16px;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;border-block-end:1px solid ' + t.borderMuted + ';',
+        swatch: 'width:36px;height:36px;border-radius:6px;flex:none;display:inline-block;background:' + c.hex +
+          ';box-shadow:inset 0 0 0 1px ' + t.borderAccented + ';'
+      })),
+      usedBy: USED_BY,
+      brandRow: 'padding:12px 16px;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;border-block-end:1px solid ' + t.borderMuted + ';',
+      brandRowLast: 'padding:12px 16px;display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;',
+      brandRowInline: 'padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer;border-block-end:1px solid ' + t.borderMuted + ';',
+      brandLabel: 'width:200px;flex:none;display:flex;flex-direction:column;gap:2px;',
+      hexInput: 'width:120px;box-sizing:border-box;height:34px;padding-inline:10px;border-radius:8px;border:1px solid ' +
+        t.borderAccented + ';background:' + t.bg + ';color:' + t.textHi +
+        ';font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;',
+      tinyOutlineStyle: 'height:28px;padding-inline:12px;border-radius:8px;border:1px solid ' + t.borderAccented +
+        ';background:' + t.bg + ';color:' + t.textHi + ';font-size:12px;font-weight:500;cursor:pointer;' + font,
+      logoWhite: LOGO_WHITE,
+
+      settingRow: settingRowBase + 'border-block-end:1px solid ' + t.borderMuted + ';',
+      settingRowLast: settingRowBase,
+      settingLabel: 'width:200px;flex:none;display:flex;flex-direction:column;gap:2px;',
+      settingTitle: 'font-size:13.5px;line-height:20px;font-weight:500;color:' + t.textHi + ';',
+      settingHint: 'font-size:12px;line-height:16px;color:' + t.textMuted + ';',
+
+      iconButtonStyle: 'width:34px;height:34px;border-radius:8px;border:1px solid ' + t.border + ';background:' +
+        t.bg + ';color:' + t.text + ';cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;text-decoration:none;',
+      ghostIconStyle: 'width:28px;height:28px;border-radius:8px;border:none;background:transparent;color:' +
+        t.textMuted + ';cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;',
+      smallOutlineStyle: outlineBtn.replace('height:32px', 'height:28px'),
+      outlineButtonStyle: 'display:inline-flex;align-items:center;gap:7px;height:36px;padding-inline:14px;border-radius:8px;border:1px solid ' +
+        t.borderAccented + ';background:' + t.bg + ';color:' + t.textHi + ';font-size:13.5px;font-weight:500;cursor:pointer;' + font,
+      primaryButtonStyle: 'display:inline-flex;align-items:center;gap:7px;height:36px;padding-inline:16px;border-radius:8px;border:none;background:' +
+        t.primaryFill + ';color:#fffdf8;font-size:13.5px;font-weight:500;cursor:pointer;' + font,
+      planBadge: 'background:' + t.primarySoft + ';color:' + t.primary +
+        ';font-size:11.5px;line-height:16px;font-weight:600;padding:3px 10px;border-radius:999px;',
+
+      yes: true,
+      no: false
+    };
+  }
+}
+
+/* ---- app frame: the same sidebar and top bar in every theme ---- */
+const __FRAME_THEME = 'custom';
+const __FRAME_CUR = "reports";
+const __FRAME_CRUMB = {"root": "مساحة العمل", "href": "HomeIdentity.dc.html", "current": "التقارير"};
+const __FRAME_MINI = true;
+const __FRAME_EDGE = true;
+const __FRAME_NAV = [
+ {
+  "title": "عام",
+  "items": [
+   {
+    "id": "apps",
+    "label": "التطبيقات",
+    "href": "AppsIdentity.dc.html",
+    "icon": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"
+   },
+   {
+    "id": "home",
+    "label": "لوحة التحكم",
+    "href": "HomeIdentity.dc.html",
+    "icon": "M3 3v18h18M7 15v3M12 10v8M17 6v12"
+   },
+   {
+    "id": "ask",
+    "label": "اسأل سعود",
+    "href": "ChatStartIdentity.dc.html",
+    "icon": "M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 0 1 3.6 11.5 8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z",
+    "customLabel": "سعود",
+    "customIcon": "M12 3l9 9-9 9-9-9ZM9.5 11v2M14.5 11v2"
+   },
+   {
+    "id": "surveys",
+    "label": "الاستبيانات",
+    "href": "SurveyCreateIdentity.dc.html",
+    "icon": "M9 3h6v3H9zM6 5h2v2h8V5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"
+   },
+   {
+    "id": "groups",
+    "label": "مجموعات الاستبيانات",
+    "href": "SurveyGroupsIdentity.dc.html",
+    "icon": "M12 3 3 7.5 12 12l9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"
+   },
+   {
+    "id": "journeys",
+    "label": "رحلات المستخدمين",
+    "href": "JourneysIdentity.dc.html",
+    "icon": "M6 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
+   },
+   {
+    "id": "analytics",
+    "label": "التحليلات",
+    "href": "DashboardFreeIdentity.dc.html",
+    "icon": "M21 12a9 9 0 1 1-9-9v9h9Z"
+   },
+   {
+    "id": "builder",
+    "label": "منشئ اللوحات",
+    "href": "DashboardBuilderIdentity.dc.html",
+    "icon": "M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"
+   },
+   {
+    "id": "reports",
+    "label": "التقارير",
+    "href": "ReportBuilderIdentity.dc.html",
+    "icon": "M4 3h11l5 5v13H4zM15 3v5h5M8 13h8M8 17h5"
+   },
+   {
+    "id": "field",
+    "label": "التخطيط الميداني",
+    "href": "TeamPlanningIdentity.dc.html",
+    "icon": "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9"
+   }
+  ]
+ },
+ {
+  "title": "الصلاحيات",
+  "items": [
+   {
+    "id": "admin",
+    "label": "إدارة المنصّة",
+    "href": "EnterpriseAdminIdentity.dc.html",
+    "icon": "M12 3 4 7v6c0 4.4 3.4 7.6 8 8 4.6-.4 8-3.6 8-8V7l-8-4ZM9.5 12l1.8 1.8 3.5-3.5"
+   },
+   {
+    "id": "store",
+    "label": "متجر الإضافات",
+    "href": "MarketplaceIdentity.dc.html",
+    "icon": "M20.5 7.3 12 12l-8.5-4.7M12 22V12M20.5 16.7v-9.4a1 1 0 0 0-.5-.87l-7.5-4.16a1 1 0 0 0-1 0L4 6.43a1 1 0 0 0-.5.87v9.4a1 1 0 0 0 .5.87l7.5 4.16a1 1 0 0 0 1 0l7.5-4.16a1 1 0 0 0 .5-.87Z"
+   },
+   {
+    "id": "billing",
+    "label": "الاشتراك والفوترة",
+    "href": "BillingIdentity.dc.html",
+    "icon": "M3 10h18M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7 15h4"
+   },
+   {
+    "id": "settings",
+    "label": "الإعدادات",
+    "href": "SettingsIdentity.dc.html",
+    "icon": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19.4 15a1.7 1.7 0 0 0 .34 1.87a2 2 0 1 1-2.83 2.83a1.7 1.7 0 0 0-2.87 1.22V21a2 2 0 1 1-4 0a1.7 1.7 0 0 0-2.87-1.22a2 2 0 1 1-2.83-2.83A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4a1.7 1.7 0 0 0 1.22-2.87a2 2 0 1 1 2.83-2.83A1.7 1.7 0 0 0 10 3a2 2 0 1 1 4 0a1.7 1.7 0 0 0 2.87 1.22a2 2 0 1 1 2.83 2.83A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z"
+   }
+  ]
+ }
+];
+const __FRAME_P = {
+  base: {
+    light: { nav: '#fffdf8', navLine: '#e6ddcc', text: '#35324b', hi: '#1b1931', muted: '#5a556b', icon: '#6a6478', curBg: 'rgba(79,70,229,0.08)', curInk: '#4338ca', curIcon: '#4f46e5', curRing: 'rgba(79,70,229,0.16)',
+      hover: 'rgba(27,25,49,0.045)', field: '#f8f4ec', fieldLine: '#e6ddcc', kbd: '#d6cab4', plan: '#f8f4ec', planLine: '#e6ddcc', chip: 'rgba(79,70,229,0.10)', chipInk: '#4338ca',
+      track: '#e6ddcc', fill: '#4f46e5', cta: '#4f46e5', ctaInk: '#fffdf8', avatar: '#eef2ff', avatarInk: '#4338ca', barLine: '#e6ddcc', barChip: '#fffdf8', barInk: '#1b1931', barMuted: '#5a556b', dot: '#4f46e5' },
+    dark: { nav: '#16142a', navLine: '#2a2746', text: '#e3ded1', hi: '#f7f3ea', muted: '#a8a2b7', icon: '#a8a2b7', curBg: 'rgba(129,140,248,0.14)', curInk: '#c7d2fe', curIcon: '#a5b4fc', curRing: 'rgba(129,140,248,0.24)',
+      hover: 'rgba(255,255,255,0.05)', field: '#1a1830', fieldLine: '#2a2746', kbd: '#3d3a62', plan: '#1a1830', planLine: '#2a2746', chip: 'rgba(129,140,248,0.16)', chipInk: '#c7d2fe',
+      track: '#312e52', fill: '#818cf8', cta: '#4f46e5', ctaInk: '#fffdf8', avatar: 'rgba(129,140,248,0.18)', avatarInk: '#c7d2fe', barLine: '#2a2746', barChip: '#16142a', barInk: '#f7f3ea', barMuted: '#a8a2b7', dot: '#818cf8' }
+  },
+  custom: {
+    light: { nav: 'linear-gradient(180deg,#24215c 0%,#1b1947 46%,#141238 100%)', barLine: '#e6ddcc', barChip: '#fffdf8', barInk: '#1b1931', barMuted: '#5a556b', dot: '#e9a23b' },
+    dark: { nav: 'linear-gradient(180deg,#15132f 0%,#100f26 50%,#0b0a1c 100%)', barLine: '#2a2746', barChip: '#16142a', barInk: '#f7f3ea', barMuted: '#a8a2b7', dot: '#e9a23b' }
+  }
+};
+const __FRAME_KUFI = "'Reem Kufi','IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif";
+function __frameDate(custom) {
+  try {
+    return new Intl.DateTimeFormat(custom ? 'ar-SA-u-ca-islamic-umalqura-nu-arab' : 'ar-SA-u-ca-gregory-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  } catch (e) {
+    return '';
+  }
+}
+/* controls keep one size across screens: 44px targets, 10px corners */
+function __frameNorm(s) {
+  /* One sizing rule for every control: buttons, tabs and fields 44px; chips and segments keep a compact 36px look
+     but get a full 44px target through --hit (see the frame CSS). */
+  if (typeof s !== 'string' || s.length < 12 || s.indexOf(':') < 0 || !/(^|;)\s*[a-z-]+\s*:/.test(s)) return s;
+  let o = s;
+  const linkBtn = /text-decoration:\s*none/.test(o) && /display:\s*(inline-)?flex/.test(o) && (/background(-color)?:\s*(?!transparent|none)/.test(o) || /border:\s*1(\.5)?px\s+(solid|dashed)/.test(o) || /(^|;)\s*min-height:/.test(o));
+  const pointer = /cursor:\s*pointer/.test(o) || linkBtn;
+  const hm = /(^|;)\s*(min-)?height:\s*(\d+(?:\.\d+)?)px/.exec(o);
+  const hit = () => { if (o.indexOf('--hit') >= 0) return true; if (/overflow:\s*hidden/.test(o)) return false; if (!/(^|;)\s*position:/.test(o)) o += ';position:relative'; o += ';--hit:1;'; return true; };
+  if (!hm) {
+    if (pointer && /(^|;)\s*padding:\s*0(px)?\s*(;|$)/.test(o) && /background:\s*transparent/.test(o)) hit();
+    else if (pointer && /(^|;)\s*width:\s*100%/.test(o) && /display:\s*flex/.test(o)) o += ';min-height:44px;';
+    return o;
+  }
+  const hv = +hm[3];
+  if (pointer && hv < 44 && /(^|;)\s*position:\s*absolute/.test(o)) { hit(); return o; }
+  const wm = /(^|;)\s*width:\s*(\d+)px/.exec(o);
+  const rm = /border-radius:\s*(\d+)(px|%)/.exec(o);
+  const rad = rm ? (rm[2] === '%' ? 999 : +rm[1]) : 0;
+  const filled = /background(-color)?:\s*(?!transparent|none)/.test(o);
+  const bordered = /border:\s*1(\.5)?px\s+(solid|dashed)/.test(o);
+  const setH = (v, min) => o.replace(/(^|;)(\s*)(min-)?height:\s*[\d.]+px/, '$1$2' + (min ? 'min-height:' : 'height:') + v + 'px');
+  if (hv >= 28 && hv < 44 && wm && Math.abs(+wm[2] - hv) < 6 && pointer) {
+    return o.replace(/(^|;)(\s*)(min-)?height:\s*[\d.]+px/, '$1$2height:44px').replace(/(^|;)(\s*)width:\s*\d+px/, '$1$2width:44px');
+  }
+  if (!pointer) {
+    if (hv >= 34 && hv < 44 && bordered && rad > 0 && rad < 999) o = setH(44, false).replace(/border-radius:\s*[6-9]px/, 'border-radius:10px');
+    return o;
+  }
+  if (hv < 24 || hv >= 44) return o;
+  if (wm && +wm[2] <= hv * 2.2 && hv <= 28) { hit(); return o; }
+  if (rad >= hv / 2 || (hv < 32 && (rad > 0 || filled))) {
+    if (hv < 36) o = setH(36, true);
+    if (!hit()) o = setH(44, true);
+    return o;
+  }
+  if (hv >= 32) return setH(44, true).replace(/border-radius:\s*[6-9]px/, 'border-radius:10px');
+  return o;
+}
+function __frameWalk(v, d) {
+  if (d > 7 || v == null) return v;
+  if (typeof v === 'string') return __frameNorm(v);
+  if (Array.isArray(v)) return v.map((x) => __frameWalk(x, d + 1));
+  if (typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = typeof v[k] === 'function' ? v[k] : __frameWalk(v[k], d + 1);
+    return o;
+  }
+  return v;
+}
+function __frameLayer(v, self) {
+  const __st = (self && self.state) || {};
+  const m = [__st.theme, __st.mode, __st.colorMode].find((x) => x === 'dark' || x === 'light') || ((self && self.props && self.props.mode) || 'light');
+  const dark = v.isDark !== undefined ? !!v.isDark : m === 'dark';
+  const custom = __FRAME_THEME === 'custom';
+  const out = __frameWalk(v, 0);
+  out.isDark = dark; out.isLight = !dark; out.fYes = true; out.fNo = false;
+  if (typeof out.toggleMode !== 'function') out.toggleMode = () => self.setState({ mode: dark ? 'light' : 'dark' });
+  if (!out.themeLabel) out.themeLabel = dark ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن';
+  const P = __FRAME_P[custom ? 'custom' : 'base'][dark ? 'dark' : 'light'];
+  const mini = typeof __st.navMini === 'boolean' ? __st.navMini : __FRAME_MINI;
+  const W = 'rgba(255,255,255,';
+  const kufi = custom ? 'font-family:' + __FRAME_KUFI + ';' : '';
+  const item = 'display:flex;align-items:center;gap:12px;min-height:44px;padding-inline:12px;border-radius:' + (custom ? 12 : 10) + 'px;font-size:14px;line-height:22px;text-decoration:none;box-sizing:border-box;';
+  if (typeof out.shell === 'string' && !custom) out.shell = out.shell.replace(/;?\s*$/, ';') + '--frame-hover:' + P.hover + ';--frame-hover-ink:' + P.hi;
+  const rail = 'position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:12px;text-decoration:none;box-sizing:border-box;';
+  out.fn = {
+    mini: mini, full: !mini,
+    toggleNav: () => self.setState({ navMini: !mini }),
+    navLabel: mini ? 'توسيع الشريط الجانبي' : 'طي الشريط الجانبي',
+    railBtn: rail + 'border:none;background:transparent;cursor:pointer;color:' + (custom ? W + '0.72)' : P.muted),
+    railOrg: rail + 'padding:0;border:none;background:transparent;cursor:pointer;margin-bottom:2px',
+    railSearch: rail + 'margin-bottom:4px;' + (custom ? 'background:' + W + '0.06);border:1px solid ' + W + '0.09);color:' + W + '0.72)' : 'background:' + P.field + ';border:1px solid ' + P.fieldLine + ';color:' + P.muted),
+    railCredit: rail + 'margin-top:auto;',
+    ringTrack: 'stroke:' + (custom ? W + '0.14)' : P.track),
+    ringFill: 'stroke:' + (custom ? '#f2b33d' : P.fill),
+    railUser: rail,
+    logo: custom || dark ? 'assets/d1f6c5227d268f83dab621e98cb5f539.svg' : 'assets/4e623b9718c7a74868b4879d43d1a7f8.svg',
+    searchLabel: custom ? 'ابحث أو اسأل سعود' : 'ابحث أو اسأل سعود',
+    creditLabel: custom ? 'رصيد سعود هذا الشهر' : 'رصيد المساعد هذا الشهر',
+    style: mini
+      ? 'position:relative;isolation:isolate;flex:0 0 80px;width:80px;max-width:80px;box-sizing:border-box;padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:6px;' +
+        (custom ? 'padding-inline-end:8px;color:#fffdf8;background:' + P.nav + ';' + (dark ? 'border-inline-end:1px solid ' + W + '0.05);' : '')
+                : 'color:' + P.text + ';background:' + P.nav + ';border-inline-end:1px solid ' + P.navLine + ';')
+      : 'position:relative;isolation:isolate;flex:1 1 268px;max-width:268px;box-sizing:border-box;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;' +
+      (custom ? 'padding-inline-end:22px;color:#fffdf8;background:' + P.nav + ';' + (dark ? 'border-inline-end:1px solid ' + W + '0.05);' : '')
+              : 'color:' + P.text + ';background:' + P.nav + ';border-inline-end:1px solid ' + P.navLine + ';'),
+    collapseBtn: 'width:44px;height:44px;border-radius:10px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;margin-inline-start:auto;color:' + (custom ? W + '0.72)' : P.muted),
+    iconBtn: 'width:44px;height:44px;border-radius:10px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;font-family:inherit;font-size:13px;font-weight:600;color:' + (custom ? W + '0.72)' : P.muted),
+    org: 'display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 10px;border-radius:' + (custom ? 14 : 12) + 'px;cursor:pointer;box-sizing:border-box;font-family:inherit;' +
+      (custom ? 'border:1px solid ' + W + '0.09);background:' + W + '0.05);color:#fffdf8' : 'border:1px solid ' + P.navLine + ';background:' + P.nav + ';color:' + P.hi),
+    orgMark: 'width:38px;height:38px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;color:#fffdf8;font-size:17px;line-height:1;font-weight:700;' + kufi +
+      (custom ? 'background:linear-gradient(135deg,#0697ab 0%,#4f46e5 100%);box-shadow:inset 0 1px 0 ' + W + '0.28),0 6px 14px -8px rgba(6,151,171,0.8)' : 'background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%)'),
+    orgName: 'font-size:13.5px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:' + (custom ? '#fffdf8' : P.hi),
+    orgMeta: 'font-size:11.5px;line-height:16px;color:' + (custom ? W + '0.58)' : P.muted),
+    search: 'display:flex;align-items:center;gap:10px;min-height:44px;padding-inline:12px;border-radius:' + (custom ? 12 : 10) + 'px;font-size:13px;line-height:20px;text-decoration:none;box-sizing:border-box;' +
+      (custom ? 'background:' + W + '0.06);border:1px solid ' + W + '0.09);color:' + W + '0.66)' : 'background:' + P.field + ';border:1px solid ' + P.fieldLine + ';color:' + P.muted),
+    kbd: 'font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;flex:none;' +
+      (custom ? 'border:1px solid ' + W + '0.16);color:' + W + '0.62)' : 'border:1px solid ' + P.kbd + ';color:' + P.muted),
+    groups: __FRAME_NAV.map((g, gi) => ({
+      title: g.title,
+      labelStyle: 'font-size:11.5px;line-height:16px;font-weight:600;padding:' + (gi ? '10px' : '4px') + ' 12px 6px;color:' + (custom ? W + '0.5)' : P.muted),
+      miniSep: gi ? 'display:block;width:28px;height:1px;margin:6px 0;flex:none;background:' + (custom ? W + '0.12)' : P.navLine) : 'display:none',
+      items: g.items.map((n) => {
+        const on = n.id === __FRAME_CUR;
+        return {
+          label: custom && n.customLabel ? n.customLabel : n.label, href: n.href, icon: custom && n.customIcon ? n.customIcon : n.icon, current: on ? 'page' : 'false',
+          style: item + (custom
+            ? (on ? 'color:#fffdf8;font-weight:600;background:linear-gradient(270deg,rgba(242,179,61,0.22) 0%,rgba(242,179,61,0.05) 100%);box-shadow:inset 0 0 0 1px rgba(242,179,61,0.30);' : 'color:' + W + '0.74);')
+            : (on ? 'color:' + P.curInk + ';font-weight:600;background:' + P.curBg + ';box-shadow:inset 0 0 0 1px ' + P.curRing + ';' : 'color:' + P.text + ';')),
+          iconStyle: 'flex:none;color:' + (custom ? (on ? '#f2b33d' : W + '0.58)') : (on ? P.curIcon : P.icon)),
+          miniStyle: rail + (custom
+            ? (on ? 'color:#fffdf8;background:linear-gradient(270deg,rgba(242,179,61,0.26) 0%,rgba(242,179,61,0.08) 100%);box-shadow:inset 0 0 0 1px rgba(242,179,61,0.34);' : 'color:' + W + '0.74);')
+            : (on ? 'color:' + P.curInk + ';background:' + P.curBg + ';box-shadow:inset 0 0 0 1px ' + P.curRing + ';' : 'color:' + P.text + ';')),
+          miniMark: custom && on ? 'position:absolute;inset-inline-start:-10px;top:50%;width:6px;height:6px;margin-top:-3px;transform:rotate(45deg);background:#f2b33d;box-shadow:0 0 8px 2px rgba(242,179,61,0.55)' : 'display:none',
+          mark: custom && on ? 'width:7px;height:7px;transform:rotate(45deg);background:#f2b33d;box-shadow:0 0 10px 2px rgba(242,179,61,0.55);flex:none;margin-inline-end:2px' : 'display:none'
+        };
+      })
+    })),
+    plan: 'margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:' + (custom ? 16 : 12) + 'px;' +
+      (custom ? 'background:linear-gradient(160deg,' + W + '0.09) 0%,' + W + '0.03) 100%);border:1px solid ' + W + '0.10)' : 'background:' + P.plan + ';border:1px solid ' + P.planLine),
+    planName: 'font-size:13.5px;line-height:20px;font-weight:600;color:' + (custom ? '#fffdf8' : P.hi),
+    planChip: 'font-size:11px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:999px;' + (custom ? 'background:rgba(242,179,61,0.18);color:#f6c96b' : 'background:' + P.chip + ';color:' + P.chipInk),
+    planLabel: 'color:' + (custom ? W + '0.62)' : P.muted),
+    planValue: 'font-weight:600;color:' + (custom ? '#fffdf8' : P.hi),
+    meter: 'display:block;height:6px;border-radius:999px;overflow:hidden;background:' + (custom ? W + '0.10)' : P.track),
+    meterFill: 'display:block;height:100%;width:62%;border-radius:999px;background:' + (custom ? 'linear-gradient(90deg,#0697ab,#4f46e5 70%,#7c74ff)' : P.fill),
+    planNote: 'font-size:11.5px;line-height:18px;color:' + (custom ? W + '0.58)' : P.muted),
+    planLink: 'display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;font-size:13.5px;line-height:20px;font-weight:600;text-decoration:none;' +
+      (custom ? 'background:#f2b33d;color:#1b1946;box-shadow:inset 0 1px 0 ' + W + '0.35),0 8px 18px -10px rgba(242,179,61,0.8)' : 'background:' + P.cta + ';color:' + P.ctaInk),
+    userRow: 'display:flex;align-items:center;gap:4px;padding-top:8px;border-top:1px solid ' + (custom ? W + '0.08)' : P.navLine),
+    user: 'flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:44px;padding-inline:4px;border-radius:10px;text-decoration:none;color:' + (custom ? '#fffdf8' : P.hi),
+    avatar: 'width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;font-weight:700;' + kufi +
+      (custom ? 'background:linear-gradient(135deg,#f6c96b,#e9a23b);color:#1b1946;box-shadow:0 0 0 2px ' + W + '0.14)' : 'background:' + P.avatar + ';color:' + P.avatarInk),
+    userName: 'font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:' + (custom ? '#fffdf8' : P.hi),
+    userRole: 'font-size:11.5px;line-height:16px;color:' + (custom ? W + '0.56)' : P.muted)
+  };
+  const __crumb = (out.frameCrumb && out.frameCrumb.root) ? out.frameCrumb : __FRAME_CRUMB;
+  out.fb = {
+    root: __crumb.root, rootHref: __crumb.href, current: __crumb.current, dateText: __frameDate(custom),
+    dateIcon: custom ? 'M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z' : 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
+    style: 'position:relative;display:flex;align-items:center;gap:12px;align-self:stretch;width:100%;box-sizing:border-box;min-height:52px;padding:2px 0 12px;margin-bottom:6px;border-bottom:1px solid ' + P.barLine +
+      (__FRAME_EDGE ? ';padding:10px 24px;margin-bottom:0;background:var(--bg)' : ''),
+    crumbLink: 'font-size:13px;line-height:20px;color:' + P.barMuted + ';text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center',
+    sep: custom ? 'width:6px;height:6px;transform:rotate(45deg);background:#0697ab;flex:none;opacity:0.85' : 'width:4px;height:4px;border-radius:50%;background:' + P.barMuted + ';flex:none;opacity:0.6',
+    crumbCur: 'font-size:13px;line-height:20px;font-weight:600;color:' + P.barInk + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis',
+    date: 'display:inline-flex;align-items:center;gap:7px;min-height:32px;padding-inline:12px;border-radius:999px;background:' + P.barChip + ';border:1px solid ' + P.barLine + ';color:' + P.barMuted + ';font-size:12px;line-height:18px;white-space:nowrap;flex:none',
+    iconBtn: 'position:relative;width:44px;height:44px;border-radius:12px;border:1px solid ' + P.barLine + ';background:' + P.barChip + ';color:' + P.barInk + ';cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none',
+    dot: 'position:absolute;top:10px;inset-inline-end:11px;width:7px;height:7px;border-radius:50%;background:' + P.dot + ';box-shadow:0 0 0 2px ' + P.barChip,
+    weave: 'position:absolute;inset-inline-start:0;bottom:-2px;width:84px;height:3px;border-radius:2px;background:linear-gradient(90deg,#4f46e5 0 30%,transparent 30% 34%,#c53630 34% 38%,transparent 38% 42%,#0697ab 42% 100%)'
+  };
+  return out;
+}
+
+/* ---- custom theme «هوية مخصصة»: night sidebar, parchment surfaces, Kufi display, one lamp ---- */
+const __IDC_KUFI = "'Reem Kufi','IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif";
+const __IDC = {
+  light: {
+    card: '0 1px 0 rgba(255,255,255,0.9) inset, 0 1px 2px rgba(27,25,49,0.05), 0 14px 30px -20px rgba(27,25,49,0.28)',
+    btn: 'linear-gradient(180deg,#5b52f0 0%,#4338ca 100%)',
+    btnShadow: 'inset 0 1px 0 rgba(255,255,255,0.22), 0 8px 18px -10px rgba(67,56,202,0.75)',
+    texture: "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20d%3D%22M18%204%2032%2018%2018%2032%204%2018Z%22%20fill%3D%22none%22%20stroke%3D%22%231b1931%22%20stroke-opacity%3D%220.035%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M18%2015%2021%2018%2018%2021%2015%2018Z%22%20fill%3D%22%231b1931%22%20fill-opacity%3D%220.04%22%2F%3E%3C%2Fsvg%3E')",
+    nav: 'linear-gradient(180deg,#24215c 0%,#1b1947 46%,#141238 100%)',
+    bar: 'rgba(244,239,229,0.86)', ink: '#1b1931', muted: '#5a556b', line: '#e6ddcc', chip: '#fffdf8'
+  },
+  dark: {
+    card: '0 1px 0 rgba(255,255,255,0.04) inset, 0 18px 36px -22px rgba(0,0,0,0.75)',
+    btn: 'linear-gradient(180deg,#625af2 0%,#4338ca 100%)',
+    btnShadow: 'inset 0 1px 0 rgba(255,255,255,0.18), 0 8px 20px -10px rgba(0,0,0,0.8)',
+    texture: "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20d%3D%22M18%204%2032%2018%2018%2032%204%2018Z%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.035%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M18%2015%2021%2018%2018%2021%2015%2018Z%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.04%22%2F%3E%3C%2Fsvg%3E')",
+    nav: 'linear-gradient(180deg,#15132f 0%,#100f26 50%,#0b0a1c 100%)',
+    bar: 'rgba(13,12,27,0.86)', ink: '#f7f3ea', muted: '#a8a2b7', line: '#2a2746', chip: '#16142a'
+  }
+};
+function __idcHijri() {
+  try {
+    return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  } catch (e) {
+    return '';
+  }
+}
+function __idcStyle(s, T) {
+  if (typeof s !== 'string' || s.length < 8 || s.indexOf(':') < 0 || !/(^|;)\s*[a-z-]+\s*:/.test(s)) return s;
+  let o = s;
+  if (/background:\s*#4f46e5/i.test(o) && /(^|;)\s*color:\s*#fff/i.test(o)) {
+    o = o.replace(/background:\s*#4f46e5/i, 'background:' + T.btn);
+    if (!/box-shadow/.test(o)) o = o.replace(/;?\s*$/, ';box-shadow:' + T.btnShadow);
+    o = o.replace(/border-radius:\s*8px/, 'border-radius:10px');
+  }
+  if (/border-radius:\s*1[24]px/.test(o) && /border:\s*1px solid/.test(o) && /background:\s*(#fffdf8|#16142a|var\(--bg\))/i.test(o) && !/(^|;)\s*height:/.test(o)) {
+    o = o.replace(/border-radius:\s*12px/, 'border-radius:16px');
+    if (!/box-shadow:\s*(?!none)/.test(o)) o = o.replace(/;?\s*box-shadow:\s*none/, '').replace(/;?\s*$/, ';box-shadow:' + T.card);
+  }
+  const fs = /font-size:\s*(\d+(?:\.\d+)?)px/.exec(o);
+  if (fs && +fs[1] >= 22 && !/font-family/.test(o)) o = o.replace(/;?\s*$/, ';font-family:' + __IDC_KUFI);
+  return o;
+}
+function __idcWalk(v, T, d) {
+  if (d > 7 || v == null) return v;
+  if (typeof v === 'string') return __idcStyle(v, T);
+  if (Array.isArray(v)) return v.map((x) => __idcWalk(x, T, d + 1));
+  if (typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = typeof v[k] === 'function' ? v[k] : __idcWalk(v[k], T, d + 1);
+    return o;
+  }
+  return v;
+}
+function __idcLayer(v, self) {
+  const __st = (self && self.state) || {};
+  const m = [__st.theme, __st.mode, __st.colorMode].find((x) => x === 'dark' || x === 'light') || ((self && self.props && self.props.mode) || 'light');
+  const dark = v.isDark !== undefined ? !!v.isDark : m === 'dark';
+  const T = dark ? __IDC.dark : __IDC.light;
+  const out = __idcWalk(v, T, 0);
+  out.isDark = dark; out.isLight = !dark; out.idcYes = true; out.idcNo = false;
+  if (typeof out.toggleMode !== 'function') out.toggleMode = () => self.setState({ mode: dark ? 'light' : 'dark' });
+  if (!out.themeLabel) out.themeLabel = dark ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن';
+  const vars = '--idc-card-shadow:' + T.card + ';--idc-btn:' + T.btn + ';--idc-btn-shadow:' + T.btnShadow + ';--idc-kufi:' + __IDC_KUFI;
+  if (typeof out.shell === 'string') out.shell = out.shell.replace(/;?\s*$/, ';') + vars + ';background-image:' + T.texture + ';background-size:36px 36px';
+  const W = 'rgba(255,255,255,';
+  const kufi = 'font-family:' + __IDC_KUFI + ';';
+  if (typeof __IDC_NIGHTBAR !== 'undefined' && __IDC_NIGHTBAR) out.logoSrc = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+  out.idcEd = {
+    bar: 'position:relative;padding:10px 24px 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#ffffff;background:' + T.nav.replace('180deg', '170deg') +
+      ';--text-hi:#ffffff;--text:#e9e6f5;--text-toned:rgba(255,255,255,0.8);--text-muted:rgba(255,255,255,0.64)',
+    weave: 'position:absolute;inset-inline:0;bottom:0;height:4px;pointer-events:none;background:repeating-linear-gradient(90deg,#4f46e5 0 12px,#100e2c 12px 14px,#0697ab 14px 22px,#100e2c 22px 24px,#c53630 24px 26px,#100e2c 26px 28px,#f2b33d 28px 30px,#100e2c 30px 32px)'
+  };
+  return out;
+}
+</script>
+</body>
+</html>

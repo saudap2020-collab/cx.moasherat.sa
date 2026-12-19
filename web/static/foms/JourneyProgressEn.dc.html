@@ -1,0 +1,1476 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Moasherat — Journey progress</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@media (min-width:860px){[data-frame-nav]{position:sticky !important;top:0;align-self:flex-start !important;height:100vh;box-sizing:border-box;overflow-y:auto;scrollbar-width:thin}}
+[data-shell="app"] h1{font-size:28px !important;line-height:36px !important;font-weight:600 !important}
+[data-theme="base"] a,[data-theme="base"] button,[data-theme="base"] input,[data-theme="base"] select,[data-theme="base"] textarea{transition:background-color .15s ease,color .15s ease,border-color .15s ease,box-shadow .2s ease,transform .15s ease,filter .15s ease}
+[data-theme="base"] button:not(:disabled):hover{filter:brightness(0.96)}
+[data-theme="base"] button:not(:disabled):active{transform:translateY(1px)}
+[data-theme="base"] a:focus-visible,[data-theme="base"] button:focus-visible,[data-theme="base"] [tabindex]:focus-visible{outline:2px solid #4f46e5 !important;outline-offset:2px}
+[data-theme="base"] input:focus,[data-theme="base"] textarea:focus,[data-theme="base"] select:focus{outline:none;border-color:#4f46e5 !important;box-shadow:0 0 0 3px rgba(79,70,229,.15) !important}
+[data-theme="base"] ::selection{background:rgba(79,70,229,.18)}
+[data-theme="base"] [data-frame-nav] a:not([aria-current="page"]):hover{background:var(--frame-hover) !important;color:var(--frame-hover-ink) !important}
+[data-theme="base"] [data-frame-nav] button:hover{background:var(--frame-hover) !important;filter:none}
+[data-theme="base"] [data-lift]{transition:transform .2s ease,box-shadow .2s ease}
+[data-theme="base"] [data-lift]:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(17,24,39,.35)}
+[data-stretch]::after{content:"";position:absolute;inset:0}
+[data-theme="base"] li:has([data-stretch]):hover{background:var(--frame-hover)}
+[data-theme="custom"] li:has([data-stretch]):hover{background:rgba(124,116,255,0.06)}
+[style*="--hit"]::after{content:"";position:absolute;inset-block:min(0px,calc(50% - 22px));inset-inline:min(0px,calc(50% - 22px))}
+@media (prefers-reduced-motion:reduce){[data-theme="base"] [data-lift]:hover{transform:none}[data-theme="base"] button:not(:disabled):active{transform:none}}
+[data-theme="base"] [data-hover]:hover{background:var(--frame-hover)}
+[data-theme="custom"] [data-hover]:hover{background:rgba(124,116,255,0.06)}
+[data-theme="base"] [data-menu] [role="menuitem"]:hover,[data-theme="base"] [data-pick]:hover{background:var(--frame-hover)}
+[data-theme="custom"] [data-menu] [role="menuitem"]:hover,[data-theme="custom"] [data-pick]:hover{background:rgba(124,116,255,0.08)}
+[data-row-actions]{position:relative;z-index:2}
+[data-idc-main] > [data-overlay]{animation:none !important}
+[data-idc-main] > :has([role="menu"]){position:relative;z-index:6}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</helmet>
+<div data-theme="base" data-shell="app" style="{{shell}}">
+  <div style="display:flex;flex-wrap:wrap;min-height:1680px">
+
+    
+    <nav aria-label="Main navigation" data-frame-nav style="{{fn.style}}">
+      
+      <sc-if value="{{fn.full}}" hint-placeholder-val="{{fYes}}">
+        <div style="display:flex;align-items:center;gap:8px;padding:2px 4px">
+          <img src="{{fn.logo}}" alt="Moasherat" style="height:26px;width:auto;display:block">
+          <button type="button" onClick="{{fn.toggleNav}}" aria-expanded="true" aria-label="{{fn.navLabel}}" title="{{fn.navLabel}}" style="{{fn.collapseBtn}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+          </button>
+        </div>
+
+        <button type="button" aria-label="Switch organization, current: Holy Makkah Municipality" style="{{fn.org}}">
+          <span aria-hidden="true" style="{{fn.orgMark}}">H</span>
+          <span style="display:flex;flex-direction:column;min-width:0;flex:1;text-align:start">
+            <span style="{{fn.orgName}}">Holy Makkah Municipality</span>
+            <span style="{{fn.orgMeta}}">Workspace · 24 members</span>
+          </span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;opacity:0.6"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"></path></svg>
+        </button>
+
+        <a href="AppLauncherEn.dc.html" style="{{fn.search}}">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span style="flex:1;min-width:0">{{fn.searchLabel}}</span>
+          <kbd dir="ltr" style="{{fn.kbd}}">⌘K</kbd>
+        </a>
+
+        <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+          <sc-for list="{{fn.groups}}" as="fg" hint-placeholder-count="2">
+            <span style="{{fg.labelStyle}}">{{fg.title}}</span>
+            <sc-for list="{{fg.items}}" as="fi" hint-placeholder-count="6">
+              <a href="{{fi.href}}" aria-current="{{fi.current}}" style="{{fi.style}}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{fi.iconStyle}}"><path d="{{fi.icon}}"></path></svg>
+                <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{fi.label}}</span>
+                <span aria-hidden="true" style="{{fi.mark}}"></span>
+              </a>
+            </sc-for>
+          </sc-for>
+        </div>
+
+        <div style="{{fn.plan}}">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="{{fn.planName}}">Standard plan</span>
+            <span style="{{fn.planChip}}">Trial · 11 days</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:18px">
+              <span style="{{fn.planLabel}}">{{fn.creditLabel}}</span>
+              <span style="{{fn.planValue}}">62%</span>
+            </div>
+            <span role="meter" aria-label="{{fn.creditLabel}}" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" style="{{fn.meter}}"><span style="{{fn.meterFill}}"></span></span>
+          </div>
+          <a href="BillingEn.dc.html" style="{{fn.planLink}}">Upgrade plan</a>
+        </div>
+
+        <div style="{{fn.userRow}}">
+          <a href="SettingsEn.dc.html" style="{{fn.user}}">
+            <span aria-hidden="true" style="{{fn.avatar}}">A</span>
+            <span style="display:flex;flex-direction:column;min-width:0">
+              <span style="{{fn.userName}}">Albaraa Habibullah</span>
+              <span style="{{fn.userRole}}">Workspace owner</span>
+            </span>
+          </a>
+          <button type="button" onClick="{{toggleMode}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" style="{{fn.iconBtn}}">
+            <sc-if value="{{isDark}}" hint-placeholder-val="{{fNo}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"></path></svg>
+            </sc-if>
+            <sc-if value="{{isLight}}" hint-placeholder-val="{{fYes}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"></path></svg>
+            </sc-if>
+          </button>
+          <a href="JourneyProgress.dc.html" aria-label="Switch to Arabic" title="Switch to Arabic" style="{{fn.iconBtn}};display:inline-flex;align-items:center;justify-content:center;text-decoration:none"><span>ع</span></a>
+        </div>
+      </sc-if>
+      <sc-if value="{{fn.mini}}" hint-placeholder-val="{{fNo}}">
+        <button type="button" onClick="{{fn.toggleNav}}" aria-expanded="false" aria-label="{{fn.navLabel}}" title="{{fn.navLabel}}" style="{{fn.railBtn}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <button type="button" aria-label="Switch organization, current: Holy Makkah Municipality" title="Holy Makkah Municipality" style="{{fn.railOrg}}">
+          <span aria-hidden="true" style="{{fn.orgMark}}">H</span>
+        </button>
+        <a href="AppLauncherEn.dc.html" aria-label="{{fn.searchLabel}} (⌘K)" title="{{fn.searchLabel}} ⌘K" style="{{fn.railSearch}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        </a>
+        <sc-for list="{{fn.groups}}" as="fg" hint-placeholder-count="2">
+          <span aria-hidden="true" style="{{fg.miniSep}}"></span>
+          <sc-for list="{{fg.items}}" as="fi" hint-placeholder-count="6">
+            <a href="{{fi.href}}" aria-current="{{fi.current}}" aria-label="{{fi.label}}" title="{{fi.label}}" style="{{fi.miniStyle}}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{fi.iconStyle}}"><path d="{{fi.icon}}"></path></svg>
+              <span aria-hidden="true" style="{{fi.miniMark}}"></span>
+            </a>
+          </sc-for>
+        </sc-for>
+        <a href="BillingEn.dc.html" aria-label="{{fn.creditLabel}}: 62%, upgrade plan" title="{{fn.creditLabel}}: 62%" style="{{fn.railCredit}}">
+          <svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke-width="3.5" style="{{fn.ringTrack}}"></circle><circle cx="18" cy="18" r="14" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="54.5 88" transform="rotate(-90 18 18)" style="{{fn.ringFill}}"></circle></svg>
+        </a>
+        <a href="SettingsEn.dc.html" aria-label="Albaraa Habibullah, workspace owner" title="Albaraa Habibullah" style="{{fn.railUser}}">
+          <span aria-hidden="true" style="{{fn.avatar}}">A</span>
+        </a>
+        <button type="button" onClick="{{toggleMode}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" style="{{fn.iconBtn}}">
+          <sc-if value="{{isDark}}" hint-placeholder-val="{{fNo}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"></path></svg>
+          </sc-if>
+          <sc-if value="{{isLight}}" hint-placeholder-val="{{fYes}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"></path></svg>
+          </sc-if>
+        </button>
+      </sc-if>
+    </nav>
+
+
+    
+    <div style="{{content}}">
+      <header style="{{fb.style}}">
+        <nav aria-label="Breadcrumb" style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
+          <a href="{{fb.rootHref}}" style="{{fb.crumbLink}}">{{fb.root}}</a>
+          <span aria-hidden="true" style="{{fb.sep}}"></span>
+          <span aria-current="page" style="{{fb.crumbCur}}">{{fb.current}}</span>
+        </nav>
+        <span style="{{fb.date}}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="{{fb.dateIcon}}"></path></svg>
+          <span>{{fb.dateText}}</span>
+        </span>
+        <button type="button" aria-label="Notifications, 3 new" title="Notifications" style="{{fb.iconBtn}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+          <span aria-hidden="true" style="{{fb.dot}}"></span>
+        </button>
+        
+      </header>
+
+      <div style="{{s.pageHead}}">
+        <div style="{{s.headText}}">
+          <h1 style="{{s.h1}}">New inspector onboarding</h1>
+          <div style="{{statusRow}}">
+            <span style="{{statusBadge}}"><span style="{{statusDot}}"></span>{{statusLabel}}</span>
+            <span style="{{s.meta}}">{{startedText}}</span>
+          </div>
+        </div>
+        <div style="{{s.actions}}">
+          <a href="JourneyBuilderEn.dc.html" style="{{s.secondary}}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.edit}}"></path></svg>
+            Edit journey
+          </a>
+          <div data-menu style="{{menuWrap}}">
+            <button type="button" aria-label="More actions" title="More actions" aria-haspopup="menu" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}" style="{{s.iconBtn}}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="{{icon.more}}"></path></svg>
+            </button>
+            <sc-if value="{{showMenu}}" hint-placeholder-val="{{no}}">
+              <div role="menu" aria-label="More actions" style="{{s.menu}}">
+                <a role="menuitem" href="JourneyMobileEn.dc.html" style="{{s.menuItem}}">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.eye}}"></path></svg>
+                  Preview as a participant
+                </a>
+                <button type="button" role="menuitem" onClick="{{download}}" style="{{s.menuItem}}">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.open}}"></path></svg>
+                  Download progress (CSV)
+                </button>
+                <span role="separator" style="{{s.menuSep}}"></span>
+                <sc-if value="{{notPaused}}" hint-placeholder-val="{{yes}}">
+                  <button type="button" role="menuitem" onClick="{{openPause}}" style="{{s.menuItem}}">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{icon.pause}}"></path></svg>
+                    Pause journey
+                  </button>
+                </sc-if>
+                <sc-if value="{{isPaused}}" hint-placeholder-val="{{no}}">
+                  <button type="button" role="menuitem" onClick="{{resume}}" style="{{s.menuItem}}">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.play}}"></path></svg>
+                    Resume journey
+                  </button>
+                </sc-if>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+
+      <sc-if value="{{isPaused}}" hint-placeholder-val="{{no}}">
+        <div role="status" style="{{pausedBanner}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="{{pausedIcon}}"><path d="{{icon.pause}}"></path></svg>
+          <span style="{{bannerText}}">The journey is paused. Nobody starts a new step, and reminders stop until you resume it.</span>
+          <button type="button" onClick="{{resume}}" style="{{s.secondary}}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.play}}"></path></svg>
+            Resume
+          </button>
+        </div>
+      </sc-if>
+
+      <section aria-label="Progress summary" style="{{s.statGrid}}">
+        <div style="{{s.stat}}">
+          <span style="{{s.statLabel}}"><span style="{{tileSuccess}}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.flag}}"></path></svg></span>Finished</span>
+          <span style="{{s.statValue}}">{{doneValue}}</span>
+          <span style="{{s.meta}}">{{doneMeta}}</span>
+        </div>
+        <div style="{{s.stat}}">
+          <span style="{{s.statLabel}}"><span style="{{tilePrimary}}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.route}}"></path></svg></span>On the way</span>
+          <span style="{{s.statValue}}">{{wayValue}}</span>
+          <span style="{{s.meta}}">{{wayMeta}}</span>
+        </div>
+        <div style="{{s.stat}}">
+          <span style="{{s.statLabel}}"><span style="{{tileInfo}}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.gate}}"></path></svg></span>Waiting for your review</span>
+          <span style="{{s.statValue}}">{{reviewValue}}</span>
+          <span style="{{s.meta}}">{{reviewMeta}}</span>
+        </div>
+        <div style="{{s.stat}}">
+          <span style="{{s.statLabel}}"><span style="{{tileNeutral}}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.user}}"></path></svg></span>Not started</span>
+          <span style="{{s.statValue}}">{{newValue}}</span>
+          <span style="{{s.meta}}">{{newMeta}}</span>
+        </div>
+      </section>
+
+      <div style="{{overGrid}}">
+        <section aria-labelledby="jp-funnel-title" style="{{s.cardFlush}}">
+          <div style="{{s.cardHead}}">
+            <span style="{{tilePrimary}}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.route}}"></path></svg></span>
+            <div style="flex:1;min-width:0">
+              <h2 id="jp-funnel-title" style="{{s.h2}}">Where people are</h2>
+              <p style="{{s.metaP}}">Pick a step to see who’s on it in the list below.</p>
+            </div>
+          </div>
+          <div aria-hidden="true" style="{{fHead}}"><span></span><span>Step</span><span>Passed (of 48)</span><span style="{{fHeadEnd}}">Now</span></div>
+          <ul style="{{funnelList}}">
+            <sc-for list="{{funnel}}" as="f" hint-placeholder-count="7">
+              <li>
+                <button type="button" aria-pressed="{{f.pressed}}" aria-label="{{f.label}}" onClick="{{f.pick}}" style="{{f.style}}">
+                  <span aria-hidden="true" style="{{f.num}}">{{f.n}}</span>
+                  <span style="{{fText}}">
+                    <bdi style="{{fTitle}}">{{f.title}}</bdi>
+                    <span style="{{fMeta}}">
+                      <span style="{{fMetaText}}">{{f.meta}}</span>
+                      <sc-if value="{{f.hasLate}}" hint-placeholder-val="{{no}}"><span style="{{smallBadgeWarn}}">{{f.lateText}}</span></sc-if>
+                      <sc-if value="{{f.hasReview}}" hint-placeholder-val="{{no}}"><span style="{{smallBadgeInfo}}">{{f.reviewText}}</span></sc-if>
+                    </span>
+                  </span>
+                  <span style="{{fBar}}"><span style="{{fBarTrack}}"><span style="{{f.fill}}"></span></span><span style="{{fBarText}}">{{f.passedN}}</span></span>
+                  <span style="{{fCountValue}}">{{f.count}}</span>
+                </button>
+              </li>
+            </sc-for>
+          </ul>
+        </section>
+
+        <section aria-labelledby="jp-review-title" style="{{s.cardFlush}}">
+          <div style="{{s.cardHead}}">
+            <span style="{{tileInfo}}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.gate}}"></path></svg></span>
+            <div style="flex:1;min-width:0">
+              <h2 id="jp-review-title" style="{{s.h2}}">Waiting for your review</h2>
+              <p style="{{s.metaP}}">“First-week check-in” submissions. Approve them so people can carry on, or send them back with a note.</p>
+            </div>
+          </div>
+          <sc-if value="{{hasQueue}}" hint-placeholder-val="{{yes}}">
+            <ul style="list-style:none;margin:0;padding:0">
+              <sc-for list="{{queue}}" as="r" hint-placeholder-count="3">
+                <li style="{{r.style}}">
+                  <div style="{{queueTop}}">
+                    <span aria-hidden="true" style="{{s.avatar}}">{{r.initials}}</span>
+                    <span style="{{queueText}}"><bdi style="{{queueName}}">{{r.name}}</bdi><span style="{{s.meta}}">{{r.meta}}</span></span>
+                    <button type="button" aria-label="{{r.viewLabel}}" onClick="{{r.view}}" style="{{s.linkBtn}}">View submission</button>
+                  </div>
+                  <div style="{{queueActs}}">
+                    <button type="button" aria-label="{{r.approveLabel}}" onClick="{{r.approve}}" style="{{approveBtn}}">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.check}}"></path></svg>
+                      Approve
+                    </button>
+                    <button type="button" aria-label="{{r.backLabel}}" onClick="{{r.sendBack}}" style="{{s.secondary}}">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.back}}"></path></svg>
+                      Send back
+                    </button>
+                  </div>
+                </li>
+              </sc-for>
+            </ul>
+          </sc-if>
+          <sc-if value="{{noQueue}}" hint-placeholder-val="{{no}}">
+            <div style="{{s.empty}}">
+              <span style="{{s.emptyIcon}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.check}}"></path></svg></span>
+              <span style="{{s.strong}}">Nothing waiting for you</span>
+              <span style="{{s.meta}}">We’ll let you know when a new one arrives.</span>
+            </div>
+          </sc-if>
+        </section>
+      </div>
+
+      <section aria-labelledby="jp-people-title" style="{{s.cardFlush}}">
+        <div style="{{s.cardHead}}">
+          <span style="{{tilePrimary}}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.users}}"></path></svg></span>
+          <div style="flex:1;min-width:0">
+            <h2 id="jp-people-title" style="{{s.h2}}">Participants</h2>
+            <p style="{{s.metaP}}">People who need a follow-up come first.</p>
+          </div>
+        </div>
+        <div style="{{toolbar}}">
+          <div style="{{s.searchWrap}}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" style="{{s.searchIcon}}"><path d="{{icon.search}}"></path></svg>
+            <input type="search" value="{{q}}" onChange="{{setQ}}" placeholder="Search by name" aria-label="Search participants" style="{{s.search}}">
+          </div>
+          <sc-if value="{{stepActive}}" hint-placeholder-val="{{no}}">
+            <button type="button" aria-label="{{stepPillLabel}}" title="{{stepPillLabel}}" onClick="{{clearStepFilter}}" style="{{pillStyle}}">
+              <bdi style="{{pillText}}">{{stepPill}}</bdi>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="{{icon.close}}"></path></svg>
+            </button>
+          </sc-if>
+          <sc-if value="{{showBulk}}" hint-placeholder-val="{{no}}">
+            <sc-if value="{{bulkOn}}" hint-placeholder-val="{{yes}}">
+              <button type="button" onClick="{{bulk}}" style="{{bulkStyle}}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.bell}}"></path></svg>
+                {{bulkLabel}}
+              </button>
+            </sc-if>
+            <sc-if value="{{bulkOff}}" hint-placeholder-val="{{no}}">
+              <button type="button" disabled style="{{bulkOffStyle}}">{{bulkOffLabel}}</button>
+            </sc-if>
+          </sc-if>
+          <div role="group" aria-label="Status" style="{{chipRow}}">
+            <sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+              <button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}<span style="{{c.countStyle}}">{{c.count}}</span></button>
+            </sc-for>
+          </div>
+        </div>
+        <div role="table" aria-label="Participants">
+          <div role="row" style="{{headRow}}">
+            <span role="columnheader">Participant</span>
+            <span role="columnheader">Where they are</span>
+            <span role="columnheader">Status</span>
+            <span role="columnheader">Last activity</span>
+            <span role="columnheader"><span style="{{srOnly}}">Open</span></span>
+          </div>
+          <sc-for list="{{rows}}" as="p" hint-placeholder-count="6">
+            <div role="row" data-hover style="{{p.style}}">
+              <div role="cell" style="{{personCell}}">
+                <span aria-hidden="true" style="{{s.avatar}}">{{p.initials}}</span>
+                <span style="{{cellText}}"><bdi title="{{p.name}}" style="{{cellName}}">{{p.name}}</bdi><span style="{{cellSub}}">{{p.src}}</span></span>
+              </div>
+              <div role="cell" style="{{cellStack}}">
+                <bdi title="{{p.whereTitle}}" style="{{cellBody}}">{{p.whereTitle}}</bdi>
+                <span style="{{whereBar}}"><span style="{{miniTrack}}"><span style="{{p.fill}}"></span></span><span style="{{cellSub}}">{{p.whereMeta}}</span></span>
+              </div>
+              <div role="cell" style="{{cellStack}}">
+                <span style="{{p.badge}}"><span style="{{p.dot}}"></span>{{p.label}}</span>
+                <span title="{{p.meta}}" style="{{cellSub}}">{{p.meta}}</span>
+              </div>
+              <div role="cell" style="{{cellBody}}">{{p.last}}</div>
+              <div role="cell" style="{{cellEnd}}">
+                <button type="button" data-stretch aria-label="{{p.viewLabel}}" onClick="{{p.open}}" style="{{viewBtn}}">View</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{noRows}}" hint-placeholder-val="{{no}}">
+          <div style="{{s.empty}}">
+            <span style="{{s.emptyIcon}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.search}}"></path></svg></span>
+            <span style="{{s.strong}}">Nobody here</span>
+            <span style="{{s.meta}}">Try another search or clear the filter.</span>
+            <button type="button" onClick="{{clearAll}}" style="{{s.secondary}}">Clear filter</button>
+          </div>
+        </sc-if>
+        <div style="{{s.cardFoot}}">
+          <span style="{{s.meta}}">{{showingText}}</span>
+          <sc-if value="{{hasMore}}" hint-placeholder-val="{{yes}}">
+            <button type="button" onClick="{{more}}" style="{{s.linkBtn}}">{{moreLabel}}</button>
+          </sc-if>
+        </div>
+      </section>
+
+      <sc-if value="{{personOpen}}" hint-placeholder-val="{{no}}">
+        <div data-overlay style="{{s.scrim}}" onClick="{{closePerson}}"></div>
+        <aside data-overlay role="dialog" aria-modal="true" aria-labelledby="jp-person" style="{{panel}}">
+          <div style="{{s.dlgHead}}">
+            <span aria-hidden="true" style="{{panelAvatar}}">{{person.initials}}</span>
+            <div style="flex:1;min-width:0">
+              <h2 id="jp-person" style="{{panelName}}"><bdi>{{person.name}}</bdi></h2>
+              <p style="{{s.metaP}}">{{person.src}}</p>
+            </div>
+            <button type="button" aria-label="Close" title="Close" onClick="{{closePerson}}" style="{{s.iconBtn}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="{{icon.close}}"></path></svg></button>
+          </div>
+          <div style="{{s.dlgBody}}">
+            <div style="{{pSection}}">
+              <div style="{{whereLine}}">
+                <span style="{{person.badge}}"><span style="{{person.dot}}"></span>{{person.label}}</span>
+                <span style="{{s.meta}}">{{person.meta}}</span>
+              </div>
+              <span style="{{s.track}}"><span style="{{person.fill}}"></span></span>
+              <span style="{{s.meta}}">{{person.where}}</span>
+            </div>
+            <sc-if value="{{person.isGate}}" hint-placeholder-val="{{no}}">
+              <section aria-labelledby="jp-sub" style="{{pSection}}">
+                <h3 id="jp-sub" style="{{pH3}}">Submission: Inspector first-week check-in</h3>
+                <dl style="{{qa}}">
+                  <sc-for list="{{person.answers}}" as="x" hint-placeholder-count="3">
+                    <div style="{{x.style}}"><dt style="{{qaQ}}">{{x.q}}</dt><dd style="{{qaA}}">{{x.a}}</dd></div>
+                  </sc-for>
+                </dl>
+              </section>
+            </sc-if>
+            <section aria-labelledby="jp-steps" style="{{pSection}}">
+              <h3 id="jp-steps" style="{{pH3}}">Steps</h3>
+              <ol style="{{pList}}">
+                <sc-for list="{{person.steps}}" as="x" hint-placeholder-count="7">
+                  <li style="{{x.style}}">
+                    <span aria-hidden="true" style="{{x.tile}}">
+                      <sc-if value="{{x.done}}" hint-placeholder-val="{{no}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{icon.check}}"></path></svg></sc-if>
+                      <sc-if value="{{x.notDone}}" hint-placeholder-val="{{yes}}">{{x.n}}</sc-if>
+                    </span>
+                    <span style="{{pStepText}}"><bdi style="{{pStepTitle}}">{{x.title}}</bdi><span style="{{x.textStyle}}">{{x.text}}</span></span>
+                  </li>
+                </sc-for>
+              </ol>
+            </section>
+          </div>
+          <div style="{{s.dlgFoot}};justify-content:flex-end">
+            <sc-if value="{{person.isGate}}" hint-placeholder-val="{{no}}">
+              <span style="{{s.footNote}};flex-basis:100%">{{person.gateNote}}</span>
+              <button type="button" onClick="{{person.sendBack}}" style="{{s.secondary}}">Send back</button>
+              <button type="button" onClick="{{person.approve}}" style="{{s.primary}}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.check}}"></path></svg>
+                Approve submission
+              </button>
+            </sc-if>
+            <sc-if value="{{person.canRemind}}" hint-placeholder-val="{{yes}}">
+              <span style="{{s.footNote}}">Reminders arrive as a notification and an email.</span>
+              <button type="button" onClick="{{person.remind}}" style="{{s.primary}}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.bell}}"></path></svg>
+                Send a reminder
+              </button>
+            </sc-if>
+            <sc-if value="{{person.remindedNow}}" hint-placeholder-val="{{no}}">
+              <span style="{{s.footNote}}">Reminder sent today.</span>
+              <button type="button" disabled style="{{s.primaryOff}}">Send a reminder</button>
+            </sc-if>
+            <sc-if value="{{person.pausedNote}}" hint-placeholder-val="{{no}}">
+              <span style="{{s.footNote}}">Reminders are paused with the journey.</span>
+            </sc-if>
+            <sc-if value="{{person.waitNote}}" hint-placeholder-val="{{no}}">
+              <span style="{{s.footNote}}">{{person.waitText}}</span>
+            </sc-if>
+            <sc-if value="{{person.doneNote}}" hint-placeholder-val="{{no}}">
+              <span style="{{s.footNote}}">{{person.doneText}}</span>
+            </sc-if>
+          </div>
+        </aside>
+      </sc-if>
+
+      <sc-if value="{{dlgPause}}" hint-placeholder-val="{{no}}">
+        <div data-overlay style="{{s.scrim}}" onClick="{{closeDlg}}"></div>
+        <div data-overlay style="{{s.dlgWrap}}">
+          <div role="alertdialog" aria-modal="true" aria-labelledby="jp-pause-title" aria-describedby="jp-pause-desc" style="{{dlgSmall}}">
+            <div style="{{s.dlgBody}}">
+              <span style="{{tileWarning}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{icon.pause}}"></path></svg></span>
+              <h2 id="jp-pause-title" style="{{s.h2}}">Pause this journey?</h2>
+              <p id="jp-pause-desc" style="{{s.body}};margin:0">Nobody starts a new step in “New inspector onboarding” until you resume it. What participants did stays, and reminders stop.</p>
+            </div>
+            <div style="{{s.dlgFoot}};justify-content:flex-end">
+              <button type="button" onClick="{{closeDlg}}" style="{{s.secondary}}">Cancel</button>
+              <button type="button" onClick="{{confirmPause}}" style="{{s.primary}}">Pause</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{dlgReturn}}" hint-placeholder-val="{{no}}">
+        <div data-overlay style="{{s.scrim}}" onClick="{{cancelReturn}}"></div>
+        <div data-overlay style="{{s.dlgWrap}}">
+          <div role="dialog" aria-modal="true" aria-labelledby="jp-ret-title" aria-describedby="jp-ret-meta" style="{{dlgReturnBox}}">
+            <div style="{{s.dlgHead}}">
+              <span style="{{tileWarning}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.back}}"></path></svg></span>
+              <div style="flex:1;min-width:0">
+                <h2 id="jp-ret-title" style="{{s.h2}}">{{retTitle}}</h2>
+                <p id="jp-ret-meta" style="{{s.metaP}}">{{retMeta}}</p>
+              </div>
+              <button type="button" aria-label="Close" title="Close" onClick="{{cancelReturn}}" style="{{s.iconBtn}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="{{icon.close}}"></path></svg></button>
+            </div>
+            <div style="{{s.dlgBody}}">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <label for="jp-ret-note" style="{{s.fieldLabel}}">What needs to change?</label>
+                <textarea id="jp-ret-note" data-jp-note aria-describedby="jp-ret-hint" value="{{note}}" onChange="{{setNote}}" placeholder="For example: add a photo from the second round." style="{{s.area}}"></textarea>
+                <p id="jp-ret-hint" style="{{s.hint}};margin:0">{{retHint}}</p>
+              </div>
+            </div>
+            <div style="{{s.dlgFoot}};justify-content:flex-end">
+              <button type="button" onClick="{{cancelReturn}}" style="{{s.secondary}}">Cancel</button>
+              <button type="button" onClick="{{sendReturn}}" disabled="{{noteEmpty}}" style="{{sendStyle}}">Send back</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{hasToast}}" hint-placeholder-val="{{no}}">
+        <div data-overlay style="{{s.toastWrap}}">
+          <div role="status" style="{{s.toast}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{s.toastIcon}}"><path d="{{icon.check}}"></path></svg>
+            <span>{{toast}}</span>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":1280,"height":1680}}'>
+const LOGO_BLACK = 'assets/4e623b9718c7a74868b4879d43d1a7f8.svg';
+const LOGO_WHITE = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+const LIGHT = {
+  canvas: '#f9fafb', bg: '#ffffff', bgMuted: '#f9fafb', bgElevated: '#f3f4f6', bgAccented: '#e5e7eb',
+  border: '#e5e7eb', borderMuted: '#f3f4f6', borderAccented: '#d1d5db',
+  text: '#374151', textHi: '#111827', textToned: '#4b5563', textMuted: '#58606e',
+  primary: '#4f46e5', primaryFill: '#4f46e5', primarySoft: 'rgba(79,70,229,0.10)',
+  primaryTint: 'rgba(79,70,229,0.05)', primaryRing: 'rgba(79,70,229,0.25)', neutralSoft: '#f3f4f6',
+  success: '#065f46', successSoft: 'rgba(6,95,70,0.10)',
+  info: '#1d4ed8', infoSoft: 'rgba(29,78,216,0.10)',
+  warning: '#92400e', warningSoft: 'rgba(146,64,14,0.10)', warningRing: 'rgba(146,64,14,0.25)',
+  error: '#a52421', errorSoft: 'rgba(165,36,33,0.10)', errorRing: 'rgba(165,36,33,0.30)',
+  s1: '#4f46e5', s2: '#0697ab', s3: '#d97706', s4: '#7c3aed',
+  grid: '#f3f4f6', axis: '#d1d5db',
+  scrim: 'rgba(17,24,39,0.45)',
+  shadowCard: '0 1px 2px 0 rgba(17,24,39,0.04)',
+  shadowPop: '0 12px 32px -8px rgba(17,24,39,0.22), 0 2px 8px -2px rgba(17,24,39,0.10)'
+};
+const DARK = {
+  canvas: '#0f0f12', bg: '#16171a', bgMuted: '#1b1c1f', bgElevated: '#222326', bgAccented: '#2f3034',
+  border: '#27272b', borderMuted: '#1e1f22', borderAccented: '#393a3f',
+  text: '#dddee1', textHi: '#f4f5f7', textToned: '#c3c4c8', textMuted: '#a0a1a7',
+  primary: '#818cf8', primaryFill: '#4f46e5', primarySoft: 'rgba(129,140,248,0.14)',
+  primaryTint: 'rgba(129,140,248,0.07)', primaryRing: 'rgba(129,140,248,0.30)', neutralSoft: '#222326',
+  success: '#34d399', successSoft: 'rgba(52,211,153,0.14)',
+  info: '#60a5fa', infoSoft: 'rgba(96,165,250,0.14)',
+  warning: '#fbbf24', warningSoft: 'rgba(251,191,36,0.14)', warningRing: 'rgba(251,191,36,0.30)',
+  error: '#ff8b7e', errorSoft: 'rgba(255,139,126,0.14)', errorRing: 'rgba(255,139,126,0.30)',
+  s1: '#6366f1', s2: '#0697ab', s3: '#d97706', s4: '#a78bfa',
+  grid: '#1e1f22', axis: '#393a3f',
+  scrim: 'rgba(0,0,0,0.60)',
+  shadowCard: 'none',
+  shadowPop: '0 12px 32px -8px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.05)'
+};
+function tokenVars(t) {
+  return Object.keys(t)
+    .map((k) => '--' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()) + ':' + t[k])
+    .join(';');
+}
+const LANG = 'en';
+const ON_PRIMARY = '#ffffff';
+const BOARD_H = 1680;
+/* ---- screen kit: the controls, badges and card anatomy these screens share ---- */
+const ICON = {
+  plus: 'M12 5v14M5 12h14',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-3.5-3.5',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+  close: 'M6 6l12 12M18 6 6 18',
+  stages: 'M10 6h10M10 12h10M10 18h10M4 5h1.5v4M4 9h3M4.5 15.5a1.5 1.5 0 1 1 2 1.4L4 19h3',
+  up: 'M12 19V5M5 12l7-7 7 7',
+  down: 'M12 5v14M19 12l-7 7-7-7',
+  trash: 'M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3',
+  open: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
+  edit: 'M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4',
+  check: 'M5 12.5 10 17 19 7',
+  survey: 'M9 3h6v3H9zM6 5h2v2h8V5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z',
+  message: 'M4 5h16v11H9l-5 4V5ZM8 9h8M8 12.5h5',
+  gate: 'M12 3 4 6v6c0 4.4 3.4 7.6 8 9 4.6-1.4 8-4.6 8-9V6l-8-3ZM9 12l2 2 4-4',
+  wait: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2',
+  users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+  user: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z',
+  team: 'M3 21V8l9-5 9 5v13M9 21v-6h6v6M3 21h18',
+  role: 'M4 7h16v13H4zM9 7V4h6v3M4 12h16',
+  link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+  copy: 'M8 8h12v12H8zM16 8V4H4v12h4',
+  eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
+  calendar: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
+  bell: 'M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0',
+  alert: 'M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z',
+  info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 16v-4M12 8h.01',
+  back: LANG === 'ar' ? 'M15 14 20 9l-5-5M20 9H9a5 5 0 0 0 0 10h3' : 'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3',
+  send: 'M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z',
+  pause: 'M8 5v14M16 5v14',
+  play: 'M7 4v16l13-8L7 4Z',
+  flag: 'M5 21V4h11l-1.5 4L16 12H5',
+  layers: 'M12 3 3 7.5 12 12l9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5',
+  route: 'M6 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
+  gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19.4 15a1.7 1.7 0 0 0 .34 1.87 2 2 0 1 1-2.83 2.83 1.7 1.7 0 0 0-2.87 1.22V21a2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.87-1.22 2 2 0 1 1-2.83-2.83A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.22-2.87 2 2 0 1 1 2.83-2.83A1.7 1.7 0 0 0 10 3a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.87 1.22 2 2 0 1 1 2.83 2.83A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z',
+  next: LANG === 'ar' ? 'M15 18l-6-6 6-6' : 'M9 18l6-6-6-6',
+  prev: LANG === 'ar' ? 'M9 18l6-6-6-6' : 'M15 18l-6-6 6-6'
+};
+const STEP_KIND = {
+  survey: { icon: ICON.survey, tone: 's1' },
+  message: { icon: ICON.message, tone: 's2' },
+  gate: { icon: ICON.gate, tone: 's3' },
+  wait: { icon: ICON.wait, tone: 's4' }
+};
+function __kit(t) {
+  const custom = __FRAME_THEME === 'custom';
+  const font = "font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif;";
+  const soft = (c, a) => 'color-mix(in srgb, ' + c + ' ' + a + '%, transparent)';
+  const INK = t === DARK ? { s1: '#a5b4fc', s2: '#5fd4e4', s3: '#fbbf24', s4: '#c4b5fd' } : { s1: '#4338ca', s2: '#0e7490', s3: '#b45309', s4: '#6d28d9' };
+  const tone = (k) => k === 'success' ? [t.success, t.successSoft] : k === 'warning' ? [t.warning, t.warningSoft]
+    : k === 'error' ? [t.error, t.errorSoft] : k === 'info' ? [t.info, t.infoSoft] : k === 'primary' ? [t.primary, t.primarySoft]
+    : k === 's1' || k === 's2' || k === 's3' || k === 's4' ? [INK[k], soft(t[k], 14)] : [t.textToned, t.neutralSoft];
+  const btn = 'display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding-inline:16px;border-radius:10px;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;flex:none;text-decoration:none;box-sizing:border-box;white-space:nowrap;' + font;
+  const card = 'background:' + t.bg + ';border:1px solid ' + t.border + ';border-radius:12px;box-shadow:' + t.shadowCard + ';';
+  const dotShape = custom ? 'transform:rotate(45deg);border-radius:1px;' : 'border-radius:50%;';
+  const s = {
+    h1: 'margin:0;font-size:28px;line-height:36px;font-weight:600;color:' + t.textHi + ';overflow-wrap:anywhere;',
+    h2: 'margin:0;font-size:16px;line-height:24px;font-weight:600;color:' + t.textHi + ';',
+    h3: 'margin:0;font-size:14.5px;line-height:22px;font-weight:600;color:' + t.textHi + ';',
+    lede: 'margin:4px 0 0;font-size:14px;line-height:22px;color:' + t.textToned + ';max-width:720px;',
+    meta: 'font-size:12.5px;line-height:18px;color:' + t.textMuted + ';',
+    metaP: 'margin:2px 0 0;font-size:13px;line-height:20px;color:' + t.textMuted + ';',
+    body: 'font-size:14px;line-height:22px;color:' + t.text + ';',
+    strong: 'font-size:14px;line-height:20px;font-weight:600;color:' + t.textHi + ';',
+    num: 'font-variant-numeric:tabular-nums;',
+    key: 'font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:18px;color:' + t.textMuted + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%;',
+    clamp2: 'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;',
+    ellipsis: 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;',
+    pageHead: 'display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;',
+    headText: 'flex:1 1 420px;min-width:0;display:flex;flex-direction:column;',
+    actions: 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;',
+    primary: btn + 'border:none;background:' + t.primaryFill + ';color:' + ON_PRIMARY + ';',
+    primaryOff: btn + 'border:none;background:' + t.bgAccented + ';color:' + t.textMuted + ';cursor:not-allowed;',
+    secondary: btn + 'border:1px solid ' + t.borderAccented + ';background:' + t.bg + ';color:' + t.textHi + ';',
+    ghost: btn + 'border:none;background:transparent;color:' + t.textToned + ';',
+    danger: btn + 'border:none;background:#b42318;color:#ffffff;',
+    dangerGhost: btn + 'border:none;background:transparent;color:' + t.error + ';padding-inline:12px;',
+    linkBtn: 'display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:none;background:transparent;color:' + t.primary + ';font-size:13.5px;line-height:20px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;' + font,
+    iconBtn: 'width:44px;height:44px;border-radius:10px;border:none;background:transparent;color:' + t.textToned + ';cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0;',
+    iconBtnOff: 'width:44px;height:44px;border-radius:10px;border:none;background:transparent;color:' + t.textMuted + ';opacity:0.45;cursor:not-allowed;display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0;',
+    field: 'height:44px;box-sizing:border-box;padding-inline:12px;border-radius:10px;border:1px solid ' + t.borderAccented + ';background:' + t.bg + ';color:' + t.textHi + ';font-size:14px;line-height:20px;min-width:0;width:100%;' + font,
+    area: 'box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid ' + t.borderAccented + ';background:' + t.bg + ';color:' + t.textHi + ';font-size:14px;line-height:22px;min-width:0;width:100%;min-height:96px;resize:vertical;' + font,
+    fieldLabel: 'display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:20px;font-weight:600;color:' + t.textHi + ';min-width:0;',
+    hint: 'font-size:12.5px;line-height:19px;font-weight:400;color:' + t.textMuted + ';',
+    searchWrap: 'position:relative;display:flex;align-items:center;flex:1 1 260px;min-width:0;max-width:420px;',
+    searchIcon: 'position:absolute;inset-inline-start:12px;top:50%;margin-top:-8px;color:' + t.textMuted + ';pointer-events:none;',
+    search: 'height:44px;box-sizing:border-box;padding-inline:38px 12px;border-radius:10px;border:1px solid ' + t.borderAccented + ';background:' + t.bg + ';color:' + t.textHi + ';font-size:14px;line-height:20px;min-width:0;width:100%;' + font,
+    check: 'width:18px;height:18px;margin:0;flex:none;accent-color:' + t.primaryFill + ';cursor:pointer;',
+    card: card,
+    cardFlush: card + 'overflow:hidden;',
+    cardHead: 'display:flex;align-items:flex-start;gap:12px;padding:16px 18px;',
+    cardBody: 'padding:4px 18px 16px;display:flex;flex-direction:column;gap:14px;',
+    cardFoot: 'display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:4px 18px;min-height:52px;box-sizing:border-box;background:' + t.bgMuted + ';border-top:1px solid ' + t.border + ';',
+    divider: 'border-top:1px solid ' + t.borderMuted + ';',
+    tile: (k) => 'width:32px;height:32px;border-radius:' + (custom ? 10 : 9) + 'px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:' + tone(k)[1] + ';color:' + tone(k)[0] + ';',
+    badge: (k) => 'display:inline-flex;align-items:center;gap:6px;height:24px;padding-inline:9px;border-radius:999px;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap;flex:none;background:' + tone(k)[1] + ';color:' + tone(k)[0] + ';',
+    dot: (k) => 'display:inline-block;flex:none;width:6px;height:6px;background:' + tone(k)[0] + ';' + dotShape,
+    node: (k, size) => 'display:inline-flex;align-items:center;justify-content:center;flex:none;width:' + size + 'px;height:' + size + 'px;background:' + tone(k)[0] + ';color:' + t.bg + ';' + dotShape,
+    chip: (on) => 'display:inline-flex;align-items:center;gap:6px;height:36px;padding-inline:12px;border-radius:999px;cursor:pointer;font-size:13px;line-height:18px;flex:none;white-space:nowrap;' + font + 'border:1px solid ' +
+      (on ? t.primary + ';background:' + t.primarySoft + ';color:' + t.primary + ';font-weight:600;' : t.border + ';background:' + t.bg + ';color:' + t.text + ';'),
+    chipCount: (on) => 'font-size:12px;font-variant-numeric:tabular-nums;color:' + (on ? t.primary : t.textMuted) + ';',
+    tab: (on) => 'position:relative;display:inline-flex;align-items:center;gap:8px;height:44px;padding-inline:4px;margin-inline-end:20px;border:none;background:transparent;cursor:pointer;font-size:14px;line-height:20px;white-space:nowrap;' + font +
+      (on ? 'color:' + t.textHi + ';font-weight:600;box-shadow:inset 0 -2px 0 ' + t.primary + ';' : 'color:' + t.textToned + ';font-weight:500;'),
+    tabCount: (on) => 'display:inline-flex;align-items:center;height:20px;padding-inline:7px;border-radius:999px;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;background:' + (on ? t.primarySoft : t.neutralSoft) + ';color:' + (on ? t.primary : t.textToned) + ';',
+    tabBar: 'display:flex;align-items:flex-end;flex-wrap:wrap;border-bottom:1px solid ' + t.border + ';',
+    track: 'display:block;height:6px;border-radius:999px;overflow:hidden;background:' + t.bgAccented + ';',
+    fill: (pct, k) => 'display:block;height:100%;border-radius:999px;width:' + Math.max(0, Math.min(100, pct)) + '%;background:' + (k ? tone(k)[0] : t.primary) + ';',
+    menu: 'position:absolute;top:calc(100% + 4px);inset-inline-end:0;z-index:30;min-width:232px;padding:6px;border-radius:12px;border:1px solid ' + t.border + ';background:' + t.bg + ';box-shadow:' + t.shadowPop + ';display:flex;flex-direction:column;',
+    menuItem: 'display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding-inline:10px;border:none;border-radius:8px;background:transparent;color:' + t.text + ';font-size:13.5px;line-height:20px;text-decoration:none;cursor:pointer;text-align:start;box-sizing:border-box;' + font,
+    menuDanger: 'display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding-inline:10px;border:none;border-radius:8px;background:transparent;color:' + t.error + ';font-size:13.5px;line-height:20px;cursor:pointer;text-align:start;box-sizing:border-box;' + font,
+    menuLabel: 'padding:8px 10px 4px;font-size:11.5px;line-height:16px;font-weight:600;color:' + t.textMuted + ';',
+    menuSep: 'display:block;height:1px;margin:4px 6px;background:' + t.borderMuted + ';',
+    scrim: 'position:fixed;inset:0;z-index:50;background:' + t.scrim + ';',
+    dlgWrap: 'position:fixed;inset:0;z-index:51;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;pointer-events:none;',
+    dlg: (w) => 'pointer-events:auto;width:min(' + w + 'px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;background:' + t.bg + ';color:' + t.text + ';border:1px solid ' + t.border + ';border-radius:16px;box-shadow:' + t.shadowPop + ';overflow:hidden;' + font,
+    dlgHead: 'display:flex;align-items:flex-start;gap:12px;padding:18px 20px 14px;border-bottom:1px solid ' + t.border + ';flex:none;',
+    dlgBody: 'flex:1;min-height:0;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:14px;',
+    dlgSplit: 'flex:1;min-height:0;display:flex;',
+    dlgFoot: 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid ' + t.border + ';background:' + t.bgMuted + ';flex:none;',
+    footNote: 'flex:1 1 240px;min-width:0;font-size:12.5px;line-height:19px;color:' + t.textMuted + ';',
+    rail: 'flex:0 0 220px;display:flex;flex-direction:column;gap:4px;padding:14px 12px;box-sizing:border-box;border-inline-end:1px solid ' + t.border + ';background:' + t.bgMuted + ';overflow:auto;',
+    railLabel: 'padding:2px 8px 6px;font-size:11.5px;line-height:16px;font-weight:600;color:' + t.textMuted + ';',
+    pane: 'flex:1;min-width:0;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px;',
+    note: 'display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:19px;color:' + t.textMuted + ';margin:0;',
+    callout: (k) => 'display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:10px;border:1px solid ' + tone(k)[1] + ';background:' + soft(tone(k)[0], 7) + ';color:' + t.text + ';font-size:13px;line-height:20px;',
+    calloutIcon: (k) => 'flex:none;margin-top:1px;color:' + tone(k)[0] + ';',
+    option: (on) => 'display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:10px;cursor:pointer;box-sizing:border-box;border:1px solid ' + (on ? t.primary + ';background:' + t.primaryTint + ';' : t.border + ';background:' + t.bg + ';'),
+    optionOff: 'display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:10px;cursor:not-allowed;box-sizing:border-box;border:1px solid ' + t.borderMuted + ';background:' + t.bgMuted + ';opacity:0.7;',
+    switchTrack: (on) => 'position:relative;display:inline-flex;align-items:center;flex:none;width:40px;height:24px;border-radius:999px;border:none;padding:0;cursor:pointer;background:' + (on ? t.primaryFill : t.borderAccented) + ';',
+    switchKnob: (on) => 'position:absolute;top:3px;width:18px;height:18px;border-radius:50%;background:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,0.25);transition:inset-inline-start .15s ease;inset-inline-start:' + (on ? '19px' : '3px') + ';',
+    toastWrap: 'position:fixed;inset-inline:0;bottom:24px;z-index:70;display:flex;justify-content:center;pointer-events:none;padding-inline:16px;',
+    toast: 'pointer-events:auto;display:flex;align-items:center;gap:10px;max-width:560px;padding:12px 16px;border-radius:12px;background:' + t.textHi + ';color:' + t.bg + ';font-size:13.5px;line-height:20px;box-shadow:' + t.shadowPop + ';',
+    toastIcon: 'flex:none;color:' + (custom ? '#5eead4' : '#86efac') + ';',
+    statGrid: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;',
+    stat: card + 'padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0;',
+    statLabel: 'display:flex;align-items:center;gap:8px;font-size:13px;line-height:20px;color:' + t.textToned + ';',
+    statValue: 'font-size:24px;line-height:32px;font-weight:600;color:' + t.textHi + ';font-variant-numeric:tabular-nums;',
+    avatar: 'width:32px;height:32px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;background:' + t.primarySoft + ';color:' + t.primary + ';',
+    thead: 'font-size:12px;line-height:18px;font-weight:600;color:' + t.textMuted + ';background:' + t.bgMuted + ';border-bottom:1px solid ' + t.border + ';',
+    empty: 'display:flex;flex-direction:column;align-items:center;gap:8px;padding:40px 20px;text-align:center;',
+    emptyIcon: 'width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:' + t.neutralSoft + ';color:' + t.textToned + ';',
+    nextBar: card + 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;',
+    numTile: 'width:28px;height:28px;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:' + t.textToned + ';background:' + t.bgElevated + ';' + (custom ? 'border-radius:8px;' : 'border-radius:50%;')
+  };
+  return { s, tone, font, custom, card, btn, soft };
+}
+function __fmtDate(d, opts) {
+  const loc = (LANG === 'ar' ? 'ar-SA' : 'en-US') + '-u-ca-' + (__FRAME_THEME === 'custom' ? 'islamic-umalqura' : 'gregory') + '-nu-latn';
+  try { return new Intl.DateTimeFormat(loc, opts || { day: 'numeric', month: 'long' }).format(d); } catch (e) { return d.toDateString(); }
+}
+function __menuCloser(self, key) {
+  return (e) => {
+    const path = e && e.composedPath ? e.composedPath() : [];
+    if (!self.state[key] || path.some((n) => n && n.hasAttribute && n.hasAttribute('data-menu'))) return;
+    self.setState({ [key]: null });
+  };
+}
+function __toast(self, text) {
+  if (self.__toastTimer) clearTimeout(self.__toastTimer);
+  self.setState({ toast: text });
+  self.__toastTimer = setTimeout(() => self.setState({ toast: '' }), 4200);
+}
+
+const KIND_NAME = {
+  survey: 'Survey', message: 'Message', gate: 'Review', wait: 'Wait'
+};
+const STEPS = [
+  { kind: 'message', title: 'Welcome to the inspection team', note: 'Welcome message' },
+  { kind: 'survey', title: 'Your basic details', note: 'Due within 3 days', due: 3 },
+  { kind: 'survey', title: 'First-week check-in', note: 'Due within a week', due: 7 },
+  { kind: 'gate', title: 'Supervisor review', note: 'Team supervisor' },
+  { kind: 'wait', title: 'Two weeks in the field', note: 'Pauses for 14 days' },
+  { kind: 'survey', title: 'End of first month review', note: 'Due within a week', due: 7 },
+  { kind: 'message', title: 'You’ve finished onboarding', note: 'Closing message' }
+];
+const SRC = {
+  r: ['Field inspector', 'Field inspector'],
+  t: ['November 2026 intake', 'November 2026 intake'],
+  p1: ['Training coordinator', 'Training coordinator'],
+  p2: ['Quality analyst', 'Quality analyst']
+};
+/* name, female, source, state, d (days: ago for gate/late/new/done; ahead for s*, wait) */
+const PEOPLE = [
+  ['Noura Alqahtani', 1, 'r', 'gate', 3], ['Khalid Aldosari', 0, 'r', 'gate', 2], ['Reem Alzahrani', 1, 'r', 'gate', 1],
+  ['Abdullah Alshehri', 0, 'r', 'late3', 4], ['Lama Alghamdi', 1, 't', 'late2', 2], ['Sultan Almutairi', 0, 'r', 'late3', 1],
+  ['Haya Alshammari', 1, 'r', 'late3', 3], ['Fahad Alotaibi', 0, 'p2', 'late2', 1],
+  ['Sara Alharbi', 1, 'p1', 's6', 4], ['Majed Alanazi', 0, 'r', 's6', 6],
+  ['Joud Alsubaie', 1, 't', 's3', 3], ['Turki Albuqami', 0, 'r', 's3', 5],
+  ['Amal Alharbi', 1, 't', 's2', 2], ['Naif Alqahtani', 0, 't', 's2', 1],
+  ['Dana Alotaibi', 1, 't', 's1', 0], ['Bandar Alzahrani', 0, 't', 's1', 1],
+  ['Mohammed Alghamdi', 0, 'r', 'wait', 2], ['Shahad Almutairi', 1, 'r', 'wait', 5], ['Saad Alshehri', 0, 'r', 'wait', 7],
+  ['Rahaf Aldosari', 1, 'r', 'wait', 9], ['Faisal Alshammari', 0, 'r', 'wait', 11], ['Munira Alanazi', 1, 'r', 'wait', 13],
+  ['Yazeed Alsubaie', 0, 't', 'new', 2], ['Alanoud Albuqami', 1, 't', 'new', 2], ['Yasser Almalki', 0, 't', 'new', 2],
+  ['Rana Aljohani', 1, 't', 'new', 2], ['Omar Alrashidi', 0, 'r', 'new', 6],
+  ['Ali Alharthi', 0, 'r', 'done', 1], ['Maha Alomari', 1, 'r', 'done', 2], ['Hassan Alzahrani', 0, 'r', 'done', 3],
+  ['Asma Alqarni', 1, 'r', 'done', 3], ['Rakan Alotaibi', 0, 'r', 'done', 4], ['Ghada Alshehri', 1, 'r', 'done', 5],
+  ['Mishal Alharbi', 0, 'r', 'done', 5], ['Bushra Alghamdi', 1, 'r', 'done', 6], ['Talal Alqahtani', 0, 'r', 'done', 7],
+  ['Waad Alsubaie', 1, 'r', 'done', 8], ['Ziyad Almutairi', 0, 'r', 'done', 9], ['Layan Aldosari', 1, 'r', 'done', 10],
+  ['Adel Alshammari', 0, 'r', 'done', 11], ['Nada Alanazi', 1, 'r', 'done', 12], ['Waleed Albuqami', 0, 'r', 'done', 13],
+  ['Rawan Almalki', 1, 'r', 'done', 14], ['Hani Aljohani', 0, 'r', 'done', 15], ['Salma Alrashidi', 1, 'r', 'done', 16],
+  ['Ibrahim Alharthi', 0, 'r', 'done', 17], ['Tahani Alomari', 1, 'r', 'done', 18], ['Mazen Alqarni', 0, 'r', 'done', 19]
+].map((x, i) => ({ id: 'u' + (i + 1), name: x[0], f: !!x[1], src: x[2], state: x[3], d: x[4] }));
+const ANSWERS = [
+  ['Very good', 'Yes, three rounds', 'I’d like someone with me on visits to large restaurants.'],
+  ['Good', 'Yes, two rounds', 'Training on recording violations in the mobile app.'],
+  ['Excellent', 'Yes, four rounds', 'Nothing right now, thanks.']
+];
+const QUESTIONS = [
+  'How was your first week?',
+  'Did you finish at least two field rounds?',
+  'What do you need help with?'
+];
+const AT = { s1: 1, s2: 2, late2: 2, s3: 3, late3: 3, ret: 3, gate: 4, wait: 5, s6: 6, new: 0, done: 8 };
+const RANK = { gate: 0, late2: 1, late3: 1, ret: 2, s1: 3, s2: 3, s3: 3, s6: 3, wait: 4, new: 5, done: 6 };
+const AR_N = (n, f) => (n === 0 ? f[0] : n === 1 ? f[1] : n === 2 ? f[2] : n % 100 >= 3 && n % 100 <= 10 ? f[3] : n % 100 >= 11 ? f[4] : f[5]).replace('{n}', n);
+const TODAY = new Date();
+const dayOff = (n) => new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() + n);
+const firstName = (p) => p.name.split(' ')[0];
+const initials = (name) => name.split(' ').filter(Boolean).slice(0, 2).map((w) => w.replace(/^(ال|Al)/, '').charAt(0).toUpperCase()).join('');
+const T = {
+  people: (n) => LANG === 'ar' ? AR_N(n, ['لا أحد', 'شخص واحد', 'شخصان', '{n} أشخاص', '{n} شخصًا', '{n} شخص']) : n + (n === 1 ? ' person' : ' people'),
+  participants: (n) => LANG === 'ar' ? AR_N(n, ['لا مشاركين', 'مشارك واحد', 'مشاركان', '{n} مشاركين', '{n} مشاركًا', '{n} مشارك']) : n + (n === 1 ? ' participant' : ' participants'),
+  ago: (n, mid) => LANG === 'ar'
+    ? AR_N(n, ['اليوم', 'أمس', 'قبل يومين', 'قبل {n} أيام', 'قبل {n} يومًا', 'قبل {n} يوم'])
+    : n === 0 ? (mid ? 'today' : 'Today') : n === 1 ? (mid ? 'yesterday' : 'Yesterday') : n + ' days ago',
+  stepOf: (n) => LANG === 'ar' ? 'الخطوة ' + n + ' من 7' : 'Step ' + n + ' of 7',
+  stepN: (n) => (LANG === 'ar' ? 'الخطوة ' : 'Step ') + n,
+  passed: (n, all) => LANG === 'ar' ? 'اجتازها ' + n + ' من ' + all : n + ' of ' + all + ' passed',
+  lateN: (n) => LANG === 'ar' ? 'متأخرون (' + n + ')' : n + ' late',
+  reviewN: (n) => LANG === 'ar' ? 'للمراجعة (' + n + ')' : n + ' to review',
+  started: (d, steps, n) => LANG === 'ar' ? 'بدأت ' + d + ' · ' + AR_N(steps, ['', '', '', '{n} خطوات', '{n} خطوة', '{n} خطوة']) + ' · ' + T.participants(n) : 'Started ' + d + ' · ' + steps + ' steps · ' + T.participants(n),
+  pct: (n, all) => LANG === 'ar' ? Math.round((n / all) * 100) + '% من المشاركين' : Math.round((n / all) * 100) + '% of participants',
+  wayMeta: (n) => n ? (LANG === 'ar' ? 'منهم متأخرون (' + n + ')' : n + ' of them late') : 'Nobody is late',
+  showing: (n, all) => LANG === 'ar' ? 'يظهر ' + n + ' من ' + all : 'Showing ' + n + ' of ' + all,
+  moreN: (n) => LANG === 'ar' ? 'عرض المزيد (' + n + ')' : 'Show ' + n + ' more',
+  remindAll: (n) => LANG === 'ar' ? 'تذكير الكل (' + n + ')' : 'Remind all ' + n,
+  remindedAll: (n) => LANG === 'ar' ? 'أُرسل تذكير إلى ' + T.people(n) + '.' : 'Sent a reminder to ' + T.people(n) + '.',
+  reminded: (x) => LANG === 'ar' ? 'أُرسل تذكير إلى ' + x + '.' : 'Sent a reminder to ' + x + '.',
+  approved: (x) => LANG === 'ar' ? 'اعتُمد تسليم ' + x + '. الخطوة التالية: «أسبوعان في الميدان».' : 'Approved ' + x + '’s submission. Next up: “Two weeks in the field”.',
+  returned: (x) => LANG === 'ar' ? 'أُعيد تسليم ' + x + ' للتعديل مع ملاحظتك.' : 'Sent ' + x + '’s submission back with your note.',
+  viewFor: (x) => (LANG === 'ar' ? 'عرض ' : 'View ') + x,
+  stepFilter: (n, title) => (n === 0 ? 'Not started yet' : n === 8 ? 'Finished' : T.stepN(n) + ': ' + title),
+  funnelLabel: (n, title, here, passed, all) => LANG === 'ar'
+    ? 'الخطوة ' + n + ': ' + title + '. هنا الآن (' + here + ')، اجتازها ' + passed + ' من ' + all
+    : 'Step ' + n + ': ' + title + '. ' + here + ' here now, ' + passed + ' of ' + all + ' passed',
+  clearStep: (x) => (LANG === 'ar' ? 'إزالة التصفية: ' : 'Remove filter: ') + x
+};
+const G = (p, m, f) => (p.f ? f : m);
+
+function statusOf(p) {
+  const S = p.state;
+  if (S === 'gate') return { tone: 'info', label: 'Waiting for your review', meta: (LANG === 'ar' ? 'سُلّم ' : 'Submitted ') + T.ago(p.d, true) };
+  if (S === 'late2' || S === 'late3') return { tone: 'warning', label: G(p, 'Late', 'Late'), meta: (LANG === 'ar' ? 'كان الموعد ' : 'Was due ') + __fmtDate(dayOff(-p.d)) };
+  if (S === 'ret') return { tone: 'warning', label: 'Sent back', meta: (LANG === 'ar' ? 'ملاحظتك: ' : 'Your note: ') + p.note };
+  if (S === 's2' || S === 's3' || S === 's6') return { tone: 'success', label: 'On track', meta: (LANG === 'ar' ? 'الموعد ' : 'Due ') + __fmtDate(dayOff(p.d)) };
+  if (S === 's1') return { tone: 'success', label: 'On track', meta: 'No due date' };
+  if (S === 'wait') return { tone: 'neutral', label: 'Waiting', meta: (LANG === 'ar' ? 'تُفتح الخطوة 6 في ' : 'Step 6 opens ') + __fmtDate(dayOff(p.d)) };
+  if (S === 'new') return { tone: 'neutral', label: G(p, 'Not started', 'Not started'), meta: G(p, 'Added ', 'Added ') + T.ago(p.d, true) };
+  return { tone: 'success', label: G(p, 'Finished', 'Finished'), meta: (LANG === 'ar' ? 'في ' : 'On ') + __fmtDate(dayOff(-p.d)) };
+}
+function lastAgo(p) {
+  const S = p.state;
+  if (S === 'new') return null;
+  if (S === 'gate' || S === 's1' || S === 'done') return p.d;
+  if (S === 'late2') return 3 + p.d;
+  if (S === 'late3') return 7 + p.d;
+  if (S === 's2') return Math.max(0, 3 - p.d);
+  if (S === 's3' || S === 's6') return Math.max(0, 7 - p.d);
+  if (S === 'wait') return Math.max(0, 14 - p.d);
+  return 0;
+}
+const canRemind = (p) => ['s1', 's2', 's3', 's6', 'late2', 'late3', 'ret', 'new'].indexOf(p.state) !== -1;
+const isLate = (p) => p.state === 'late2' || p.state === 'late3';
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      mode: null, people: PEOPLE.map((p) => ({ ...p })), chip: 'all', step: null, q: '', limit: 6,
+      person: null, menu: null, dlg: null, paused: false, returning: null, note: '', reminded: {}, toast: ''
+    };
+    this.__onDoc = __menuCloser(this, 'menu');
+    this.__onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      const st = this.state;
+      if (st.menu) this.setState({ menu: null });
+      else if (st.dlg) this.setState({ dlg: null, returning: null, note: '' });
+      else if (st.person) this.setState({ person: null });
+    };
+  }
+  componentDidMount() {
+    document.addEventListener('click', this.__onDoc);
+    document.addEventListener('keydown', this.__onKey);
+  }
+  componentWillUnmount() {
+    document.removeEventListener('click', this.__onDoc);
+    document.removeEventListener('keydown', this.__onKey);
+    if (this.__toastTimer) clearTimeout(this.__toastTimer);
+  }
+  setPerson(id, patch) {
+    this.setState({ people: this.state.people.map((p) => (p.id === id ? { ...p, ...patch } : p)) });
+  }
+  approve(id) {
+    const p = this.state.people.find((x) => x.id === id);
+    if (!p || p.state !== 'gate') return;
+    this.setPerson(id, { state: 'wait', d: 14 });
+    this.setState({ person: null, returning: null, note: '' });
+    __toast(this, T.approved(firstName(p)));
+  }
+  startReturn(id) {
+    this.setState({ returning: id, note: '', person: null, dlg: 'return' });
+    setTimeout(() => {
+      const el = document.querySelector('[data-jp-note]');
+      if (el) el.focus();
+    }, 40);
+  }
+  sendReturn() {
+    const st = this.state;
+    const p = st.people.find((x) => x.id === st.returning);
+    const note = (st.note || '').trim();
+    if (!p || !note) return;
+    this.setPerson(p.id, { state: 'ret', d: 0, note: note });
+    this.setState({ returning: null, note: '', dlg: null });
+    __toast(this, T.returned(firstName(p)));
+  }
+  remind(ids, text) {
+    const r = { ...this.state.reminded };
+    ids.forEach((id) => { r[id] = true; });
+    this.setState({ reminded: r });
+    __toast(this, text);
+  }
+  renderVals() {
+    return __frameLayer(this.__frameVals(), this);
+  }
+  __frameVals() {
+    const mode = this.state.mode ?? this.props.mode ?? 'light';
+    const t = mode === 'dark' ? DARK : LIGHT;
+    const K = __kit(t);
+    const s = K.s;
+    const st = this.state;
+    const people = st.people;
+    const all = people.length;
+    const R = K.custom ? 15 : 11;
+
+    const at = (p) => AT[p.state];
+    const nDone = people.filter((p) => p.state === 'done').length;
+    const nNew = people.filter((p) => p.state === 'new').length;
+    const nWay = all - nDone - nNew;
+    const nLate = people.filter(isLate).length;
+    const queue = people.filter((p) => p.state === 'gate').sort((a, b) => b.d - a.d);
+    const atCount = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    const lateAt = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+    people.forEach((p) => { atCount[at(p)] += 1; if (isLate(p)) lateAt[at(p)] += 1; });
+    const passedK = (k) => people.filter((p) => at(p) > k).length;
+
+    const chipOf = {
+      all: () => true,
+      way: (p) => p.state !== 'done' && p.state !== 'new',
+      late: isLate,
+      review: (p) => p.state === 'gate',
+      done: (p) => p.state === 'done',
+      new: (p) => p.state === 'new'
+    };
+    const q = (st.q || '').trim().toLowerCase();
+    const filtered = people
+      .filter((p) => (st.step === null ? chipOf[st.chip](p) : at(p) === st.step))
+      .filter((p) => !q || p.name.toLowerCase().indexOf(q) !== -1)
+      .sort((a, b) => {
+        if (RANK[a.state] !== RANK[b.state]) return RANK[a.state] - RANK[b.state];
+        if (a.state === 'gate' || isLate(a) || a.state === 'new') return b.d - a.d;
+        if (a.state === 'done') return a.d - b.d;
+        return (lastAgo(a) ?? 99) - (lastAgo(b) ?? 99);
+      });
+    const shown = filtered.slice(0, st.limit);
+    const remindable = filtered.filter((p) => canRemind(p) && !st.reminded[p.id]);
+    const showBulk = (st.chip === 'late' || st.chip === 'new' || st.step !== null) && filtered.some(canRemind);
+    const personP = people.find((p) => p.id === st.person) || null;
+    const retP = people.find((p) => p.id === st.returning) || null;
+
+    const statusTone = st.paused ? 'warning' : 'success';
+    const ago = (p) => { const a = lastAgo(p); return a === null ? 'No activity yet' : T.ago(a); };
+
+    const chips = [
+      ['all', 'All', all], ['way', 'On the way', nWay], ['late', 'Late', nLate],
+      ['review', 'Waiting for review', queue.length], ['done', 'Finished', nDone], ['new', 'Not started', nNew]
+    ].map((c) => {
+      const on = st.step === null && st.chip === c[0];
+      return { label: c[1], count: String(c[2]), pressed: on ? 'true' : 'false', pick: () => this.setState({ chip: c[0], step: null, limit: 6 }), style: s.chip(on), countStyle: s.chipCount(on) };
+    });
+
+    const funnelRow = (on) => 'display:grid;grid-template-columns:28px minmax(0,1fr) 112px 44px;align-items:center;column-gap:12px;width:100%;min-height:52px;padding:6px 10px;border-radius:10px;cursor:pointer;text-align:start;box-sizing:border-box;' + K.font +
+      (on ? 'border:1px solid ' + t.primary + ';background:' + t.primaryTint + ';' : 'border:1px solid transparent;background:transparent;');
+    const funnel = STEPS.map((x, i) => ({ k: i + 1, n: String(i + 1), title: x.title, meta: KIND_NAME[x.kind] + ' · ' + x.note }));
+
+    let personVals = null;
+    if (personP) {
+      const p = personP;
+      const a = at(p);
+      const stt = statusOf(p);
+      const steps = STEPS.map((x, i) => {
+        const k = i + 1;
+        const done = p.state === 'done' || k < a;
+        const cur = k === a && p.state !== 'done';
+        let text = 'Not open yet';
+        let tone = 'neutral';
+        if (done) { text = 'Done'; tone = 'success'; }
+        if (cur) {
+          tone = 'primary';
+          if (p.state === 'gate') { text = 'Waiting for your review'; tone = 'info'; }
+          else if (isLate(p)) { text = (LANG === 'ar' ? 'متأخرة · كان الموعد ' : 'Late · was due ') + __fmtDate(dayOff(-p.d)); tone = 'warning'; }
+          else if (p.state === 'ret') { text = 'Sent back for changes'; tone = 'warning'; }
+          else if (p.state === 'wait') text = (LANG === 'ar' ? 'تنتهي في ' : 'Ends ') + __fmtDate(dayOff(p.d));
+          else if (x.due) text = (LANG === 'ar' ? 'مفتوحة · الموعد ' : 'Open · due ') + __fmtDate(dayOff(p.d));
+          else text = 'Open';
+        }
+        return {
+          n: String(k), title: x.title, text: text, done: done, notDone: !done,
+          tile: done ? s.node('success', 24) : cur ? s.node(tone === 'neutral' ? 'primary' : tone, 24) : s.numTile + 'width:24px;height:24px;font-size:12px;',
+          textStyle: 'font-size:12.5px;line-height:18px;color:' + (cur ? K.tone(tone)[0] : t.textMuted) + ';' + (cur ? 'font-weight:600;' : ''),
+          style: 'display:flex;align-items:flex-start;gap:12px;padding:10px 0;' + (i ? 'border-top:1px solid ' + t.borderMuted + ';' : '')
+        };
+      });
+      const passed = p.state === 'done' ? 7 : Math.max(0, a - 1);
+      const reminded = !!st.reminded[p.id];
+      personVals = {
+        name: p.name, initials: initials(p.name), src: SRC[p.src][p.f ? 1 : 0],
+        badge: s.badge(stt.tone), dot: s.dot(stt.tone), label: stt.label, meta: stt.meta,
+        where: p.state === 'done' ? 'All 7 steps done' : p.state === 'new' ? 'Hasn’t opened the journey yet' : T.stepOf(a),
+        fill: s.fill(Math.round((passed / 7) * 100), p.state === 'done' ? 'success' : null),
+        steps: steps,
+        isGate: p.state === 'gate',
+        gateNote: LANG === 'ar' ? 'بعد الاعتماد، ' + G(p, 'ينتقل ', 'تنتقل ') + firstName(p) + ' إلى «' + STEPS[4].title + '».' : 'After approval, ' + firstName(p) + ' moves on to “' + STEPS[4].title + '”.',
+        answers: p.state === 'gate' ? QUESTIONS.map((qq, i) => ({ q: qq, a: ANSWERS[(parseInt(p.id.slice(1), 10) - 1) % 3][i], style: 'display:flex;flex-direction:column;gap:2px;padding:10px 0;' + (i ? 'border-top:1px solid ' + t.borderMuted + ';' : '') })) : [],
+        canRemind: canRemind(p) && !st.paused && !reminded,
+        remindedNow: canRemind(p) && !st.paused && reminded,
+        pausedNote: canRemind(p) && st.paused,
+        waitNote: p.state === 'wait', doneNote: p.state === 'done',
+        waitText: (LANG === 'ar' ? 'لا شيء مطلوب الآن. تُفتح الخطوة 6 في ' : 'Nothing to do right now. Step 6 opens ') + __fmtDate(dayOff(p.d)) + '.',
+        doneText: (LANG === 'ar' ? 'اكتملت الرحلة في ' : 'Finished the journey on ') + __fmtDate(dayOff(-p.d)) + '.',
+        remind: () => this.remind([p.id], T.reminded(firstName(p))),
+        approve: () => this.approve(p.id),
+        sendBack: () => this.startReturn(p.id)
+      };
+    }
+
+    return {
+      shell: tokenVars(t) + ';background:var(--canvas);color:var(--text);' + K.font + 'font-size:14px;line-height:22px;min-height:' + BOARD_H + 'px;position:relative',
+      content: 'flex:999 1 560px;min-width:0;max-width:1240px;padding:22px 32px 44px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;',
+      s: s,
+      icon: ICON,
+      yes: true,
+      no: false,
+      tilePrimary: s.tile('primary'), tileSuccess: s.tile('success'), tileWarning: s.tile('warning'), tileInfo: s.tile('info'), tileNeutral: s.tile('neutral'),
+      srOnly: 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;',
+
+      statusLabel: st.paused ? 'Paused' : 'Live', statusBadge: s.badge(statusTone), statusDot: s.dot(statusTone),
+      startedText: T.started(__fmtDate(dayOff(-35)), STEPS.length, all),
+      statusRow: 'display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;',
+      menuOpen: st.menu === 'head' ? 'true' : 'false', showMenu: st.menu === 'head',
+      toggleMenu: () => this.setState({ menu: st.menu === 'head' ? null : 'head' }),
+      menuWrap: 'position:relative;',
+      download: () => { this.setState({ menu: null }); __toast(this, 'Preparing the file. The download link arrives in your notifications.'); },
+      openPause: () => this.setState({ menu: null, dlg: 'pause' }),
+      notPaused: !st.paused, isPaused: st.paused,
+      resume: () => { this.setState({ paused: false, menu: null }); __toast(this, 'The journey is running again.'); },
+      dlgPause: st.dlg === 'pause',
+      closeDlg: () => this.setState({ dlg: null }),
+      dlgSmall: s.dlg(480),
+      confirmPause: () => { this.setState({ paused: true, dlg: null }); __toast(this, 'The journey is paused.'); },
+      pausedBanner: s.callout('warning'), pausedIcon: s.calloutIcon('warning'), bannerText: 'flex:1;min-width:0;',
+
+      doneValue: String(nDone), doneMeta: T.pct(nDone, all),
+      wayValue: String(nWay), wayMeta: T.wayMeta(nLate),
+      reviewValue: String(queue.length), reviewMeta: queue.length ? T.stepN(4) + ' · ' + STEPS[3].title : 'Nothing right now',
+      newValue: String(nNew), newMeta: 'Added, haven’t opened it',
+
+      overGrid: 'display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start;',
+      funnel: funnel.map((r) => {
+        const on = st.step === r.k;
+        const passed = passedK(r.k);
+        const late = lateAt[r.k] || 0;
+        const review = r.k === 4 ? atCount[4] : 0;
+        return {
+          n: r.n, title: r.title, meta: r.meta,
+          num: s.numTile + (on ? 'background:' + t.primaryFill + ';color:' + ON_PRIMARY + ';' : ''),
+          fill: s.fill(Math.round((passed / all) * 100)), passedN: String(passed),
+          count: String(atCount[r.k]),
+          hasLate: late > 0, lateText: T.lateN(late), hasReview: review > 0, reviewText: T.reviewN(review),
+          pressed: on ? 'true' : 'false', label: T.funnelLabel(r.k, r.title, atCount[r.k], passed, all),
+          pick: () => this.setState({ step: on ? null : r.k, chip: 'all', limit: 6 }),
+          style: funnelRow(on)
+        };
+      }),
+      funnelList: 'list-style:none;margin:0;padding:0 8px 10px;display:flex;flex-direction:column;gap:2px;',
+      fText: 'display:flex;flex-direction:column;min-width:0;',
+      fTitle: 'font-size:13.5px;line-height:20px;font-weight:600;color:' + t.textHi + ';' + s.ellipsis,
+      fMeta: 'display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;line-height:18px;color:' + t.textMuted + ';',
+      fMetaText: s.ellipsis + 'min-width:0;',
+      fBar: 'display:flex;align-items:center;gap:8px;min-width:0;',
+      fBarTrack: s.track + 'flex:1;',
+      fBarText: 'flex:none;min-width:20px;font-size:12px;line-height:18px;color:' + t.textToned + ';font-variant-numeric:tabular-nums;text-align:end;',
+      fCountValue: 'font-size:16px;line-height:22px;font-weight:600;color:' + t.textHi + ';font-variant-numeric:tabular-nums;text-align:end;',
+      fHead: 'display:grid;grid-template-columns:28px minmax(0,1fr) 112px 44px;align-items:center;column-gap:12px;padding:2px 10px 4px;font-size:11.5px;line-height:16px;font-weight:600;color:' + t.textMuted + ';',
+      fHeadEnd: 'text-align:end;',
+      smallBadgeWarn: s.badge('warning') + 'height:20px;padding-inline:7px;font-size:11.5px;',
+      smallBadgeInfo: s.badge('info') + 'height:20px;padding-inline:7px;font-size:11.5px;',
+      stepActive: st.step !== null,
+      clearStepFilter: () => this.setState({ step: null }),
+
+      queue: queue.map((p, i) => {
+        return {
+          name: p.name, initials: initials(p.name), meta: statusOf(p).meta, src: SRC[p.src][p.f ? 1 : 0],
+          viewLabel: (LANG === 'ar' ? 'عرض تسليم ' : 'View the submission from ') + p.name,
+          approveLabel: (LANG === 'ar' ? 'اعتماد تسليم ' : 'Approve the submission from ') + p.name,
+          backLabel: (LANG === 'ar' ? 'إعادة للتعديل، تسليم ' : 'Send back the submission from ') + p.name,
+          view: () => this.setState({ person: p.id }),
+          approve: () => this.approve(p.id), sendBack: () => this.startReturn(p.id),
+          style: 'display:flex;flex-direction:column;gap:10px;padding:14px 18px;' + (i ? 'border-top:1px solid ' + t.borderMuted + ';' : '')
+        };
+      }),
+      hasQueue: queue.length > 0, noQueue: queue.length === 0,
+      queueCount: String(queue.length),
+      queueTop: 'display:flex;align-items:center;gap:12px;min-width:0;',
+      queueText: 'flex:1;min-width:0;display:flex;flex-direction:column;',
+      queueName: 'font-size:14px;line-height:20px;font-weight:600;color:' + t.textHi + ';' + s.ellipsis,
+      queueActs: 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;',
+      approveBtn: s.secondary + 'color:' + t.success + ';',
+      note: st.note, setNote: (e) => this.setState({ note: e.target.value }),
+      noteEmpty: !(st.note || '').trim(),
+      sendStyle: (st.note || '').trim() ? s.primary : s.primaryOff,
+      sendReturn: () => this.sendReturn(),
+      cancelReturn: () => this.setState({ dlg: null, returning: null, note: '' }),
+      dlgReturn: st.dlg === 'return' && !!retP,
+      dlgReturnBox: s.dlg(520),
+      retTitle: retP ? (LANG === 'ar' ? 'إعادة التسليم إلى ' + firstName(retP) + '؟' : 'Send this back to ' + firstName(retP) + '?') : '',
+      retMeta: retP ? retP.name + ' · ' + statusOf(retP).meta : '',
+      retHint: retP ? (LANG === 'ar' ? 'تصل ملاحظتك مع الإشعار، ' + G(retP, 'ويرجع ', 'وترجع ') + firstName(retP) + ' إلى الخطوة 3 لتعديل التسليم.' : 'Your note goes with the notification, and ' + firstName(retP) + ' goes back to step 3 to edit the submission.') : '',
+
+      toolbar: 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid ' + t.border + ';',
+      chipRow: 'display:flex;align-items:center;gap:6px;flex-wrap:wrap;',
+      chips: chips,
+      q: st.q, setQ: (e) => this.setState({ q: e.target.value, limit: 6 }),
+      stepPill: st.step !== null ? T.stepFilter(st.step, st.step >= 1 && st.step <= 7 ? STEPS[st.step - 1].title : '') : '',
+      stepPillLabel: st.step !== null ? T.clearStep(T.stepFilter(st.step, st.step >= 1 && st.step <= 7 ? STEPS[st.step - 1].title : '')) : '',
+      pillStyle: s.chip(true) + 'max-width:320px;',
+      pillText: s.ellipsis + 'min-width:0;',
+      showBulk: showBulk,
+      bulkOn: showBulk && remindable.length > 0 && !st.paused,
+      bulkOff: showBulk && (remindable.length === 0 || st.paused),
+      bulkLabel: T.remindAll(remindable.length || filtered.filter(canRemind).length),
+      bulkOffLabel: st.paused ? 'Reminders are paused' : 'Reminders sent',
+      bulk: () => this.remind(remindable.map((p) => p.id), T.remindedAll(remindable.length)),
+      bulkStyle: s.secondary + 'margin-inline-start:auto;',
+      bulkOffStyle: s.secondary + 'margin-inline-start:auto;opacity:0.55;cursor:not-allowed;',
+
+      headRow: 'display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1.35fr) 112px 76px;column-gap:16px;align-items:center;min-height:40px;padding-inline:16px;' + s.thead,
+      rows: shown.map((p, i) => {
+        const stt = statusOf(p);
+        const a = at(p);
+        const passed = p.state === 'done' ? 7 : Math.max(0, a - 1);
+        return {
+          name: p.name, initials: initials(p.name), src: SRC[p.src][p.f ? 1 : 0],
+          whereTitle: p.state === 'done' ? 'All steps done' : p.state === 'new' ? 'Journey not opened yet' : STEPS[a - 1].title,
+          whereMeta: p.state === 'done' ? (LANG === 'ar' ? '7 من 7' : '7 of 7') : p.state === 'new' ? (LANG === 'ar' ? '0 من 7' : '0 of 7') : T.stepOf(a),
+          fill: s.fill(Math.round((passed / 7) * 100), p.state === 'done' ? 'success' : null),
+          badge: s.badge(stt.tone), dot: s.dot(stt.tone), label: stt.label, meta: stt.meta,
+          last: ago(p), viewLabel: T.viewFor(p.name),
+          open: () => this.setState({ person: p.id, menu: null }),
+          style: 'display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1.35fr) 112px 76px;column-gap:16px;align-items:center;position:relative;padding:12px 16px;' + (i ? 'border-top:1px solid ' + t.borderMuted + ';' : '')
+        };
+      }),
+      personCell: 'display:flex;align-items:center;gap:10px;min-width:0;',
+      cellStack: 'display:flex;flex-direction:column;gap:4px;min-width:0;align-items:flex-start;',
+      cellText: 'display:flex;flex-direction:column;min-width:0;max-width:100%;',
+      cellName: 'font-size:14px;line-height:20px;font-weight:600;color:' + t.textHi + ';' + s.ellipsis + 'max-width:100%;',
+      cellSub: 'font-size:12px;line-height:18px;color:' + t.textMuted + ';' + s.ellipsis + 'max-width:100%;',
+      cellBody: 'font-size:13px;line-height:20px;color:' + t.text + ';' + s.ellipsis + 'max-width:100%;',
+      whereBar: 'display:flex;align-items:center;gap:8px;width:100%;',
+      miniTrack: s.track + 'flex:1;height:4px;',
+      viewBtn: s.secondary + 'height:36px;padding-inline:12px;--hit:1;',
+      cellEnd: 'display:flex;justify-content:flex-end;',
+      noRows: filtered.length === 0, hasRows: filtered.length > 0,
+      clearAll: () => this.setState({ q: '', chip: 'all', step: null, limit: 6 }),
+      showingText: T.showing(shown.length, filtered.length),
+      hasMore: filtered.length > shown.length,
+      moreLabel: T.moreN(Math.min(6, filtered.length - shown.length)),
+      more: () => this.setState({ limit: st.limit + 6 }),
+      tableFoot: s.cardFoot + 'border-radius:0 0 ' + R + 'px ' + R + 'px;',
+
+      personOpen: !!personVals,
+      person: personVals || { name: '', initials: '', src: '', badge: '', dot: '', label: '', meta: '', where: '', fill: '', steps: [], answers: [] },
+      closePerson: () => this.setState({ person: null }),
+      panel: 'position:fixed;top:0;bottom:0;inset-inline-end:0;z-index:51;width:min(480px,100%);display:flex;flex-direction:column;background:' + t.bg + ';color:' + t.text + ';border-inline-start:1px solid ' + t.border + ';box-shadow:' + t.shadowPop + ';' + K.font,
+      panelAvatar: s.avatar + 'width:40px;height:40px;font-size:15px;',
+      panelName: s.h2 + 'overflow-wrap:anywhere;',
+      pSection: 'display:flex;flex-direction:column;gap:8px;',
+      pH3: 'margin:0;font-size:13.5px;line-height:20px;font-weight:600;color:' + t.textHi + ';',
+      pList: 'list-style:none;margin:0;padding:0 14px;border:1px solid ' + t.border + ';border-radius:12px;',
+      pStepText: 'flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;',
+      pStepTitle: 'font-size:13.5px;line-height:20px;color:' + t.textHi + ';' + s.clamp2,
+      qa: 'margin:0;padding:0 14px;border:1px solid ' + t.border + ';border-radius:12px;',
+      qaQ: 'font-size:12.5px;line-height:18px;color:' + t.textMuted + ';',
+      qaA: 'margin:0;font-size:13.5px;line-height:20px;color:' + t.textHi + ';',
+      whereLine: 'display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;line-height:20px;color:' + t.text + ';',
+
+      hasToast: !!st.toast, toast: st.toast
+    };
+  }
+}
+
+/* ---- app frame: the same sidebar and top bar in every theme ---- */
+const __FRAME_THEME = 'base';
+const __FRAME_CUR = "journeys";
+const __FRAME_CRUMB = {"root": "User journeys", "href": "JourneysEn.dc.html", "current": "New inspector onboarding"};
+const __FRAME_MINI = false;
+const __FRAME_EDGE = false;
+const __FRAME_NAV = [
+ {
+  "title": "General",
+  "items": [
+   {
+    "id": "apps",
+    "label": "Apps",
+    "href": "AppsEn.dc.html",
+    "icon": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"
+   },
+   {
+    "id": "home",
+    "label": "Dashboard",
+    "href": "HomeEn.dc.html",
+    "icon": "M3 3v18h18M7 15v3M12 10v8M17 6v12"
+   },
+   {
+    "id": "ask",
+    "label": "Ask Moasherat",
+    "href": "ChatStartEn.dc.html",
+    "icon": "M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 0 1 3.6 11.5 8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z",
+    "customLabel": "Saud",
+    "customIcon": "M12 3l9 9-9 9-9-9ZM9.5 11v2M14.5 11v2"
+   },
+   {
+    "id": "surveys",
+    "label": "Surveys",
+    "href": "SurveyCreateEn.dc.html",
+    "icon": "M9 3h6v3H9zM6 5h2v2h8V5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"
+   },
+   {
+    "id": "groups",
+    "label": "Survey groups",
+    "href": "SurveyGroupsEn.dc.html",
+    "icon": "M12 3 3 7.5 12 12l9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"
+   },
+   {
+    "id": "journeys",
+    "label": "User journeys",
+    "href": "JourneysEn.dc.html",
+    "icon": "M6 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
+   },
+   {
+    "id": "analytics",
+    "label": "Analytics",
+    "href": "DashboardFreeEn.dc.html",
+    "icon": "M21 12a9 9 0 1 1-9-9v9h9Z"
+   },
+   {
+    "id": "builder",
+    "label": "Dashboard builder",
+    "href": "DashboardBuilderEn.dc.html",
+    "icon": "M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"
+   },
+   {
+    "id": "reports",
+    "label": "Reports",
+    "href": "ReportBuilderEn.dc.html",
+    "icon": "M4 3h11l5 5v13H4zM15 3v5h5M8 13h8M8 17h5"
+   },
+   {
+    "id": "field",
+    "label": "Field planning",
+    "href": "TeamPlanningEn.dc.html",
+    "icon": "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9"
+   }
+  ]
+ },
+ {
+  "title": "Permissions",
+  "items": [
+   {
+    "id": "admin",
+    "label": "Platform admin",
+    "href": "EnterpriseAdminEn.dc.html",
+    "icon": "M12 3 4 7v6c0 4.4 3.4 7.6 8 8 4.6-.4 8-3.6 8-8V7l-8-4ZM9.5 12l1.8 1.8 3.5-3.5"
+   },
+   {
+    "id": "store",
+    "label": "Extension store",
+    "href": "MarketplaceEn.dc.html",
+    "icon": "M20.5 7.3 12 12l-8.5-4.7M12 22V12M20.5 16.7v-9.4a1 1 0 0 0-.5-.87l-7.5-4.16a1 1 0 0 0-1 0L4 6.43a1 1 0 0 0-.5.87v9.4a1 1 0 0 0 .5.87l7.5 4.16a1 1 0 0 0 1 0l7.5-4.16a1 1 0 0 0 .5-.87Z"
+   },
+   {
+    "id": "billing",
+    "label": "Subscription and billing",
+    "href": "BillingEn.dc.html",
+    "icon": "M3 10h18M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7 15h4"
+   },
+   {
+    "id": "settings",
+    "label": "Settings",
+    "href": "SettingsEn.dc.html",
+    "icon": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19.4 15a1.7 1.7 0 0 0 .34 1.87a2 2 0 1 1-2.83 2.83a1.7 1.7 0 0 0-2.87 1.22V21a2 2 0 1 1-4 0a1.7 1.7 0 0 0-2.87-1.22a2 2 0 1 1-2.83-2.83A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4a1.7 1.7 0 0 0 1.22-2.87a2 2 0 1 1 2.83-2.83A1.7 1.7 0 0 0 10 3a2 2 0 1 1 4 0a1.7 1.7 0 0 0 2.87 1.22a2 2 0 1 1 2.83 2.83A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z"
+   }
+  ]
+ }
+];
+const __FRAME_P = {
+  base: {
+    light: { nav: '#ffffff', navLine: '#e5e7eb', text: '#374151', hi: '#111827', muted: '#58606e', icon: '#6b7280', curBg: 'rgba(79,70,229,0.08)', curInk: '#4338ca', curIcon: '#4f46e5', curRing: 'rgba(79,70,229,0.16)',
+      hover: 'rgba(17,24,39,0.045)', field: '#f9fafb', fieldLine: '#e5e7eb', kbd: '#d1d5db', plan: '#f9fafb', planLine: '#e5e7eb', chip: 'rgba(79,70,229,0.10)', chipInk: '#4338ca',
+      track: '#e5e7eb', fill: '#4f46e5', cta: '#4f46e5', ctaInk: '#ffffff', avatar: '#eef2ff', avatarInk: '#4338ca', barLine: '#e5e7eb', barChip: '#ffffff', barInk: '#111827', barMuted: '#58606e', dot: '#4f46e5' },
+    dark: { nav: '#16171a', navLine: '#27272b', text: '#dddee1', hi: '#f4f5f7', muted: '#a0a1a7', icon: '#a0a1a7', curBg: 'rgba(129,140,248,0.14)', curInk: '#c7d2fe', curIcon: '#a5b4fc', curRing: 'rgba(129,140,248,0.24)',
+      hover: 'rgba(255,255,255,0.05)', field: '#1b1c1f', fieldLine: '#27272b', kbd: '#393a3f', plan: '#1b1c1f', planLine: '#27272b', chip: 'rgba(129,140,248,0.16)', chipInk: '#c7d2fe',
+      track: '#2f3034', fill: '#818cf8', cta: '#4f46e5', ctaInk: '#ffffff', avatar: 'rgba(129,140,248,0.18)', avatarInk: '#c7d2fe', barLine: '#27272b', barChip: '#16171a', barInk: '#f4f5f7', barMuted: '#a0a1a7', dot: '#818cf8' }
+  },
+  custom: {
+    light: { nav: 'linear-gradient(180deg,#24215c 0%,#1b1947 46%,#141238 100%)', barLine: '#e6ddcc', barChip: '#fffdf8', barInk: '#1b1931', barMuted: '#5a556b', dot: '#e9a23b' },
+    dark: { nav: 'linear-gradient(180deg,#15132f 0%,#100f26 50%,#0b0a1c 100%)', barLine: '#2a2746', barChip: '#16142a', barInk: '#f7f3ea', barMuted: '#a8a2b7', dot: '#e9a23b' }
+  }
+};
+const __FRAME_KUFI = "'Reem Kufi','IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif";
+function __frameDate(custom) {
+  try {
+    return new Intl.DateTimeFormat(custom ? 'en-US-u-ca-islamic-umalqura' : 'en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  } catch (e) {
+    return '';
+  }
+}
+/* controls keep one size across screens: 44px targets, 10px corners */
+function __frameNorm(s) {
+  /* One sizing rule for every control: buttons, tabs and fields 44px; chips and segments keep a compact 36px look
+     but get a full 44px target through --hit (see the frame CSS). */
+  if (typeof s !== 'string' || s.length < 12 || s.indexOf(':') < 0 || !/(^|;)\s*[a-z-]+\s*:/.test(s)) return s;
+  let o = s;
+  const linkBtn = /text-decoration:\s*none/.test(o) && /display:\s*(inline-)?flex/.test(o) && (/background(-color)?:\s*(?!transparent|none)/.test(o) || /border:\s*1(\.5)?px\s+(solid|dashed)/.test(o) || /(^|;)\s*min-height:/.test(o));
+  const pointer = /cursor:\s*pointer/.test(o) || linkBtn;
+  const hm = /(^|;)\s*(min-)?height:\s*(\d+(?:\.\d+)?)px/.exec(o);
+  const hit = () => { if (o.indexOf('--hit') >= 0) return true; if (/overflow:\s*hidden/.test(o)) return false; if (!/(^|;)\s*position:/.test(o)) o += ';position:relative'; o += ';--hit:1;'; return true; };
+  if (!hm) {
+    if (pointer && /(^|;)\s*padding:\s*0(px)?\s*(;|$)/.test(o) && /background:\s*transparent/.test(o)) hit();
+    else if (pointer && /(^|;)\s*width:\s*100%/.test(o) && /display:\s*flex/.test(o)) o += ';min-height:44px;';
+    return o;
+  }
+  const hv = +hm[3];
+  if (pointer && hv < 44 && /(^|;)\s*position:\s*absolute/.test(o)) { hit(); return o; }
+  const wm = /(^|;)\s*width:\s*(\d+)px/.exec(o);
+  const rm = /border-radius:\s*(\d+)(px|%)/.exec(o);
+  const rad = rm ? (rm[2] === '%' ? 999 : +rm[1]) : 0;
+  const filled = /background(-color)?:\s*(?!transparent|none)/.test(o);
+  const bordered = /border:\s*1(\.5)?px\s+(solid|dashed)/.test(o);
+  const setH = (v, min) => o.replace(/(^|;)(\s*)(min-)?height:\s*[\d.]+px/, '$1$2' + (min ? 'min-height:' : 'height:') + v + 'px');
+  if (hv >= 28 && hv < 44 && wm && Math.abs(+wm[2] - hv) < 6 && pointer) {
+    return o.replace(/(^|;)(\s*)(min-)?height:\s*[\d.]+px/, '$1$2height:44px').replace(/(^|;)(\s*)width:\s*\d+px/, '$1$2width:44px');
+  }
+  if (!pointer) {
+    if (hv >= 34 && hv < 44 && bordered && rad > 0 && rad < 999) o = setH(44, false).replace(/border-radius:\s*[6-9]px/, 'border-radius:10px');
+    return o;
+  }
+  if (hv < 24 || hv >= 44) return o;
+  if (wm && +wm[2] <= hv * 2.2 && hv <= 28) { hit(); return o; }
+  if (rad >= hv / 2 || (hv < 32 && (rad > 0 || filled))) {
+    if (hv < 36) o = setH(36, true);
+    if (!hit()) o = setH(44, true);
+    return o;
+  }
+  if (hv >= 32) return setH(44, true).replace(/border-radius:\s*[6-9]px/, 'border-radius:10px');
+  return o;
+}
+function __frameWalk(v, d) {
+  if (d > 7 || v == null) return v;
+  if (typeof v === 'string') return __frameNorm(v);
+  if (Array.isArray(v)) return v.map((x) => __frameWalk(x, d + 1));
+  if (typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = typeof v[k] === 'function' ? v[k] : __frameWalk(v[k], d + 1);
+    return o;
+  }
+  return v;
+}
+function __frameLayer(v, self) {
+  const __st = (self && self.state) || {};
+  const m = [__st.theme, __st.mode, __st.colorMode].find((x) => x === 'dark' || x === 'light') || ((self && self.props && self.props.mode) || 'light');
+  const dark = v.isDark !== undefined ? !!v.isDark : m === 'dark';
+  const custom = __FRAME_THEME === 'custom';
+  const out = __frameWalk(v, 0);
+  out.isDark = dark; out.isLight = !dark; out.fYes = true; out.fNo = false;
+  if (typeof out.toggleMode !== 'function') out.toggleMode = () => self.setState({ mode: dark ? 'light' : 'dark' });
+  if (!out.themeLabel) out.themeLabel = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  const P = __FRAME_P[custom ? 'custom' : 'base'][dark ? 'dark' : 'light'];
+  const mini = typeof __st.navMini === 'boolean' ? __st.navMini : __FRAME_MINI;
+  const W = 'rgba(255,255,255,';
+  const kufi = custom ? 'font-family:' + __FRAME_KUFI + ';' : '';
+  const item = 'display:flex;align-items:center;gap:12px;min-height:44px;padding-inline:12px;border-radius:' + (custom ? 12 : 10) + 'px;font-size:14px;line-height:22px;text-decoration:none;box-sizing:border-box;';
+  if (typeof out.shell === 'string' && !custom) out.shell = out.shell.replace(/;?\s*$/, ';') + '--frame-hover:' + P.hover + ';--frame-hover-ink:' + P.hi;
+  const rail = 'position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:12px;text-decoration:none;box-sizing:border-box;';
+  out.fn = {
+    mini: mini, full: !mini,
+    toggleNav: () => self.setState({ navMini: !mini }),
+    navLabel: mini ? 'Expand sidebar' : 'Collapse sidebar',
+    railBtn: rail + 'border:none;background:transparent;cursor:pointer;color:' + (custom ? W + '0.72)' : P.muted),
+    railOrg: rail + 'padding:0;border:none;background:transparent;cursor:pointer;margin-bottom:2px',
+    railSearch: rail + 'margin-bottom:4px;' + (custom ? 'background:' + W + '0.06);border:1px solid ' + W + '0.09);color:' + W + '0.72)' : 'background:' + P.field + ';border:1px solid ' + P.fieldLine + ';color:' + P.muted),
+    railCredit: rail + 'margin-top:auto;',
+    ringTrack: 'stroke:' + (custom ? W + '0.14)' : P.track),
+    ringFill: 'stroke:' + (custom ? '#f2b33d' : P.fill),
+    railUser: rail,
+    logo: custom || dark ? 'assets/d1f6c5227d268f83dab621e98cb5f539.svg' : 'assets/4e623b9718c7a74868b4879d43d1a7f8.svg',
+    searchLabel: custom ? 'Search or ask Saud' : 'Search or ask Moasherat',
+    creditLabel: custom ? 'Saud credit this month' : 'Assistant credit this month',
+    style: mini
+      ? 'position:relative;isolation:isolate;flex:0 0 80px;width:80px;max-width:80px;box-sizing:border-box;padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:6px;' +
+        (custom ? 'padding-inline-end:8px;color:#ffffff;background:' + P.nav + ';' + (dark ? 'border-inline-end:1px solid ' + W + '0.05);' : '')
+                : 'color:' + P.text + ';background:' + P.nav + ';border-inline-end:1px solid ' + P.navLine + ';')
+      : 'position:relative;isolation:isolate;flex:1 1 268px;max-width:268px;box-sizing:border-box;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;' +
+      (custom ? 'padding-inline-end:22px;color:#ffffff;background:' + P.nav + ';' + (dark ? 'border-inline-end:1px solid ' + W + '0.05);' : '')
+              : 'color:' + P.text + ';background:' + P.nav + ';border-inline-end:1px solid ' + P.navLine + ';'),
+    collapseBtn: 'width:44px;height:44px;border-radius:10px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;margin-inline-start:auto;color:' + (custom ? W + '0.72)' : P.muted),
+    iconBtn: 'width:44px;height:44px;border-radius:10px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;font-family:inherit;font-size:13px;font-weight:600;color:' + (custom ? W + '0.72)' : P.muted),
+    org: 'display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 10px;border-radius:' + (custom ? 14 : 12) + 'px;cursor:pointer;box-sizing:border-box;font-family:inherit;' +
+      (custom ? 'border:1px solid ' + W + '0.09);background:' + W + '0.05);color:#ffffff' : 'border:1px solid ' + P.navLine + ';background:' + P.nav + ';color:' + P.hi),
+    orgMark: 'width:38px;height:38px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:17px;line-height:1;font-weight:700;' + kufi +
+      (custom ? 'background:linear-gradient(135deg,#0697ab 0%,#4f46e5 100%);box-shadow:inset 0 1px 0 ' + W + '0.28),0 6px 14px -8px rgba(6,151,171,0.8)' : 'background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%)'),
+    orgName: 'font-size:13.5px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:' + (custom ? '#ffffff' : P.hi),
+    orgMeta: 'font-size:11.5px;line-height:16px;color:' + (custom ? W + '0.58)' : P.muted),
+    search: 'display:flex;align-items:center;gap:10px;min-height:44px;padding-inline:12px;border-radius:' + (custom ? 12 : 10) + 'px;font-size:13px;line-height:20px;text-decoration:none;box-sizing:border-box;' +
+      (custom ? 'background:' + W + '0.06);border:1px solid ' + W + '0.09);color:' + W + '0.66)' : 'background:' + P.field + ';border:1px solid ' + P.fieldLine + ';color:' + P.muted),
+    kbd: 'font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;flex:none;' +
+      (custom ? 'border:1px solid ' + W + '0.16);color:' + W + '0.62)' : 'border:1px solid ' + P.kbd + ';color:' + P.muted),
+    groups: __FRAME_NAV.map((g, gi) => ({
+      title: g.title,
+      labelStyle: 'font-size:11.5px;line-height:16px;font-weight:600;padding:' + (gi ? '10px' : '4px') + ' 12px 6px;color:' + (custom ? W + '0.5)' : P.muted),
+      miniSep: gi ? 'display:block;width:28px;height:1px;margin:6px 0;flex:none;background:' + (custom ? W + '0.12)' : P.navLine) : 'display:none',
+      items: g.items.map((n) => {
+        const on = n.id === __FRAME_CUR;
+        return {
+          label: custom && n.customLabel ? n.customLabel : n.label, href: n.href, icon: custom && n.customIcon ? n.customIcon : n.icon, current: on ? 'page' : 'false',
+          style: item + (custom
+            ? (on ? 'color:#ffffff;font-weight:600;background:linear-gradient(270deg,rgba(242,179,61,0.22) 0%,rgba(242,179,61,0.05) 100%);box-shadow:inset 0 0 0 1px rgba(242,179,61,0.30);' : 'color:' + W + '0.74);')
+            : (on ? 'color:' + P.curInk + ';font-weight:600;background:' + P.curBg + ';box-shadow:inset 0 0 0 1px ' + P.curRing + ';' : 'color:' + P.text + ';')),
+          iconStyle: 'flex:none;color:' + (custom ? (on ? '#f2b33d' : W + '0.58)') : (on ? P.curIcon : P.icon)),
+          miniStyle: rail + (custom
+            ? (on ? 'color:#ffffff;background:linear-gradient(270deg,rgba(242,179,61,0.26) 0%,rgba(242,179,61,0.08) 100%);box-shadow:inset 0 0 0 1px rgba(242,179,61,0.34);' : 'color:' + W + '0.74);')
+            : (on ? 'color:' + P.curInk + ';background:' + P.curBg + ';box-shadow:inset 0 0 0 1px ' + P.curRing + ';' : 'color:' + P.text + ';')),
+          miniMark: custom && on ? 'position:absolute;inset-inline-start:-10px;top:50%;width:6px;height:6px;margin-top:-3px;transform:rotate(45deg);background:#f2b33d;box-shadow:0 0 8px 2px rgba(242,179,61,0.55)' : 'display:none',
+          mark: custom && on ? 'width:7px;height:7px;transform:rotate(45deg);background:#f2b33d;box-shadow:0 0 10px 2px rgba(242,179,61,0.55);flex:none;margin-inline-end:2px' : 'display:none'
+        };
+      })
+    })),
+    plan: 'margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:' + (custom ? 16 : 12) + 'px;' +
+      (custom ? 'background:linear-gradient(160deg,' + W + '0.09) 0%,' + W + '0.03) 100%);border:1px solid ' + W + '0.10)' : 'background:' + P.plan + ';border:1px solid ' + P.planLine),
+    planName: 'font-size:13.5px;line-height:20px;font-weight:600;color:' + (custom ? '#ffffff' : P.hi),
+    planChip: 'font-size:11px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:999px;' + (custom ? 'background:rgba(242,179,61,0.18);color:#f6c96b' : 'background:' + P.chip + ';color:' + P.chipInk),
+    planLabel: 'color:' + (custom ? W + '0.62)' : P.muted),
+    planValue: 'font-weight:600;color:' + (custom ? '#ffffff' : P.hi),
+    meter: 'display:block;height:6px;border-radius:999px;overflow:hidden;background:' + (custom ? W + '0.10)' : P.track),
+    meterFill: 'display:block;height:100%;width:62%;border-radius:999px;background:' + (custom ? 'linear-gradient(90deg,#0697ab,#4f46e5 70%,#7c74ff)' : P.fill),
+    planNote: 'font-size:11.5px;line-height:18px;color:' + (custom ? W + '0.58)' : P.muted),
+    planLink: 'display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;font-size:13.5px;line-height:20px;font-weight:600;text-decoration:none;' +
+      (custom ? 'background:#f2b33d;color:#1b1946;box-shadow:inset 0 1px 0 ' + W + '0.35),0 8px 18px -10px rgba(242,179,61,0.8)' : 'background:' + P.cta + ';color:' + P.ctaInk),
+    userRow: 'display:flex;align-items:center;gap:4px;padding-top:8px;border-top:1px solid ' + (custom ? W + '0.08)' : P.navLine),
+    user: 'flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:44px;padding-inline:4px;border-radius:10px;text-decoration:none;color:' + (custom ? '#ffffff' : P.hi),
+    avatar: 'width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;font-weight:700;' + kufi +
+      (custom ? 'background:linear-gradient(135deg,#f6c96b,#e9a23b);color:#1b1946;box-shadow:0 0 0 2px ' + W + '0.14)' : 'background:' + P.avatar + ';color:' + P.avatarInk),
+    userName: 'font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:' + (custom ? '#ffffff' : P.hi),
+    userRole: 'font-size:11.5px;line-height:16px;color:' + (custom ? W + '0.56)' : P.muted)
+  };
+  const __crumb = (out.frameCrumb && out.frameCrumb.root) ? out.frameCrumb : __FRAME_CRUMB;
+  out.fb = {
+    root: __crumb.root, rootHref: __crumb.href, current: __crumb.current, dateText: __frameDate(custom),
+    dateIcon: custom ? 'M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z' : 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
+    style: 'position:relative;display:flex;align-items:center;gap:12px;align-self:stretch;width:100%;box-sizing:border-box;min-height:52px;padding:2px 0 12px;margin-bottom:6px;border-bottom:1px solid ' + P.barLine +
+      (__FRAME_EDGE ? ';padding:10px 24px;margin-bottom:0;background:var(--bg)' : ''),
+    crumbLink: 'font-size:13px;line-height:20px;color:' + P.barMuted + ';text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center',
+    sep: custom ? 'width:6px;height:6px;transform:rotate(45deg);background:#0697ab;flex:none;opacity:0.85' : 'width:4px;height:4px;border-radius:50%;background:' + P.barMuted + ';flex:none;opacity:0.6',
+    crumbCur: 'font-size:13px;line-height:20px;font-weight:600;color:' + P.barInk + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis',
+    date: 'display:inline-flex;align-items:center;gap:7px;min-height:32px;padding-inline:12px;border-radius:999px;background:' + P.barChip + ';border:1px solid ' + P.barLine + ';color:' + P.barMuted + ';font-size:12px;line-height:18px;white-space:nowrap;flex:none',
+    iconBtn: 'position:relative;width:44px;height:44px;border-radius:12px;border:1px solid ' + P.barLine + ';background:' + P.barChip + ';color:' + P.barInk + ';cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none',
+    dot: 'position:absolute;top:10px;inset-inline-end:11px;width:7px;height:7px;border-radius:50%;background:' + P.dot + ';box-shadow:0 0 0 2px ' + P.barChip,
+    weave: 'position:absolute;inset-inline-start:0;bottom:-2px;width:84px;height:3px;border-radius:2px;background:linear-gradient(90deg,#4f46e5 0 30%,transparent 30% 34%,#c53630 34% 38%,transparent 38% 42%,#0697ab 42% 100%)'
+  };
+  return out;
+}
+</script>
+</body>
+</html>

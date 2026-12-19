@@ -1,0 +1,70 @@
+name: Deploy
+
+# Every push to main (a merged PR) builds the image and rolls it out to the expo-website
+# Cloud Run service (me-central2), which serves https://expo.moasherat.sa.
+#
+# No key: GitHub signs in through the identity pool in moasherat-bootstrap as
+# expo-website-deployer, which can only push to the expo-website registry and update the
+# expo-website service (see deploy/setup-ci.sh). Only the image changes on deploy; scaling,
+# env vars and the SAT_TOKEN secret stay as they are set on the service.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy-expo-website
+  cancel-in-progress: false
+
+env:
+  PROJECT: performance-measuring-platform
+  REGION: me-central2
+  SERVICE: expo-website
+  IMAGE: me-central2-docker.pkg.dev/performance-measuring-platform/expo-website/expo-website
+
+jobs:
+  deploy:
+    # Runs in Moasherat/expo-website, or in a copy whose repository variable DEPLOY_ENABLED is "true"
+    # (only after deploy/setup-ci.sh has been run with REPO set to that copy).
+    if: github.repository == 'Moasherat/expo-website' || vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - id: auth
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/619764813820/locations/global/workloadIdentityPools/github/providers/github
+          service_account: expo-website-deployer@performance-measuring-platform.iam.gserviceaccount.com
+          token_format: access_token
+
+      - uses: google-github-actions/setup-gcloud@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: me-central2-docker.pkg.dev
+          username: oauth2accesstoken
+          password: ${{ steps.auth.outputs.access_token }}
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build and push the image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ env.IMAGE }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Deploy to Cloud Run
+        run: |
+          gcloud run deploy "$SERVICE" --image="$IMAGE:${{ github.sha }}" \
+            --region="$REGION" --project="$PROJECT" --quiet
+
+      - name: Check the site answers
+        run: curl -fsS --retry 5 --retry-delay 5 --retry-all-errors https://expo.moasherat.sa/health

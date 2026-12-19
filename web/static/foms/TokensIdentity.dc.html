@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مؤشرات — نظام التصميم</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.ds-btn:focus-visible{outline:2px solid var(--hero-accent);outline-offset:2px}
+.ds-link:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+[data-theme="custom"] h1,[data-theme="custom"] h2,[data-theme="custom"] h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif !important;letter-spacing:0 !important}
+[data-theme="custom"] a,[data-theme="custom"] button,[data-theme="custom"] input,[data-theme="custom"] select,[data-theme="custom"] textarea{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .22s ease,transform .18s ease,filter .18s ease}
+[data-theme="custom"] button:not(:disabled):hover{filter:brightness(1.05)}
+[data-theme="custom"] button:not(:disabled):active{transform:translateY(1px)}
+[data-theme="custom"] a:focus-visible,[data-theme="custom"] button:focus-visible,[data-theme="custom"] [tabindex]:focus-visible{outline:2px solid #0697ab !important;outline-offset:2px}
+[data-theme="custom"] input:focus,[data-theme="custom"] textarea:focus,[data-theme="custom"] select:focus{outline:none;border-color:#0697ab !important;box-shadow:0 0 0 3px rgba(6,151,171,.18) !important}
+[data-theme="custom"] ::selection{background:rgba(6,151,171,.24)}
+[data-theme="custom"] [data-frame-nav] a:not([aria-current="page"]):hover{background:rgba(255,255,255,.07) !important;color:#ffffff !important}
+[data-theme="custom"] [data-frame-nav] button:hover{background:rgba(255,255,255,.08) !important;color:#ffffff !important}
+[data-theme="custom"] [data-lift]{transition:transform .22s ease,box-shadow .22s ease}
+[data-theme="custom"] [data-lift]:hover{transform:translateY(-3px)}
+[data-idc-main] > *{animation:idcSettle .6s cubic-bezier(.2,.7,.2,1) both}
+[data-idc-main] > *:nth-child(2){animation-delay:.04s}
+[data-idc-main] > *:nth-child(3){animation-delay:.08s}
+[data-idc-main] > *:nth-child(4){animation-delay:.12s}
+[data-idc-main] > *:nth-child(n+5){animation-delay:.16s}
+@keyframes idcSettle{from{transform:translateY(10px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){[data-idc-main] > *{animation:none}[data-lift]:hover{transform:none}}
+[style*="--hit"]::after{content:"";position:absolute;inset-block:min(0px,calc(50% - 22px));inset-inline:min(0px,calc(50% - 22px))}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Reem+Kufi:wght@500;600;700&amp;display=swap" rel="stylesheet">
+</helmet>
+<div id="top" dir="rtl" lang="ar" data-theme="custom" style="{{shell}}">
+
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <pattern id="msBand" width="48" height="72" patternUnits="userSpaceOnUse">
+        <rect width="48" height="72" style="fill:var(--sadu-ground)"></rect>
+        <rect width="48" height="8" style="fill:var(--sadu-a)"></rect>
+        <rect y="8" width="48" height="2" style="fill:var(--sadu-motif)"></rect>
+        <path d="M0 22 6 10 12 22ZM12 22 18 10 24 22ZM24 22 30 10 36 22ZM36 22 42 10 48 22Z" style="fill:var(--sadu-motif)"></path>
+        <rect y="22" width="48" height="2" style="fill:var(--sadu-thread)"></rect>
+        <path d="M12 26 22 36 12 46 2 36ZM36 26 46 36 36 46 26 36Z" style="fill:var(--sadu-motif)"></path>
+        <path d="M12 30.5 17.5 36 12 41.5 6.5 36ZM36 30.5 41.5 36 36 41.5 30.5 36Z" style="fill:var(--sadu-b)"></path>
+        <path d="M12 34 14 36 12 38 10 36ZM36 34 38 36 36 38 34 36Z" style="fill:var(--sadu-thread)"></path>
+        <path d="M24 33 26 36 24 39 22 36ZM0 33 2 36 0 39ZM48 33 48 39 46 36Z" style="fill:var(--sadu-a)"></path>
+        <rect y="48" width="48" height="2" style="fill:var(--sadu-thread)"></rect>
+        <path d="M0 50 12 50 6 62ZM12 50 24 50 18 62ZM24 50 36 50 30 62ZM36 50 48 50 42 62Z" style="fill:var(--sadu-motif)"></path>
+        <rect y="62" width="48" height="2" style="fill:var(--sadu-motif)"></rect>
+        <rect y="64" width="48" height="8" style="fill:var(--sadu-b)"></rect>
+      </pattern>
+      <pattern id="msMini" width="24" height="20" patternUnits="userSpaceOnUse">
+        <rect width="24" height="20" style="fill:var(--sadu-ground)"></rect>
+        <rect width="24" height="3" style="fill:var(--sadu-a)"></rect>
+        <path d="M0 15 6 5 12 15ZM12 15 18 5 24 15Z" style="fill:var(--sadu-motif)"></path>
+        <rect y="15" width="24" height="2" style="fill:var(--sadu-thread)"></rect>
+        <rect y="17" width="24" height="3" style="fill:var(--sadu-b)"></rect>
+      </pattern>
+      <radialGradient id="dsGlow">
+        <stop offset="0" style="stop-color:var(--art-lamp);stop-opacity:0.6"></stop>
+        <stop offset="1" style="stop-color:var(--art-lamp);stop-opacity:0"></stop>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- Hero: a Sadu loom beside a tent, under a full moon -->
+  <header style="background-color:var(--hero-bg);background-image:linear-gradient(var(--hero-line) 1px,transparent 1px),linear-gradient(90deg,var(--hero-line) 1px,transparent 1px);background-size:32px 32px;color:var(--hero-text)">
+    <svg aria-hidden="true" width="100%" height="20" style="display:block"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+    <nav aria-label="الرئيسية" style="max-width:1240px;margin:0 auto;padding-inline:clamp(20px,4vw,40px);min-height:72px;display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap">
+      <a href="MainIdentity.dc.html" style="display:flex;padding-block:16px;border-radius:6px;position:relative;--hit:1;"><img src="{{logoWhite}}" alt="مؤشرات — الصفحة الرئيسية" style="height:34px;width:auto;display:block"></a>
+      <span style="font-size:13px;line-height:20px;color:var(--hero-muted)">· نظام التصميم</span>
+      <div style="margin-inline-start:auto;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap">
+        <div role="group" aria-label="معاينة المظهر" style="display:flex;padding:3px;gap:3px;border-radius:10px;background:var(--hero-chip);border:1px solid var(--hero-border)">
+          <button type="button" class="ds-btn" onClick="{{pickLight}}" aria-pressed="{{lightPressed}}" style="{{lightTab}}">فاتح</button>
+          <button type="button" class="ds-btn" onClick="{{pickDark}}" aria-pressed="{{darkPressed}}" style="{{darkTab}}">داكن</button>
+        </div>
+        <a href="MainIdentity.dc.html" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:12px;border-radius:8px;color:var(--hero-toned);font-size:14px;line-height:22px;font-weight:500;text-decoration:none">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          العودة
+        </a>
+      </div>
+    </nav>
+
+    <div style="position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:clamp(4px,2vw,20px) clamp(20px,4vw,40px) 0;box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:12px">
+      <span style="display:inline-flex;align-items:center;gap:10px;font-size:13px;line-height:20px;font-weight:600;color:var(--hero-accent)"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0 14 7 7 14 0 7ZM7 4 4 7 7 10 10 7Z" fill="currentColor" fill-rule="evenodd"></path></svg>نظام التصميم · الميدان × سدو</span>
+      <h1 style="margin:0;max-width:640px;font-size:clamp(30px,4vw,50px);line-height:1.18;font-weight:700;color:var(--hero-text);text-wrap:balance">خيوط قليلة، <span style="color:var(--hero-accent)">ونسيج واحد لكل الصفحات.</span></h1>
+      <p style="margin:0;max-width:520px;font-size:16px;line-height:1.75;color:var(--hero-toned)">كل صفحة في مؤشرات تُنسج من الخيوط نفسها: ألوان الهوية، ونسيج السدو، وخط واحد، ثم لوحة فنية تخصّها وحدها.</p>
+    </div>
+
+    <svg viewBox="0 0 1440 360" role="img" aria-label="{{sceneLabel}}" style="display:block;width:100%;height:auto;margin-top:calc(-1 * min(150px, 11.7vw))">
+      <path d="{{art.starsDim}}" style="fill:var(--art-star)" opacity="0.4"></path>
+      <path d="{{art.stars}}" style="fill:var(--art-star)" opacity="0.9"></path>
+      <circle cx="220" cy="78" r="74" style="fill:var(--art-moon)" opacity="0.05"></circle>
+      <circle cx="220" cy="78" r="52" style="fill:var(--art-moon)" opacity="0.08"></circle>
+      <circle cx="220" cy="78" r="32" style="fill:var(--art-moon)"></circle>
+      <path d="M0 196C120 170 260 164 400 176C560 190 680 156 860 162C1040 168 1160 186 1300 176C1370 171 1410 174 1440 178L1440 200L0 200Z" style="fill:var(--dune)"></path>
+      <rect x="0" y="196" width="1440" height="164" style="fill:var(--sand)"></rect>
+
+      <!-- Bayt al-sha'ar: the tent, its Sadu divider and a lantern -->
+      <path d="{{art.ropes}}" fill="none" stroke-width="1.2" style="stroke:var(--art-trim)"></path>
+      <path d="M80 236L104 186Q140 160 182 178Q222 150 262 172Q302 154 342 176Q384 162 404 188L430 236Z" style="fill:var(--art-ground)"></path>
+      <path d="M150 236L160 196L366 196L374 236Z" style="fill:var(--art-hole)"></path>
+      <rect x="168" y="200" width="190" height="20" fill="url(#msMini)"></rect>
+      <circle cx="262" cy="228" r="28" fill="url(#dsGlow)"></circle>
+      <rect x="258" y="222" width="8" height="11" rx="1.5" style="fill:var(--art-lamp)"></rect>
+      <circle cx="470" cy="248" r="34" fill="url(#dsGlow)"></circle>
+      <path d="M470 234C461 243 462 252 470 257C478 252 479 243 470 234Z" style="fill:var(--art-lamp)"></path>
+      <path d="M458 262L482 254M458 254L482 262" fill="none" stroke-width="3" stroke-linecap="round" style="stroke:var(--art-ground)"></path>
+
+      <!-- The loom: woven Sadu on the left, the open warp on the right -->
+      <path d="{{art.stakes}}" style="fill:var(--art-ground)"></path>
+      <path d="{{art.warpGround}}" fill="none" stroke-width="1.6" style="stroke:var(--sadu-ground)"></path>
+      <path d="{{art.warpA}}" fill="none" stroke-width="1.6" style="stroke:var(--sadu-a)"></path>
+      <path d="{{art.warpB}}" fill="none" stroke-width="1.6" style="stroke:var(--sadu-b)"></path>
+      <path d="{{art.warpMotif}}" fill="none" stroke-width="1.6" style="stroke:var(--sadu-motif)"></path>
+      <path d="{{art.warpThread}}" fill="none" stroke-width="1.6" style="stroke:var(--sadu-thread)"></path>
+      <rect x="518" y="216" width="380" height="72" fill="url(#msBand)"></rect>
+      <rect x="896" y="214" width="4" height="76" style="fill:var(--art-ground)"></rect>
+      <path d="{{art.beams}}" style="fill:var(--art-trim)"></path>
+      <path d="{{art.sticks}}" style="fill:var(--art-moon)" opacity="0.85"></path>
+      <path d="M906 300C946 308 974 326 966 346" fill="none" stroke-width="5" stroke-linecap="round" style="stroke:var(--art-moon)" opacity="0.85"></path>
+      <path d="{{art.shadows}}" style="fill:var(--art-ground)" opacity="0.5"></path>
+      <path d="M1190 311C1182 300 1170 296 1160 288" fill="none" stroke-width="1.3" style="stroke:var(--sadu-thread)"></path>
+      <circle cx="1190" cy="322" r="11" style="fill:var(--sadu-thread)"></circle>
+      <circle cx="1218" cy="330" r="8" style="fill:var(--sadu-b)"></circle>
+      <circle cx="1242" cy="320" r="7" style="fill:var(--sadu-motif)"></circle>
+      <path d="M1268 342L1336 318" fill="none" stroke-width="2.5" stroke-linecap="round" style="stroke:var(--art-moon)"></path>
+      <circle cx="1322" cy="323" r="6" style="fill:var(--art-trim)"></circle>
+    </svg>
+  </header>
+
+  <svg aria-hidden="true" width="100%" height="72" style="display:block"><rect width="100%" height="72" fill="url(#msBand)"></rect></svg>
+
+  <main style="max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 88px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px">
+
+    <!-- The system at a glance -->
+    <div style="position:relative;z-index:2;margin-top:-48px;background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-window);overflow:hidden">
+      <svg aria-hidden="true" width="100%" height="20" style="display:block"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+      <dl style="margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))">
+        <sc-for list="{{glance}}" as="g" hint-placeholder-count="4">
+          <div style="{{g.wrap}}">
+            <dt style="font-size:12px;line-height:18px;color:var(--text-muted)">{{g.k}}</dt>
+            <dd style="margin:0;font-size:15px;line-height:24px;font-weight:600;color:var(--text-hi)">{{g.v}}</dd>
+          </div>
+        </sc-for>
+      </dl>
+    </div>
+
+
+    <!-- The custom theme in the product -->
+    <section aria-labelledby="ds-custom" style="display:flex;flex-direction:column;gap:24px;padding-top:40px">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 48px">
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:660px;min-width:0">
+          <span style="display:inline-flex;align-items:center;gap:10px;font-size:13px;line-height:20px;font-weight:600;color:var(--secondary)"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0 14 7 7 14 0 7Z" fill="currentColor"></path></svg>الثيم المخصّص في التطبيق</span>
+          <h2 id="ds-custom" style="margin:0;font-size:clamp(26px,3vw,38px);line-height:1.2;font-weight:700;color:var(--text-hi)">ليل السدو على الرَّق.</h2>
+        </div>
+        <p style="margin:0;max-width:460px;font-size:15px;line-height:1.8;color:var(--text-toned)">ما يتغيّر بين «الأساسي» و«هوية مخصصة» في كل شاشة: الإطار والأسطح والخط والمكوّنات والحركة معًا. لا شريط يُضاف فوق الشاشة، والمشاهد في واجهات الصفحات وحدها.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:24px;align-items:stretch">
+
+        <div style="display:flex;gap:20px;padding:20px;border-radius:16px;background:var(--bg);border:1px solid var(--border);box-shadow:var(--idc-card-shadow);flex-wrap:wrap">
+          <div aria-hidden="true" style="position:relative;flex:none;width:200px;height:300px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#24215c 0%,#1b1947 46%,#141238 100%);padding:14px 18px 14px 12px;box-sizing:border-box;display:flex;flex-direction:column;gap:8px">
+            <svg width="100%" height="100%" style="position:absolute;inset:0;pointer-events:none"><defs><pattern id="dsLat" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M12 2 22 12 12 22 2 12Z" fill="none" stroke="#fffdf8" stroke-opacity="0.06"></path></pattern><pattern id="dsSel" width="6" height="18" patternUnits="userSpaceOnUse"><rect width="6" height="18" fill="#100e2c"></rect><rect width="6" height="1.4" fill="#c53630"></rect><path d="M3 3.5 5.5 9 3 14.5 .5 9Z" fill="#0697ab"></path><path d="M3 6.5 4.2 9 3 11.5 1.8 9Z" fill="#f2b33d"></path><rect y="16.6" width="6" height="1.4" fill="#4f46e5"></rect></pattern></defs><rect width="100%" height="100%" fill="url(#dsLat)"></rect><rect x="0" width="6" height="100%" fill="url(#dsSel)"></rect></svg>
+            <span style="position:relative;height:30px;border-radius:9px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1)"></span>
+            <span style="position:relative;display:flex;align-items:center;gap:8px;height:34px;padding-inline:10px;border-radius:10px;color:#fffdf8;font-size:12.5px;font-weight:600;background:linear-gradient(270deg,rgba(242,179,61,0.22),rgba(242,179,61,0.05));box-shadow:inset 0 0 0 1px rgba(242,179,61,0.3)"><span style="width:12px;height:12px;border-radius:3px;background:#f2b33d;flex:none"></span>الصفحة الحالية<span style="margin-inline-start:auto;width:6px;height:6px;transform:rotate(45deg);background:#f2b33d;box-shadow:0 0 8px 2px rgba(242,179,61,0.55)"></span></span>
+            <span style="position:relative;display:flex;align-items:center;gap:8px;height:34px;padding-inline:10px;color:rgba(255,255,255,0.74);font-size:12.5px"><span style="width:12px;height:12px;border-radius:3px;background:rgba(255,255,255,0.5);flex:none"></span>صفحة أخرى</span>
+            <span style="position:relative;display:flex;align-items:center;gap:8px;height:34px;padding-inline:10px;color:rgba(255,255,255,0.74);font-size:12.5px"><span style="width:12px;height:12px;border-radius:3px;background:rgba(255,255,255,0.5);flex:none"></span>صفحة أخرى</span>
+            <span style="position:relative;margin-top:auto;height:60px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.09);display:flex;align-items:flex-end;padding:8px;box-sizing:border-box"><span style="display:block;width:100%;height:20px;border-radius:7px;background:#f2b33d"></span></span>
+          </div>
+          <div style="flex:1 1 200px;min-width:0;display:flex;flex-direction:column;gap:12px">
+            <h3 style="margin:0;font-size:18px;line-height:28px;font-weight:700;color:var(--text-hi)">الإطار</h3>
+            <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:13.5px;line-height:22px;color:var(--text-toned)">
+              <li><strong style="color:var(--text-hi);font-weight:600">شريط جانبي ليلي</strong> بتدرّج من النيلي إلى الليل، ونقش معيّنات خافت بنسبة 5%.</li>
+              <li><strong style="color:var(--text-hi);font-weight:600">حافة منسوجة</strong> عرضها 8 بكسل على الحد الداخلي للشريط: خيط أحمر، ومعيّن فيروزي فيه سراج، وخيط نيلي.</li>
+              <li><strong style="color:var(--text-hi);font-weight:600">السراج</strong> للصفحة الحالية وحدها: ضوء كهرماني ومعيّن مضيء. لا يُستعمل الكهرماني لغير ذلك إلا زر الترقية.</li>
+              <li><strong style="color:var(--text-hi);font-weight:600">شريط علوي</strong> فيه المسار بفواصل المعيّن، والتاريخ الهجري، والإشعارات، وخيط منسوج قصير تحت المسار.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:16px;background:var(--bg);border:1px solid var(--border);box-shadow:var(--idc-card-shadow)">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap">
+            <h3 style="margin:0;font-size:18px;line-height:28px;font-weight:700;color:var(--text-hi)">الأسطح والألوان</h3>
+            <span style="font-size:12px;line-height:18px;color:var(--text-muted)">في كل خانة: الفاتح ثم الداكن</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(130px,100%),1fr));gap:14px 12px">
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><div aria-hidden="true" style="display:flex;height:56px;border-radius:12px;overflow:hidden;border:1px solid var(--border)"><span style="flex:1;background:#f4efe5"></span><span style="flex:1;background:#0d0c1b"></span></div><div style="display:flex;flex-direction:column;gap:1px"><span style="font-size:14px;line-height:21px;font-weight:600;color:var(--text-hi)">الرَّق</span><span style="font-size:12px;line-height:18px;color:var(--text-muted)">أرضية الصفحة</span><span dir="rtl" style="font-size:11.5px;line-height:16px;color:var(--text-toned);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">#f4efe5 · #0d0c1b</span></div></div>
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><div aria-hidden="true" style="display:flex;height:56px;border-radius:12px;overflow:hidden;border:1px solid var(--border)"><span style="flex:1;background:#fffdf8"></span><span style="flex:1;background:#16142a"></span></div><div style="display:flex;flex-direction:column;gap:1px"><span style="font-size:14px;line-height:21px;font-weight:600;color:var(--text-hi)">السطح</span><span style="font-size:12px;line-height:18px;color:var(--text-muted)">البطاقات والحقول</span><span dir="rtl" style="font-size:11.5px;line-height:16px;color:var(--text-toned);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">#fffdf8 · #16142a</span></div></div>
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><div aria-hidden="true" style="display:flex;height:56px;border-radius:12px;overflow:hidden;border:1px solid var(--border)"><span style="flex:1;background:#e6ddcc"></span><span style="flex:1;background:#2a2746"></span></div><div style="display:flex;flex-direction:column;gap:1px"><span style="font-size:14px;line-height:21px;font-weight:600;color:var(--text-hi)">الحدّ</span><span style="font-size:12px;line-height:18px;color:var(--text-muted)">الحدود والفواصل</span><span dir="rtl" style="font-size:11.5px;line-height:16px;color:var(--text-toned);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">#e6ddcc · #2a2746</span></div></div>
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><div aria-hidden="true" style="display:flex;height:56px;border-radius:12px;overflow:hidden;border:1px solid var(--border)"><span style="flex:1;background:#1b1931"></span><span style="flex:1;background:#f7f3ea"></span></div><div style="display:flex;flex-direction:column;gap:1px"><span style="font-size:14px;line-height:21px;font-weight:600;color:var(--text-hi)">الحبر</span><span style="font-size:12px;line-height:18px;color:var(--text-muted)">العناوين والنص</span><span dir="rtl" style="font-size:11.5px;line-height:16px;color:var(--text-toned);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">#1b1931 · #f7f3ea</span></div></div>
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><div aria-hidden="true" style="display:flex;height:56px;border-radius:12px;overflow:hidden;border:1px solid var(--border)"><span style="flex:1;background:#1b1947"></span><span style="flex:1;background:#100f26"></span></div><div style="display:flex;flex-direction:column;gap:1px"><span style="font-size:14px;line-height:21px;font-weight:600;color:var(--text-hi)">الليل</span><span style="font-size:12px;line-height:18px;color:var(--text-muted)">الشريط الجانبي والواجهات</span><span dir="rtl" style="font-size:11.5px;line-height:16px;color:var(--text-toned);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">#1b1947 · #100f26</span></div></div>
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><div aria-hidden="true" style="display:flex;height:56px;border-radius:12px;overflow:hidden;border:1px solid var(--border)"><span style="flex:1;background:#f2b33d"></span><span style="flex:1;background:#f2b33d"></span></div><div style="display:flex;flex-direction:column;gap:1px"><span style="font-size:14px;line-height:21px;font-weight:600;color:var(--text-hi)">السراج</span><span style="font-size:12px;line-height:18px;color:var(--text-muted)">الصفحة الحالية وحدها</span><span dir="rtl" style="font-size:11.5px;line-height:16px;color:var(--text-toned);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">#f2b33d · #f2b33d</span></div></div>
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><div aria-hidden="true" style="display:flex;height:56px;border-radius:12px;overflow:hidden;border:1px solid var(--border)"><span style="flex:1;background:#0697ab"></span><span style="flex:1;background:#37b0c4"></span></div><div style="display:flex;flex-direction:column;gap:1px"><span style="font-size:14px;line-height:21px;font-weight:600;color:var(--text-hi)">الفيروز</span><span style="font-size:12px;line-height:18px;color:var(--text-muted)">التركيز والهوية</span><span dir="rtl" style="font-size:11.5px;line-height:16px;color:var(--text-toned);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">#0697ab · #37b0c4</span></div></div>
+            <div style="display:flex;flex-direction:column;gap:8px;min-width:0"><div aria-hidden="true" style="display:flex;height:56px;border-radius:12px;overflow:hidden;border:1px solid var(--border)"><span style="flex:1;background:#4f46e5"></span><span style="flex:1;background:#818cf8"></span></div><div style="display:flex;flex-direction:column;gap:1px"><span style="font-size:14px;line-height:21px;font-weight:600;color:var(--text-hi)">النيلي</span><span style="font-size:12px;line-height:18px;color:var(--text-muted)">الإجراء</span><span dir="rtl" style="font-size:11.5px;line-height:16px;color:var(--text-toned);font-family:ui-monospace,SFMono-Regular,Menlo,monospace">#4f46e5 · #818cf8</span></div></div>
+          </div>
+          <p style="margin:0;font-size:13px;line-height:21px;color:var(--text-toned)">الرماديات الباردة في الأساسي تصير رَقًّا دافئًا وحبرًا نيليًّا، والداكن ليلًا نيليًّا. ألوان المعنى (النجاح والتنبيه والخطأ) والمخططات كما هي في الثيمين.</p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:16px;background:var(--bg);border:1px solid var(--border);box-shadow:var(--idc-card-shadow)">
+          <h3 style="margin:0;font-size:18px;line-height:28px;font-weight:700;color:var(--text-hi)">الخط</h3>
+          <div style="display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid var(--border)">
+            <span style="font-family:var(--idc-kufi);font-size:40px;line-height:52px;font-weight:700;color:var(--text-hi)">التطبيقات</span>
+            <span dir="ltr" style="font-family:var(--idc-kufi);font-size:34px;line-height:44px;font-weight:700;color:var(--text-hi)">1,284</span>
+          </div>
+          <dl style="margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;font-size:13.5px;line-height:22px">
+            <dt dir="ltr" style="font-weight:600;color:var(--text-hi);text-align:end">Reem Kufi</dt><dd style="margin:0;color:var(--text-toned)">500 و600 و700: كل عنوان من h1 إلى h3، وكل رقم أو نص من 22 بكسل فأكبر.</dd>
+            <dt dir="ltr" style="font-weight:600;color:var(--text-hi);text-align:end">IBM Plex Sans Arabic</dt><dd style="margin:0;color:var(--text-toned)">400 إلى 700: كل نص آخر، بالمقياس نفسه الذي في الأساسي.</dd>
+          </dl>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:16px;background:var(--bg);border:1px solid var(--border);box-shadow:var(--idc-card-shadow)">
+          <h3 style="margin:0;font-size:18px;line-height:28px;font-weight:700;color:var(--text-hi)">المكوّنات والحركة</h3>
+          <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <button type="button" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:18px;border:none;border-radius:10px;background:var(--idc-btn);box-shadow:var(--idc-btn-shadow);color:#fffdf8;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer">زر مضيء</button>
+            <button type="button" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:16px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:14px;font-weight:500;cursor:pointer">زر ثانوي</button>
+            <span style="display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:18px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--secondary-soft);color:var(--secondary)"><span aria-hidden="true" style="width:6px;height:6px;transform:rotate(45deg);background:currentColor"></span>شارة</span>
+            <span style="display:inline-flex;align-items:center;min-height:44px;padding-inline:14px;border-radius:10px;border:1px solid #0697ab;box-shadow:0 0 0 3px rgba(6,151,171,0.18);background:var(--bg);color:var(--text-muted);font-size:13.5px;min-width:150px;box-sizing:border-box">حقل عليه التركيز</span>
+          </div>
+          <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13.5px;line-height:22px;color:var(--text-toned)">
+            <li><strong style="color:var(--text-hi);font-weight:600">البطاقات</strong> بزوايا 16 بكسل، وحافة ضوء علوية، وظل منخفض طويل يعطي عمقًا بلا ثقل.</li>
+            <li><strong style="color:var(--text-hi);font-weight:600">الأزرار الأساسية</strong> بتدرّج نيلي وخط ضوء علوي، والتركيز في كل عنصر حلقة فيروزية.</li>
+            <li><strong style="color:var(--text-hi);font-weight:600">الحركة</strong>: يستقرّ المحتوى عند الفتح (10 بكسل، 0.6 ثانية، بتتابع 40 مللي ثانية)، وترتفع البطاقات القابلة للنقر 3 بكسل، وتتوقف الحركة كلها عند تفضيل تقليلها.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 Colours -->
+    <section aria-labelledby="ds-colours" style="display:flex;flex-direction:column;gap:24px;padding-top:40px">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 48px">
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:660px;min-width:0">
+          <span style="display:inline-flex;align-items:center;gap:10px;font-size:13px;line-height:20px;font-weight:600;color:var(--secondary)"><span style="font-size:15px;color:var(--text-muted)">٠١</span><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0 14 7 7 14 0 7ZM7 4 4 7 7 10 10 7Z" fill="currentColor" fill-rule="evenodd"></path></svg>الألوان</span>
+          <h2 id="ds-colours" style="margin:0;font-size:clamp(26px,3vw,38px);line-height:1.2;font-weight:700;color:var(--text-hi)">ثلاثة خيوط من الشعار.</h2>
+        </div>
+        <p style="margin:0;max-width:460px;font-size:15px;line-height:1.8;color:var(--text-toned)">النيلي للإجراء، والتركوازي للهوية، والأحمر للخطأ ولخيط السدو. القيم درجات <span dir="ltr">OKLCH</span> من <span dir="ltr">theme.css</span> محوَّلة إلى <span dir="ltr">sRGB</span>.</p>
+      </div>
+
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-card);overflow:hidden">
+        <svg aria-hidden="true" width="100%" height="20" style="display:block"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+        <div style="padding:20px 24px 24px;display:flex;flex-direction:column;gap:18px">
+          <sc-for list="{{scales}}" as="sc" hint-placeholder-count="3">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap">
+                <span dir="ltr" style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi);font-family:ui-monospace,monospace">{{sc.name}}</span>
+                <span style="font-size:12px;line-height:18px;color:var(--text-muted)">{{sc.role}}</span>
+              </div>
+              <div style="display:flex;gap:4px;overflow-x:auto;padding-bottom:2px">
+                <sc-for list="{{sc.steps}}" as="st" hint-placeholder-count="11">
+                  <div style="flex:1 0 52px;min-width:0;display:flex;flex-direction:column;gap:4px">
+                    <span style="{{st.swatch}}"></span>
+                    <span dir="ltr" style="font-size:11px;line-height:16px;color:var(--text-muted);text-align:center;font-variant-numeric:tabular-nums">{{st.step}}</span>
+                    <span dir="ltr" style="font-size:10px;line-height:14px;color:var(--text-muted);text-align:center;font-family:ui-monospace,monospace">{{st.hex}}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:24px;align-items:start">
+        <sc-for list="{{tables}}" as="tb" hint-placeholder-count="2">
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-card);overflow:hidden;min-width:0">
+            <svg aria-hidden="true" width="100%" height="20" style="display:block"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+            <div style="padding:18px 24px 6px">
+              <h3 style="margin:0 0 2px;font-size:16px;line-height:24px;font-weight:600;color:var(--text-hi)">{{tb.title}}</h3>
+              <p style="margin:0;font-size:13px;line-height:20px;color:var(--text-toned)">{{tb.desc}}</p>
+            </div>
+            <div style="padding:4px 24px 16px;overflow-x:auto">
+              <table style="width:100%;min-width:400px;border-collapse:collapse;font-size:13px;line-height:20px">
+                <thead>
+                  <tr>
+                    <th scope="col" style="text-align:start;font-weight:600;padding:10px 0 8px;font-size:12px;line-height:16px;color:var(--text-muted)">الاسم</th>
+                    <th scope="col" style="text-align:start;font-weight:600;padding:10px 0 8px;font-size:12px;line-height:16px;color:var(--text-muted)">فاتح</th>
+                    <th scope="col" style="text-align:start;font-weight:600;padding:10px 0 8px;font-size:12px;line-height:16px;color:var(--text-muted)">داكن</th>
+                    <th scope="col" style="text-align:start;font-weight:600;padding:10px 0 8px;font-size:12px;line-height:16px;color:var(--text-muted)">الاستخدام</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <sc-for list="{{tb.rows}}" as="r" hint-placeholder-count="6">
+                    <tr style="border-block-start:1px solid var(--border-muted)">
+                      <th scope="row" style="text-align:start;font-weight:400;padding:9px 0"><span dir="ltr" style="font-family:ui-monospace,monospace;font-size:12px;color:var(--text-hi)">{{r.name}}</span></th>
+                      <td style="padding:9px 0"><span style="display:inline-flex;align-items:center;gap:6px"><span style="{{r.lightChip}}"></span><span dir="ltr" style="font-size:11px;color:var(--text-muted);font-family:ui-monospace,monospace">{{r.light}}</span></span></td>
+                      <td style="padding:9px 0"><span style="display:inline-flex;align-items:center;gap:6px"><span style="{{r.darkChip}}"></span><span dir="ltr" style="font-size:11px;color:var(--text-muted);font-family:ui-monospace,monospace">{{r.dark}}</span></span></td>
+                      <td style="padding:9px 0;color:var(--text-toned);font-size:12px;line-height:18px">{{r.use}}</td>
+                    </tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- 02 The weave -->
+    <section aria-labelledby="ds-weave" style="display:flex;flex-direction:column;gap:24px;padding-top:40px">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 48px">
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:660px;min-width:0">
+          <span style="display:inline-flex;align-items:center;gap:10px;font-size:13px;line-height:20px;font-weight:600;color:var(--secondary)"><span style="font-size:15px;color:var(--text-muted)">٠٢</span><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0 14 7 7 14 0 7ZM7 4 4 7 7 10 10 7Z" fill="currentColor" fill-rule="evenodd"></path></svg>النسيج</span>
+          <h2 id="ds-weave" style="margin:0;font-size:clamp(26px,3vw,38px);line-height:1.2;font-weight:700;color:var(--text-hi)">حاشيتان من السدو، ومعيّن واحد.</h2>
+        </div>
+        <p style="margin:0;max-width:460px;font-size:15px;line-height:1.8;color:var(--text-toned)">الحاشية العريضة تفصل البطل عن بقية الصفحة، والرفيعة تتوّج كل بطاقة، والمعيّن يرقّم الخطوات والمحطات.</p>
+      </div>
+      <div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-card);overflow:hidden">
+        <div style="padding:22px 24px;display:flex;flex-direction:column;gap:20px">
+          <figure style="margin:0;display:flex;flex-direction:column;gap:8px">
+            <svg aria-hidden="true" width="100%" height="72" style="display:block;border-radius:6px"><rect width="100%" height="72" fill="url(#msBand)"></rect></svg>
+            <figcaption style="font-size:13px;line-height:20px;color:var(--text-toned)"><strong style="font-weight:600;color:var(--text-hi)">الحاشية العريضة · <span dir="ltr">72px</span></strong> — بين البطل وبقية الصفحة، وفي الدعوة الختامية. شريطان ومثلثات ومعيّنات بقلب تركوازي.</figcaption>
+          </figure>
+          <figure style="margin:0;display:flex;flex-direction:column;gap:8px">
+            <svg aria-hidden="true" width="100%" height="20" style="display:block;border-radius:4px"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+            <figcaption style="font-size:13px;line-height:20px;color:var(--text-toned)"><strong style="font-weight:600;color:var(--text-hi)">الحاشية الرفيعة · <span dir="ltr">20px</span></strong> — أعلى كل بطاقة، وأعلى البطل، وأعلى كل نافذة تطفو فوق اللوحة.</figcaption>
+          </figure>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px">
+            <sc-for list="{{saduTokens}}" as="t" hint-placeholder-count="5">
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--border-muted);border-radius:12px;min-width:0">
+                <span style="{{t.chip}}"></span>
+                <span style="display:flex;flex-direction:column;min-width:0">
+                  <span dir="ltr" style="font-size:12px;line-height:18px;font-weight:600;color:var(--text-hi);font-family:ui-monospace,monospace;text-align:end">{{t.name}}</span>
+                  <span style="font-size:12px;line-height:18px;color:var(--text-muted)">{{t.use}}</span>
+                </span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;padding-top:4px;border-block-start:1px solid var(--border-muted)">
+            <span style="display:inline-flex;align-items:center;gap:10px;font-size:13px;line-height:20px;font-weight:600;color:var(--secondary);padding-top:14px"><span style="font-size:15px;color:var(--text-muted)">٠٢</span><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0 14 7 7 14 0 7ZM7 4 4 7 7 10 10 7Z" fill="currentColor" fill-rule="evenodd"></path></svg>عنوان علوي برقم ومعيّن</span>
+            <div style="display:flex;align-items:center;gap:18px;padding-top:14px">
+              <span style="display:flex;align-items:center;gap:8px;font-size:12px;line-height:18px;color:var(--text-muted)"><span aria-hidden="true" style="width:26px;height:26px;transform:rotate(45deg);background:var(--primary-solid);display:flex;align-items:center;justify-content:center;margin:4px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fffdf8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(-45deg)"><path d="M20 6 9 17l-5-5"></path></svg></span>منجزة</span>
+              <span style="display:flex;align-items:center;gap:8px;font-size:12px;line-height:18px;color:var(--text-muted)"><span aria-hidden="true" style="width:26px;height:26px;transform:rotate(45deg);background:var(--hero-accent);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--hero-accent);display:flex;align-items:center;justify-content:center;margin:4px"><span style="transform:rotate(-45deg);font-size:13px;font-weight:700;color:var(--hero-bg)">٢</span></span>الحالية</span>
+              <span style="display:flex;align-items:center;gap:8px;font-size:12px;line-height:18px;color:var(--text-muted)"><span aria-hidden="true" style="width:26px;height:26px;transform:rotate(45deg);border:1.5px solid var(--border-accented);box-sizing:border-box;display:flex;align-items:center;justify-content:center;margin:4px"><span style="transform:rotate(-45deg);font-size:13px;font-weight:700;color:var(--text-muted)">٣</span></span>القادمة</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Artworks -->
+    <section aria-labelledby="ds-art" style="display:flex;flex-direction:column;gap:24px;padding-top:40px">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 48px">
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:660px;min-width:0">
+          <span style="display:inline-flex;align-items:center;gap:10px;font-size:13px;line-height:20px;font-weight:600;color:var(--secondary)"><span style="font-size:15px;color:var(--text-muted)">٠٣</span><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0 14 7 7 14 0 7ZM7 4 4 7 7 10 10 7Z" fill="currentColor" fill-rule="evenodd"></path></svg>اللوحات</span>
+          <h2 id="ds-art" style="margin:0;font-size:clamp(26px,3vw,38px);line-height:1.2;font-weight:700;color:var(--text-hi)">لكل صفحة لوحتها، ولكل لوحة وقتها.</h2>
+        </div>
+        <p style="margin:0;max-width:460px;font-size:15px;line-height:1.8;color:var(--text-toned)">ستة مشاهد من المملكة في أوقات مختلفة من الليل والنهار، كلها من ألوان اللوحات نفسها، وكلها تستجيب لما يفعله الزائر.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+        <div style="flex:999 1 560px;min-width:0;background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-card);overflow:hidden">
+          <svg aria-hidden="true" width="100%" height="20" style="display:block"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+          <ol style="list-style:none;margin:0;padding:6px 24px 10px">
+            <sc-for list="{{pages}}" as="pg" hint-placeholder-count="5">
+              <li style="{{pg.wrap}}">
+                <span aria-hidden="true" style="position:relative;width:72px;height:72px;border-radius:12px;overflow:hidden;flex:none;display:flex;flex-direction:column">
+                  <span style="{{pg.b1}}"></span><span style="{{pg.b2}}"></span><span style="{{pg.b3}}"></span><span style="{{pg.b4}}"></span>
+                  <span style="{{pg.light}}"></span>
+                </span>
+                <div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:3px">
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                    <a href="{{pg.href}}" class="ds-link" style="font-size:15px;line-height:24px;font-weight:600;color:var(--primary);text-decoration:none;border-radius:4px">{{pg.name}}</a>
+                    <span style="font-size:11px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--secondary-soft);color:var(--secondary)">{{pg.time}}</span>
+                  </div>
+                  <span style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">{{pg.scene}}</span>
+                  <span style="font-size:13px;line-height:20px;color:var(--text-toned)">{{pg.reacts}}</span>
+                </div>
+              </li>
+            </sc-for>
+          </ol>
+        </div>
+        <div style="flex:1 1 300px;min-width:0;background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-card);overflow:hidden">
+          <svg aria-hidden="true" width="100%" height="20" style="display:block"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+          <div style="padding:18px 22px 22px;display:flex;flex-direction:column;gap:14px">
+            <h3 style="margin:0;font-size:16px;line-height:24px;font-weight:600;color:var(--text-hi)">قواعد اللوحة</h3>
+            <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px">
+              <sc-for list="{{rules}}" as="ru" hint-placeholder-count="5">
+                <li style="display:flex;gap:12px;align-items:flex-start">
+                  <span aria-hidden="true" style="width:8px;height:8px;transform:rotate(45deg);background:var(--sadu-b);flex:none;margin-top:8px"></span>
+                  <span style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                    <strong style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">{{ru.t}}</strong>
+                    <span style="font-size:13px;line-height:20px;color:var(--text-toned)">{{ru.d}}</span>
+                  </span>
+                </li>
+              </sc-for>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Type and elements -->
+    <section aria-labelledby="ds-type" style="display:flex;flex-direction:column;gap:24px;padding-top:40px">
+      <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 48px">
+        <div style="display:flex;flex-direction:column;gap:10px;max-width:660px;min-width:0">
+          <span style="display:inline-flex;align-items:center;gap:10px;font-size:13px;line-height:20px;font-weight:600;color:var(--secondary)"><span style="font-size:15px;color:var(--text-muted)">٠٤</span><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0 14 7 7 14 0 7ZM7 4 4 7 7 10 10 7Z" fill="currentColor" fill-rule="evenodd"></path></svg>الخط والعناصر</span>
+          <h2 id="ds-type" style="margin:0;font-size:clamp(26px,3vw,38px);line-height:1.2;font-weight:700;color:var(--text-hi)">خطّان: كوفي للعرض، وبلكس للنص.</h2>
+        </div>
+        <p style="margin:0;max-width:460px;font-size:15px;line-height:1.8;color:var(--text-toned)"><span dir="ltr">IBM Plex Sans Arabic</span> بالأوزان 400 و500 و600 و700. الوزن 700 لعناوين البطل والأقسام وحدها، وكل ما يُضغط لا يقل عن 44 بكسل.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:24px;align-items:start">
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-card);overflow:hidden;min-width:0">
+          <svg aria-hidden="true" width="100%" height="20" style="display:block"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+          <div style="padding:6px 24px 12px">
+            <sc-for list="{{typeRows}}" as="ty" hint-placeholder-count="8">
+              <div style="{{ty.wrap}}">
+                <span dir="ltr" style="width:64px;flex:none;font-size:11px;line-height:16px;color:var(--text-muted);font-family:ui-monospace,monospace">{{ty.tag}}</span>
+                <span style="{{ty.style}}">{{ty.sample}}</span>
+                <span dir="ltr" style="margin-inline-start:auto;font-size:11px;line-height:16px;color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:nowrap">{{ty.spec}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-card);overflow:hidden;min-width:0">
+          <svg aria-hidden="true" width="100%" height="20" style="display:block"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+          <div style="padding:20px 24px 24px;display:flex;flex-direction:column;gap:20px">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <span style="font-size:12px;line-height:18px;font-weight:600;color:var(--text-muted)">الأزرار · ارتفاع 48</span>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button type="button" style="display:inline-flex;align-items:center;gap:10px;min-height:48px;padding-inline:24px;border-radius:10px;border:none;background:var(--primary-solid);color:#fffdf8;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">ابدأ مجانًا
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+                </button>
+                <button type="button" style="display:inline-flex;align-items:center;min-height:48px;padding-inline:18px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer">تواصل مع فريق المبيعات</button>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <span style="font-size:12px;line-height:18px;font-weight:600;color:var(--text-muted)">الاختيارات · رقائق لا قوائم منسدلة</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <span style="display:inline-flex;align-items:center;min-height:44px;padding-inline:16px;border-radius:999px;border:1px solid var(--primary);background:var(--primary-soft);color:var(--primary);font-size:14px;font-weight:600;box-sizing:border-box">المتابعة والتقييم</span>
+                <span style="display:inline-flex;align-items:center;min-height:44px;padding-inline:16px;border-radius:999px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text);font-size:14px;font-weight:500;box-sizing:border-box">الصحة</span>
+                <span style="display:inline-flex;align-items:center;min-height:44px;padding-inline:16px;border-radius:999px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text);font-size:14px;font-weight:500;box-sizing:border-box">التعليم</span>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <label for="ds-field" style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">بريد العمل</label>
+              <input id="ds-field" type="email" dir="ltr" placeholder="name@organization.sa" style="width:100%;box-sizing:border-box;height:46px;padding-inline:14px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:16px">
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:var(--secondary-soft);border:1px solid var(--secondary-border)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--secondary);flex:none;margin-top:1px"><path d="M19 7.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM11.3 10.7 3 19v2h3v-2h2v-2h2l2.3-2.3"></path></svg>
+              <p style="margin:0;font-size:13px;line-height:20px;color:var(--text)"><strong style="font-weight:600;color:var(--text-hi)">تنبيه بالتركوازي</strong> لما تتعرّف عليه الواجهة من تلقاء نفسها، كجهة تستخدم الدخول الموحّد.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Surfaces -->
+    <section aria-labelledby="ds-surfaces" style="display:flex;flex-direction:column;gap:24px;padding-top:40px">
+      <div style="display:flex;flex-direction:column;gap:10px;max-width:660px;min-width:0">
+        <span style="display:inline-flex;align-items:center;gap:10px;font-size:13px;line-height:20px;font-weight:600;color:var(--secondary)"><span style="font-size:15px;color:var(--text-muted)">٠٥</span><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0 14 7 7 14 0 7ZM7 4 4 7 7 10 10 7Z" fill="currentColor" fill-rule="evenodd"></path></svg>السطوح</span>
+        <h2 id="ds-surfaces" style="margin:0;font-size:clamp(26px,3vw,38px);line-height:1.2;font-weight:700;color:var(--text-hi)">فاتح نهارًا، وغرافيت ليلًا.</h2>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:24px;align-items:start">
+        <sc-for list="{{surfaces}}" as="sf" hint-placeholder-count="2">
+          <div style="{{sf.panel}}">
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <span style="{{sf.titleStyle}}">{{sf.title}}</span>
+              <span dir="ltr" style="{{sf.metaStyle}}">{{sf.meta}}</span>
+            </div>
+            <div style="{{sf.card}}">
+              <sc-for list="{{sf.texts}}" as="tx" hint-placeholder-count="4">
+                <span style="{{tx.style}}">{{tx.label}}</span>
+              </sc-for>
+              <div style="display:flex;gap:6px;flex-wrap:wrap">
+                <sc-for list="{{sf.badges}}" as="bd" hint-placeholder-count="5">
+                  <span style="{{bd.style}}">{{bd.label}}</span>
+                </sc-for>
+              </div>
+              <div style="display:flex;gap:6px">
+                <sc-for list="{{sf.swatches}}" as="sw" hint-placeholder-count="5">
+                  <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+                    <span style="{{sw.chip}}"></span>
+                    <span dir="ltr" style="{{sw.labelStyle}}">{{sw.name}}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <p style="margin:0;font-size:13px;line-height:21px;color:var(--text-muted)">التعبئة الأساسية الصلبة تبقى <span dir="ltr" style="font-family:ui-monospace,monospace">indigo-600</span> بنص أبيض في الوضعين (6.29:1)، لأن درجة 400 الداكنة مهيّأة للنص وتبدو باهتة إذا استُخدمت تعبئة. الوضع الداكن يعتمد على الحدود لا على الظلال، واللوحات الفنية تنتقل فيه إلى سماء غرافيت.</p>
+    </section>
+  </main>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["light","dark"],"default":"light","section":"المظهر"},"$preview":{"width":1280,"height":5080}}'>
+const LOGO_WHITE = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+const LIGHT = {
+  canvas: '#f4efe5', bg: '#fffdf8', bgMuted: '#f8f4ec', bgElevated: '#f0eadf',
+  border: '#e6ddcc', borderMuted: '#f0eadf', borderAccented: '#d6cab4',
+  text: '#35324b', textHi: '#1b1931', textToned: '#4a4660', textMuted: '#5a556b',
+  primary: '#4f46e5', primarySolid: '#4f46e5', primarySoft: '#eaeeff',
+  secondary: '#006270', secondarySoft: '#e9f1f3', secondaryBorder: '#b8d6dc',
+  heroBg: '#1e1b4b', heroText: '#fffdf8', heroToned: '#c7d2fe', heroMuted: '#a5b4fc',
+  heroBorder: 'rgba(255,255,255,0.18)', heroChip: 'rgba(255,255,255,0.07)', heroAccent: '#93dae7', heroLine: 'rgba(255,255,255,0.045)',
+  saduGround: '#1e1b4b', saduMotif: '#fffdf8', saduA: '#4f46e5', saduB: '#0697ab', saduThread: '#c53630',
+  dune: '#2a2768', sand: '#211e59',
+  artBack: '#312e81', artWall: '#3730a3', artTrim: '#4338ca', artHole: '#1e1b4b',
+  artLamp: '#fbbf24', artMoon: '#e0e7ff', artStar: '#fffdf8', artGround: '#14123a',
+  shadowCard: '0 1px 2px rgba(27,25,49,0.05), 0 14px 30px -20px rgba(27,25,49,0.28)', shadowWindow: '0 40px 80px -24px rgba(27,25,49,0.45)'
+};
+const DARK = {
+  canvas: '#0d0c1b', bg: '#16142a', bgMuted: '#1a1830', bgElevated: '#211f3b',
+  border: '#2a2746', borderMuted: '#1d1b34', borderAccented: '#3d3a62',
+  text: '#e3ded1', textHi: '#f7f3ea', textToned: '#ccc6b8', textMuted: '#a8a2b7',
+  primary: '#818cf8', primarySolid: '#4f46e5', primarySoft: '#212330',
+  secondary: '#66c6d8', secondarySoft: '#1e292d', secondaryBorder: '#2c4a52',
+  heroBg: '#0e0d1c', heroText: '#f7f3ea', heroToned: '#ccc6b8', heroMuted: '#a8a2b7',
+  heroBorder: '#3d3a62', heroChip: '#16142a', heroAccent: '#66c6d8', heroLine: 'rgba(255,255,255,0.035)',
+  saduGround: '#16142a', saduMotif: '#e0e7ff', saduA: '#6366f1', saduB: '#37b0c4', saduThread: '#ec5c51',
+  dune: '#181a2b', sand: '#13141f',
+  artBack: '#1f2135', artWall: '#292c48', artTrim: '#363a60', artHole: '#121320',
+  artLamp: '#e9a23b', artMoon: '#c7d2fe', artStar: '#e0e7ff', artGround: '#0a0b14',
+  shadowCard: '0 18px 36px -22px rgba(0,0,0,0.75)', shadowWindow: '0 40px 80px -24px rgba(0,0,0,0.7)'
+};
+function tokenVars(t) {
+  return Object.keys(t)
+    .map((k) => '--' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()) + ':' + t[k])
+    .join(';');
+}
+
+// The loom: a woven band on the left, open warp threads on the right, in the weave's own colours.
+const SCENE = (function buildScene() {
+  const r = (n) => Math.round(n * 10) / 10;
+  const rect = (x, y, w, h) => 'M' + r(x) + ' ' + r(y) + 'h' + r(w) + 'v' + r(h) + 'h' + r(-w) + 'Z';
+  const circ = (cx, cy, rr) => 'M' + r(cx - rr) + ' ' + r(cy) + 'a' + rr + ' ' + rr + ' 0 1 0 ' + r(2 * rr) + ' 0a' + rr + ' ' + rr + ' 0 1 0 ' + r(-2 * rr) + ' 0Z';
+  const A = { stars: '', starsDim: '', ropes: '', stakes: '', warpGround: '', warpA: '', warpB: '', warpMotif: '', warpThread: '', beams: '', sticks: '', shadows: '' };
+  let seed = 5;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 70; i++) {
+    const sx = rnd() * 1440, sy = 6 + rnd() * 150, rr = r(0.6 + rnd() * 1.0), bright = rnd() > 0.6;
+    if (Math.hypot(sx - 220, sy - 78) < 80) continue;
+    if (bright) A.stars += circ(sx, sy, rr); else A.starsDim += circ(sx, sy, rr);
+  }
+  A.ropes = 'M104 188L60 240M404 188L452 240';
+  A.stakes = rect(58, 238, 4, 6) + rect(450, 238, 4, 6) +
+    'M506 302l6 10l6-10ZM1362 302l6 10l6-10ZM506 204l6-10l6 10ZM1362 204l6-10l6 10Z';
+  A.beams = rect(506, 204, 12, 98) + rect(1362, 204, 12, 98);
+  for (let k = 0; k < 24; k++) {
+    const o = 3 * k + 1.5, y = 216 + o, line = 'M900 ' + y + 'H1362';
+    let key;
+    if (o < 8) key = 'warpA';
+    else if (o < 10) key = 'warpMotif';
+    else if (o < 22) key = k % 2 ? 'warpGround' : 'warpMotif';
+    else if (o < 24) key = 'warpThread';
+    else if (o < 48) key = k % 3 === 0 ? 'warpB' : k % 3 === 1 ? 'warpMotif' : 'warpGround';
+    else if (o < 50) key = 'warpThread';
+    else if (o < 62) key = k % 2 ? 'warpMotif' : 'warpGround';
+    else if (o < 64) key = 'warpMotif';
+    else key = 'warpB';
+    A[key] += line;
+  }
+  A.sticks = rect(1010, 206, 5, 94) + rect(1120, 210, 4, 86) + 'M1004 304l8-8l8 8ZM1114 300l8-8l8 8Z';
+  A.shadows = rect(1176, 332, 30, 3) + rect(1208, 337, 20, 2.5) + rect(1233, 326, 18, 2.5);
+  return A;
+})();
+
+const STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+const SCALES = [
+  { name: 'brand-indigo', role: 'primary — الإجراءات والروابط والتنقّل النشط، وسماء اللوحات',
+    hexes: ['#eef2ff', '#e0e7ff', '#c7d2fe', '#a5b4fc', '#818cf8', '#6366f1', '#4f46e5', '#4338ca', '#3730a3', '#312e81', '#1e1b4b'] },
+  { name: 'brand-teal', role: 'secondary — تمييزات الهوية، وقلب المعيّن في السدو، والخشب الملوّن',
+    hexes: ['#f0fcff', '#dcf5fa', '#bce9f2', '#93dae7', '#66c6d8', '#37b0c4', '#0697ab', '#007a8a', '#006270', '#00505b', '#003038'] },
+  { name: 'brand-red', role: 'error — الحذف والفشل، وخيط السدو الأحمر',
+    hexes: ['#fff8f7', '#ffeae7', '#fed4cf', '#ffb8ae', '#ff8b7e', '#ec5c51', '#c53630', '#a52421', '#881b18', '#701715', '#490405'] }
+];
+const SEMANTIC = [
+  { name: 'primary', light: '#4f46e5', dark: '#818cf8', use: 'الإجراء الأساسي والروابط والتركيز' },
+  { name: 'secondary', light: '#006270', dark: '#66c6d8', use: 'التمييزات الثانوية والعناوين العلوية' },
+  { name: 'success', light: '#065f46', dark: '#34d399', use: 'منشور، مُرسَل، سليم' },
+  { name: 'info', light: '#1d4ed8', dark: '#60a5fa', use: 'مسودة، قيد التنفيذ' },
+  { name: 'warning', light: '#92400e', dark: '#fbbf24', use: 'للمراجعة، دون المستهدف' },
+  { name: 'error', light: '#a52421', dark: '#ff8b7e', use: 'حذف، فشل، مرفوض' }
+];
+const ART_TOKENS = [
+  { name: 'hero-bg', light: '#1e1b4b', dark: '#0e0d1c', use: 'سماء البطل' },
+  { name: 'hero-accent', light: '#93dae7', dark: '#66c6d8', use: 'تمييز العناوين والمسار المقطوع' },
+  { name: 'art-dune', light: '#23245e', dark: '#181a2b', use: 'الكثبان والأفق' },
+  { name: 'art-back', light: '#312e81', dark: '#1f2135', use: 'الجدران البعيدة' },
+  { name: 'art-wall', light: '#3730a3', dark: '#292c48', use: 'الجدران القريبة' },
+  { name: 'art-trim', light: '#4338ca', dark: '#363a60', use: 'الأفاريز والأعمدة' },
+  { name: 'art-hole', light: '#1e1b4b', dark: '#121320', use: 'الفتحات المعتمة' },
+  { name: 'art-lamp', light: '#fbbf24', dark: '#e9a23b', use: 'الضوء الدافئ الوحيد' },
+  { name: 'art-moon', light: '#e0e7ff', dark: '#c7d2fe', use: 'القمر والعصيّ الشاحبة' },
+  { name: 'art-ground', light: '#14123a', dark: '#0a0b14', use: 'الأرض والظلال والصور الظلية' },
+  { name: 'door-base', light: '#006270', dark: '#0d5964', use: 'الخشب الملوّن: الباب والرواشين' }
+];
+const SADU = [
+  { name: 'sadu-ground', use: 'أرضية النسيج' }, { name: 'sadu-motif', use: 'المثلثات والمعيّنات' },
+  { name: 'sadu-a', use: 'الشريط العلوي' }, { name: 'sadu-b', use: 'الشريط السفلي وقلب المعيّن' },
+  { name: 'sadu-thread', use: 'الخيط الأحمر' }
+];
+const PAGES = [
+  { name: 'الصفحة الرئيسية', href: 'MainIdentity.dc.html', time: 'ليل', scene: 'الطريف: بيوت الطين والفتحات المثلثة تحت القمر',
+    reacts: 'خريطة «الميدان الآن» الحيّة في البطل، ولوحة الطريف في التذييل.',
+    bands: ['#1e1b4b', '#23245e', '#312e81', '#3730a3'], light: ['#e0e7ff', 'top:12px;inset-inline-end:12px'] },
+  { name: 'إنشاء حساب وتسجيل الدخول', href: 'AuthIdentity.dc.html', time: 'فجر', scene: 'باب نجدي مزخرف بين فانوسين',
+    reacts: 'يتوهّج القفل حين تكون لجهتك بوابة دخول موحّد، وينفتح الباب على دلّة القهوة عند الدخول.',
+    bands: ['#221f57', '#2a2668', '#342e7a', '#44398a'], light: ['#fbbf24', 'bottom:10px;inset-inline-start:12px'] },
+  { name: 'استعادة كلمة المرور', href: 'ForgotPasswordIdentity.dc.html', time: 'ليلة بلا قمر', scene: 'بنات نعش تشير إلى الجدي فوق الكثبان',
+    reacts: 'يُرسم خط من بنات نعش إلى الجدي حين يُرسل الرابط، وتمتد آثار الأقدام حتى يضيء المخيّم.',
+    bands: ['#1e1b4b', '#1e1b4b', '#2a2768', '#221f5c'], light: ['#fffdf8', 'top:16px;inset-inline-end:22px'] },
+  { name: 'رحلة التهيئة', href: 'OnboardingIdentity.dc.html', time: 'ليل', scene: 'طريق من الطريف إلى المدينة',
+    reacts: 'تتوقّف سيارتك عند كل محطة، وتُضاء المصابيح خلفك، وتضيء المدينة عند الوصول.',
+    bands: ['#1e1b4b', '#23245e', '#2b2873', '#14123a'], light: ['#fbbf24', 'bottom:22px;inset-inline-start:30px'] },
+  { name: 'فريق المبيعات', href: 'ContactSalesIdentity.dc.html', time: 'غروب', scene: 'جدة البلد ورواشينها على البحر الأحمر',
+    reacts: 'تُضاء الرواشين المعتمة وزينة الزقاق حين يصل طلبك.',
+    bands: ['#2a245f', '#3a2f74', '#553a82', '#7a4a86'], light: ['#fbbf24', 'bottom:8px;inset-inline-end:16px'] },
+  { name: 'نظام التصميم', href: '#top', time: 'بدر', scene: 'نول السدو بجانب بيت الشعر',
+    reacts: 'يتبدّل المشهد كله بين الفاتح والداكن مع مبدّل المظهر في الأعلى.',
+    bands: ['#1e1b4b', '#1e1b4b', '#2a2768', '#211e59'], light: ['#e0e7ff', 'top:12px;inset-inline-start:14px'] }
+];
+const RULES = [
+  { t: 'أشرطة لا تدرّجات', d: 'السماء طبقات مسطّحة متتالية كخيوط النسيج، والتدرّج للتوهّج حول الضوء وحده.' },
+  { t: 'ضوء دافئ واحد', d: 'الكهرماني هو مصدر الضوء الوحيد في كل لوحة: فانوس أو نافذة أو شمس.' },
+  { t: 'المشهد يستجيب', d: 'تتغيّر اللوحة بما يفعله الزائر: خطوة، أو إرسال، أو دخول.' },
+  { t: 'سماء للعنوان', d: 'يبقى أعلى جهة البداية سماءً فارغة يجلس فيها العنوان، والمشهد في الأسفل.' },
+  { t: 'حركة تحترم الإعدادات', d: 'كل انتقال يتوقّف حين يطلب النظام تقليل الحركة، ويبقى المعنى في الحالة النهائية.' }
+];
+const TYPE = [
+  ['display', 'من أول سؤال', '44–80 · 1.08 · 700', 'font-size:40px;line-height:1.08;font-weight:700;color:var(--text-hi)'],
+  ['scene', 'أربع محطات، ثم تصل.', '30–54 · 1.15 · 700', 'font-size:30px;line-height:1.15;font-weight:700;color:var(--text-hi)'],
+  ['section', 'قارن الخطط قبل أن تختار.', '30–48 · 1.18 · 700', 'font-size:24px;line-height:1.2;font-weight:700;color:var(--text-hi)'],
+  ['title', 'لنبدأ من جهتك.', '22/32 · 700', 'font-size:22px;line-height:32px;font-weight:700;color:var(--text-hi)'],
+  ['heading', 'ماذا يشمل العرض المؤسسي؟', '16/24 · 600', 'font-size:16px;line-height:24px;font-weight:600;color:var(--text-hi)'],
+  ['lede', 'في كل محطة سؤال أو اثنان لا أكثر.', '16 · 1.75 · 400', 'font-size:16px;line-height:1.75;color:var(--text-toned)'],
+  ['body', 'النص الافتراضي في الواجهة', '14/22 · 400', 'font-size:14px;line-height:22px;color:var(--text)'],
+  ['eyebrow', 'سلسلة الميدان', '13/20 · 600', 'font-size:13px;line-height:20px;font-weight:600;color:var(--secondary)'],
+  ['caption', 'التسميات والطوابع الزمنية', '12/18 · 400', 'font-size:12px;line-height:18px;color:var(--text-muted)']
+];
+const SURFACES = [
+  { title: 'الوضع الفاتح', meta: 'gray · :root', ink: ['#1b1931', '#35324b', '#4a4660', '#5a556b'], panel: '#f8f4ec', panelBorder: '#e6ddcc', card: '#fffdf8', cardBorder: '#e6ddcc',
+    badges: [['أساسي', '#4f46e5', 'rgba(79,70,229,0.10)'], ['منشور', '#065f46', 'rgba(6,95,70,0.10)'], ['مسودة', '#1d4ed8', 'rgba(29,78,216,0.10)'], ['للمراجعة', '#92400e', 'rgba(146,64,14,0.10)'], ['مرفوض', '#a52421', 'rgba(165,36,33,0.10)']],
+    swatches: [['canvas', '#f8f4ec'], ['default', '#fffdf8'], ['muted', '#f8f4ec'], ['elevated', '#f0eadf'], ['accented', '#e6ddcc']] },
+  { title: 'الوضع الداكن — غرافيت', meta: 'oklch(L C 277)', ink: ['#f7f3ea', '#e3ded1', '#ccc6b8', '#a8a2b7'], panel: '#0e0d1c', panelBorder: '#2a2746', card: '#16142a', cardBorder: '#2a2746',
+    badges: [['أساسي', '#818cf8', 'rgba(129,140,248,0.14)'], ['منشور', '#34d399', 'rgba(52,211,153,0.14)'], ['مسودة', '#60a5fa', 'rgba(96,165,250,0.14)'], ['للمراجعة', '#fbbf24', 'rgba(251,191,36,0.14)'], ['مرفوض', '#ff8b7e', 'rgba(255,139,126,0.14)']],
+    swatches: [['canvas', '#0e0d1c'], ['default', '#16142a'], ['muted', '#1a1830'], ['elevated', '#211f3b'], ['accented', '#312e52']] }
+];
+const INK_LABELS = [['نص بارز', 'text-highlighted', 16, 600], ['نص الواجهة', 'text-default', 14, 400], ['وصف من سطر واحد', 'text-toned', 13, 400], ['تسمية ثانوية', 'text-muted', 12, 400]];
+const TAB = 'min-height:44px;padding-inline:16px;border-radius:10px;border:none;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;';
+const chip = (hex) => 'width:14px;height:14px;border-radius:4px;flex:none;display:inline-block;background:' + hex + ';box-shadow:inset 0 0 0 1px rgba(127,127,127,0.25)';
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { theme: null };
+  }
+  renderVals() {
+    return __idcLayer(this.__baseVals(), this);
+  }
+  __baseVals() {
+    const theme = this.state.theme || (this.props.mode === 'dark' ? 'dark' : 'light');
+    const dark = theme === 'dark';
+    const row = (r) => ({ name: r.name, light: r.light, dark: r.dark, use: r.use, lightChip: chip(r.light), darkChip: chip(r.dark) });
+    return {
+      shell: tokenVars(dark ? DARK : LIGHT) +
+        ";background:var(--canvas);color:var(--text);font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:22px;min-height:4460px",
+      logoWhite: LOGO_WHITE,
+      art: SCENE,
+      sceneLabel: 'لوحة: نول سدو أرضي تحت البدر، نصفه منسوج ونصفه خيوط مشدودة، وبجانبه بيت شعر بفاصل من السدو وفانوس ونار صغيرة' + (dark ? '، في سماء غرافيت.' : '.'),
+      pickLight: () => this.setState({ theme: 'light' }),
+      pickDark: () => this.setState({ theme: 'dark' }),
+      lightPressed: dark ? 'false' : 'true',
+      darkPressed: dark ? 'true' : 'false',
+      lightTab: TAB + (dark ? 'background:transparent;color:var(--hero-toned);' : 'background:var(--hero-text);color:var(--hero-bg);'),
+      darkTab: TAB + (dark ? 'background:var(--hero-text);color:var(--hero-bg);' : 'background:transparent;color:var(--hero-toned);'),
+      glance: [
+        ['الخط', 'Reem Kufi · IBM Plex Sans Arabic'], ['الخيوط', 'نيلي · تركوازي · أحمر'], ['النسيج', 'حاشيتا سدو ومعيّن'], ['اللوحات', 'ست، لكل صفحة لوحة']
+      ].map((g, i) => ({
+        k: g[0], v: g[1],
+        wrap: 'padding:16px 24px;display:flex;flex-direction:column;gap:2px;' + (i < 3 ? 'border-inline-end:1px solid var(--border-muted);' : '')
+      })),
+      scales: SCALES.map((sc) => ({
+        name: sc.name, role: sc.role,
+        steps: sc.hexes.map((hex, i) => ({
+          step: STEPS[i], hex: hex,
+          swatch: 'display:block;height:38px;border-radius:6px;background:' + hex + ';box-shadow:inset 0 0 0 1px rgba(127,127,127,0.18)'
+        }))
+      })),
+      tables: [
+        { title: 'الألوان الدلالية', desc: 'كل لون بدرجتين: واحدة للوضع الفاتح وأخرى للداكن.', rows: SEMANTIC.map(row) },
+        { title: 'ألوان اللوحات', desc: 'ما تُرسم به اللوحة الفنية في كل صفحة: سماء وجدران وضوء.', rows: ART_TOKENS.map(row) }
+      ],
+      saduTokens: SADU.map((t) => ({
+        name: t.name, use: t.use,
+        chip: 'width:32px;height:32px;border-radius:8px;flex:none;background:var(--' + t.name + ');box-shadow:inset 0 0 0 1px rgba(127,127,127,0.25)'
+      })),
+      pages: PAGES.map((p, i) => ({
+        name: p.name, href: p.href, time: p.time, scene: p.scene, reacts: p.reacts,
+        b1: 'flex:1;background:' + p.bands[0], b2: 'flex:1;background:' + p.bands[1],
+        b3: 'flex:1;background:' + p.bands[2], b4: 'flex:1;background:' + p.bands[3],
+        light: 'position:absolute;width:12px;height:12px;border-radius:50%;background:' + p.light[0] + ';' + p.light[1],
+        wrap: 'display:flex;align-items:center;gap:16px;padding:14px 0;flex-wrap:wrap;' + (i ? 'border-block-start:1px solid var(--border-muted);' : '')
+      })),
+      rules: RULES,
+      typeRows: TYPE.map((t, i) => ({
+        tag: t[0], sample: t[1], spec: t[2], style: t[3],
+        wrap: 'display:flex;align-items:baseline;gap:8px 14px;padding:12px 0;flex-wrap:wrap;' + (i ? 'border-block-start:1px solid var(--border-muted);' : '')
+      })),
+      surfaces: SURFACES.map((s) => ({
+        title: s.title, meta: s.meta,
+        panel: 'background:' + s.panel + ';border:1px solid ' + s.panelBorder + ';border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0',
+        titleStyle: 'font-size:16px;line-height:24px;font-weight:600;color:' + s.ink[0],
+        metaStyle: 'margin-inline-start:auto;font-size:11px;line-height:16px;color:' + s.ink[3] + ';font-family:ui-monospace,monospace',
+        card: 'background:' + s.card + ';border:1px solid ' + s.cardBorder + ';border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px',
+        texts: INK_LABELS.map((l, i) => ({
+          label: l[0] + ' — ' + l[1],
+          style: 'font-size:' + l[2] + 'px;line-height:1.6;font-weight:' + l[3] + ';color:' + s.ink[i]
+        })),
+        badges: s.badges.map((b) => ({ label: b[0], style: 'font-size:12px;line-height:16px;font-weight:500;padding:4px 10px;border-radius:999px;color:' + b[1] + ';background:' + b[2] })),
+        swatches: s.swatches.map((w) => ({
+          name: w[0],
+          chip: 'display:block;height:28px;border-radius:6px;background:' + w[1] + ';box-shadow:inset 0 0 0 1px rgba(127,127,127,0.25)',
+          labelStyle: 'font-size:10px;line-height:14px;text-align:center;font-family:ui-monospace,monospace;color:' + s.ink[3]
+        }))
+      }))
+    };
+  }
+}
+
+/* ---- custom theme «هوية مخصصة»: night sidebar, parchment surfaces, Kufi display, one lamp ---- */
+const __IDC_KUFI = "'Reem Kufi','IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif";
+const __IDC = {
+  light: {
+    card: '0 1px 0 rgba(255,255,255,0.9) inset, 0 1px 2px rgba(27,25,49,0.05), 0 14px 30px -20px rgba(27,25,49,0.28)',
+    btn: 'linear-gradient(180deg,#5b52f0 0%,#4338ca 100%)',
+    btnShadow: 'inset 0 1px 0 rgba(255,255,255,0.22), 0 8px 18px -10px rgba(67,56,202,0.75)',
+    texture: "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20d%3D%22M18%204%2032%2018%2018%2032%204%2018Z%22%20fill%3D%22none%22%20stroke%3D%22%231b1931%22%20stroke-opacity%3D%220.035%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M18%2015%2021%2018%2018%2021%2015%2018Z%22%20fill%3D%22%231b1931%22%20fill-opacity%3D%220.04%22%2F%3E%3C%2Fsvg%3E')",
+    nav: 'linear-gradient(180deg,#24215c 0%,#1b1947 46%,#141238 100%)',
+    bar: 'rgba(244,239,229,0.86)', ink: '#1b1931', muted: '#5a556b', line: '#e6ddcc', chip: '#fffdf8'
+  },
+  dark: {
+    card: '0 1px 0 rgba(255,255,255,0.04) inset, 0 18px 36px -22px rgba(0,0,0,0.75)',
+    btn: 'linear-gradient(180deg,#625af2 0%,#4338ca 100%)',
+    btnShadow: 'inset 0 1px 0 rgba(255,255,255,0.18), 0 8px 20px -10px rgba(0,0,0,0.8)',
+    texture: "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20d%3D%22M18%204%2032%2018%2018%2032%204%2018Z%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.035%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M18%2015%2021%2018%2018%2021%2015%2018Z%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.04%22%2F%3E%3C%2Fsvg%3E')",
+    nav: 'linear-gradient(180deg,#15132f 0%,#100f26 50%,#0b0a1c 100%)',
+    bar: 'rgba(13,12,27,0.86)', ink: '#f7f3ea', muted: '#a8a2b7', line: '#2a2746', chip: '#16142a'
+  }
+};
+function __idcHijri() {
+  try {
+    return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  } catch (e) {
+    return '';
+  }
+}
+function __idcStyle(s, T) {
+  if (typeof s !== 'string' || s.length < 8 || s.indexOf(':') < 0 || !/(^|;)\s*[a-z-]+\s*:/.test(s)) return s;
+  let o = s;
+  if (/background:\s*#4f46e5/i.test(o) && /(^|;)\s*color:\s*#fff/i.test(o)) {
+    o = o.replace(/background:\s*#4f46e5/i, 'background:' + T.btn);
+    if (!/box-shadow/.test(o)) o = o.replace(/;?\s*$/, ';box-shadow:' + T.btnShadow);
+    o = o.replace(/border-radius:\s*8px/, 'border-radius:10px');
+  }
+  if (/border-radius:\s*1[24]px/.test(o) && /border:\s*1px solid/.test(o) && /background:\s*(#fffdf8|#16142a|var\(--bg\))/i.test(o) && !/(^|;)\s*height:/.test(o)) {
+    o = o.replace(/border-radius:\s*12px/, 'border-radius:16px');
+    if (!/box-shadow:\s*(?!none)/.test(o)) o = o.replace(/;?\s*box-shadow:\s*none/, '').replace(/;?\s*$/, ';box-shadow:' + T.card);
+  }
+  const fs = /font-size:\s*(\d+(?:\.\d+)?)px/.exec(o);
+  if (fs && +fs[1] >= 22 && !/font-family/.test(o)) o = o.replace(/;?\s*$/, ';font-family:' + __IDC_KUFI);
+  return o;
+}
+function __idcWalk(v, T, d) {
+  if (d > 7 || v == null) return v;
+  if (typeof v === 'string') return __idcStyle(v, T);
+  if (Array.isArray(v)) return v.map((x) => __idcWalk(x, T, d + 1));
+  if (typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = typeof v[k] === 'function' ? v[k] : __idcWalk(v[k], T, d + 1);
+    return o;
+  }
+  return v;
+}
+function __idcLayer(v, self) {
+  const __st = (self && self.state) || {};
+  const m = [__st.theme, __st.mode, __st.colorMode].find((x) => x === 'dark' || x === 'light') || ((self && self.props && self.props.mode) || 'light');
+  const dark = v.isDark !== undefined ? !!v.isDark : m === 'dark';
+  const T = dark ? __IDC.dark : __IDC.light;
+  const out = __idcWalk(v, T, 0);
+  out.isDark = dark; out.isLight = !dark; out.idcYes = true; out.idcNo = false;
+  if (typeof out.toggleMode !== 'function') out.toggleMode = () => self.setState({ mode: dark ? 'light' : 'dark' });
+  if (!out.themeLabel) out.themeLabel = dark ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن';
+  const vars = '--idc-card-shadow:' + T.card + ';--idc-btn:' + T.btn + ';--idc-btn-shadow:' + T.btnShadow + ';--idc-kufi:' + __IDC_KUFI;
+  if (typeof out.shell === 'string') out.shell = out.shell.replace(/;?\s*$/, ';') + vars + ';background-image:' + T.texture + ';background-size:36px 36px';
+  const W = 'rgba(255,255,255,';
+  const kufi = 'font-family:' + __IDC_KUFI + ';';
+  if (typeof __IDC_NIGHTBAR !== 'undefined' && __IDC_NIGHTBAR) out.logoSrc = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+  out.idcEd = {
+    bar: 'position:relative;padding:10px 24px 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#ffffff;background:' + T.nav.replace('180deg', '170deg') +
+      ';--text-hi:#ffffff;--text:#e9e6f5;--text-toned:rgba(255,255,255,0.8);--text-muted:rgba(255,255,255,0.64)',
+    weave: 'position:absolute;inset-inline:0;bottom:0;height:4px;pointer-events:none;background:repeating-linear-gradient(90deg,#4f46e5 0 12px,#100e2c 12px 14px,#0697ab 14px 22px,#100e2c 22px 24px,#c53630 24px 26px,#100e2c 26px 28px,#f2b33d 28px 30px,#100e2c 30px 32px)'
+  };
+  return out;
+}
+</script>
+</body>
+</html>

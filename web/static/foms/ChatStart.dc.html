@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مؤشرات — اسأل مؤشرات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@media (min-width:860px){[data-frame-nav]{position:sticky !important;top:0;align-self:flex-start !important;height:100vh;box-sizing:border-box;overflow-y:auto;scrollbar-width:thin}}
+@keyframes zkFlow{to{stroke-dashoffset:-24}}
+@keyframes zkIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.zk-side a:focus-visible,.zk-side button:focus-visible{outline:2px solid var(--hero-accent);outline-offset:2px}
+.zk-btn:focus-visible,.zk-link:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.zk-input:focus{outline:none}
+.zk-composer:focus-within{box-shadow:0 0 0 2px var(--primary),var(--shadow-window)}
+.zk-bubble{position:absolute;inset-inline-start:21%;top:13%;max-width:360px}
+@media (max-width:760px){.zk-bubble{position:static;max-width:none;margin:0 16px 16px}}
+@media (prefers-reduced-motion:reduce){.zk-move{transition:none!important;animation:none!important}}
+[data-shell="app"] h1{font-size:28px !important;line-height:36px !important;font-weight:600 !important}
+[data-theme="base"] a,[data-theme="base"] button,[data-theme="base"] input,[data-theme="base"] select,[data-theme="base"] textarea{transition:background-color .15s ease,color .15s ease,border-color .15s ease,box-shadow .2s ease,transform .15s ease,filter .15s ease}
+[data-theme="base"] button:not(:disabled):hover{filter:brightness(0.96)}
+[data-theme="base"] button:not(:disabled):active{transform:translateY(1px)}
+[data-theme="base"] a:focus-visible,[data-theme="base"] button:focus-visible,[data-theme="base"] [tabindex]:focus-visible{outline:2px solid #4f46e5 !important;outline-offset:2px}
+[data-theme="base"] input:focus,[data-theme="base"] textarea:focus,[data-theme="base"] select:focus{outline:none;border-color:#4f46e5 !important;box-shadow:0 0 0 3px rgba(79,70,229,.15) !important}
+[data-theme="base"] ::selection{background:rgba(79,70,229,.18)}
+[data-theme="base"] [data-frame-nav] a:not([aria-current="page"]):hover{background:var(--frame-hover) !important;color:var(--frame-hover-ink) !important}
+[data-theme="base"] [data-frame-nav] button:hover{background:var(--frame-hover) !important;filter:none}
+[data-theme="base"] [data-lift]{transition:transform .2s ease,box-shadow .2s ease}
+[data-theme="base"] [data-lift]:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(17,24,39,.35)}
+[data-stretch]::after{content:"";position:absolute;inset:0}
+[data-theme="base"] li:has([data-stretch]):hover{background:var(--frame-hover)}
+[data-theme="custom"] li:has([data-stretch]):hover{background:rgba(124,116,255,0.06)}
+[style*="--hit"]::after{content:"";position:absolute;inset-block:min(0px,calc(50% - 22px));inset-inline:min(0px,calc(50% - 22px))}
+@media (prefers-reduced-motion:reduce){[data-theme="base"] [data-lift]:hover{transform:none}[data-theme="base"] button:not(:disabled):active{transform:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</helmet>
+<div dir="rtl" lang="ar" data-theme="base" data-shell="app" style="{{shell}}">
+
+
+  <div style="display:flex;flex-wrap:wrap;min-height:1260px">
+
+    <nav aria-label="التنقل الرئيسي" data-frame-nav style="{{fn.style}}">
+      <!-- frame:ornament -->
+      <sc-if value="{{fn.full}}" hint-placeholder-val="{{fYes}}">
+        <div style="display:flex;align-items:center;gap:8px;padding:2px 4px">
+          <img src="{{fn.logo}}" alt="مؤشرات" style="height:26px;width:auto;display:block">
+          <button type="button" onClick="{{fn.toggleNav}}" aria-expanded="true" aria-label="{{fn.navLabel}}" title="{{fn.navLabel}}" style="{{fn.collapseBtn}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+          </button>
+        </div>
+
+        <button type="button" aria-label="تبديل الجهة، الحالية: أمانة العاصمة المقدسة" style="{{fn.org}}">
+          <span aria-hidden="true" style="{{fn.orgMark}}">أ</span>
+          <span style="display:flex;flex-direction:column;min-width:0;flex:1;text-align:start">
+            <span style="{{fn.orgName}}">أمانة العاصمة المقدسة</span>
+            <span style="{{fn.orgMeta}}">مساحة العمل · 24 عضوًا</span>
+          </span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;opacity:0.6"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"></path></svg>
+        </button>
+
+        <a href="AppLauncher.dc.html" style="{{fn.search}}">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span style="flex:1;min-width:0">{{fn.searchLabel}}</span>
+          <kbd dir="ltr" style="{{fn.kbd}}">⌘K</kbd>
+        </a>
+
+        <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+          <sc-for list="{{fn.groups}}" as="fg" hint-placeholder-count="2">
+            <span style="{{fg.labelStyle}}">{{fg.title}}</span>
+            <sc-for list="{{fg.items}}" as="fi" hint-placeholder-count="6">
+              <a href="{{fi.href}}" aria-current="{{fi.current}}" style="{{fi.style}}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{fi.iconStyle}}"><path d="{{fi.icon}}"></path></svg>
+                <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{fi.label}}</span>
+                <span aria-hidden="true" style="{{fi.mark}}"></span>
+              </a>
+            </sc-for>
+          </sc-for>
+        </div>
+
+        <div style="{{fn.plan}}">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="{{fn.planName}}">الخطة القياسية</span>
+            <span style="{{fn.planChip}}">تجربة · 11 يومًا</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:18px">
+              <span style="{{fn.planLabel}}">{{fn.creditLabel}}</span>
+              <span style="{{fn.planValue}}">62%</span>
+            </div>
+            <span role="meter" aria-label="{{fn.creditLabel}}" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" style="{{fn.meter}}"><span style="{{fn.meterFill}}"></span></span>
+          </div>
+          <a href="Billing.dc.html" style="{{fn.planLink}}">ترقية الخطة</a>
+        </div>
+
+        <div style="{{fn.userRow}}">
+          <a href="Settings.dc.html" style="{{fn.user}}">
+            <span aria-hidden="true" style="{{fn.avatar}}">ب</span>
+            <span style="display:flex;flex-direction:column;min-width:0">
+              <span style="{{fn.userName}}">البراء حبيب الله</span>
+              <span style="{{fn.userRole}}">مالك المساحة</span>
+            </span>
+          </a>
+          <button type="button" onClick="{{toggleMode}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" style="{{fn.iconBtn}}">
+            <sc-if value="{{isDark}}" hint-placeholder-val="{{fNo}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"></path></svg>
+            </sc-if>
+            <sc-if value="{{isLight}}" hint-placeholder-val="{{fYes}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"></path></svg>
+            </sc-if>
+          </button>
+          <a href="ChatStartEn.dc.html" aria-label="التبديل إلى الإنجليزية" title="التبديل إلى الإنجليزية" style="{{fn.iconBtn}};display:inline-flex;align-items:center;justify-content:center;text-decoration:none"><span dir="ltr">En</span></a>
+        </div>
+      </sc-if>
+      <sc-if value="{{fn.mini}}" hint-placeholder-val="{{fNo}}">
+        <button type="button" onClick="{{fn.toggleNav}}" aria-expanded="false" aria-label="{{fn.navLabel}}" title="{{fn.navLabel}}" style="{{fn.railBtn}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <button type="button" aria-label="تبديل الجهة، الحالية: أمانة العاصمة المقدسة" title="أمانة العاصمة المقدسة" style="{{fn.railOrg}}">
+          <span aria-hidden="true" style="{{fn.orgMark}}">أ</span>
+        </button>
+        <a href="AppLauncher.dc.html" aria-label="{{fn.searchLabel}} (⌘K)" title="{{fn.searchLabel}} ⌘K" style="{{fn.railSearch}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        </a>
+        <sc-for list="{{fn.groups}}" as="fg" hint-placeholder-count="2">
+          <span aria-hidden="true" style="{{fg.miniSep}}"></span>
+          <sc-for list="{{fg.items}}" as="fi" hint-placeholder-count="6">
+            <a href="{{fi.href}}" aria-current="{{fi.current}}" aria-label="{{fi.label}}" title="{{fi.label}}" style="{{fi.miniStyle}}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{fi.iconStyle}}"><path d="{{fi.icon}}"></path></svg>
+              <span aria-hidden="true" style="{{fi.miniMark}}"></span>
+            </a>
+          </sc-for>
+        </sc-for>
+        <a href="Billing.dc.html" aria-label="{{fn.creditLabel}}: 62%، ترقية الخطة" title="{{fn.creditLabel}}: 62%" style="{{fn.railCredit}}">
+          <svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke-width="3.5" style="{{fn.ringTrack}}"></circle><circle cx="18" cy="18" r="14" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="54.5 88" transform="rotate(-90 18 18)" style="{{fn.ringFill}}"></circle></svg>
+        </a>
+        <a href="Settings.dc.html" aria-label="البراء حبيب الله، مالك المساحة" title="البراء حبيب الله" style="{{fn.railUser}}">
+          <span aria-hidden="true" style="{{fn.avatar}}">ب</span>
+        </a>
+        <button type="button" onClick="{{toggleMode}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" style="{{fn.iconBtn}}">
+          <sc-if value="{{isDark}}" hint-placeholder-val="{{fNo}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"></path></svg>
+          </sc-if>
+          <sc-if value="{{isLight}}" hint-placeholder-val="{{fYes}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"></path></svg>
+          </sc-if>
+        </button>
+      </sc-if>
+    </nav>
+
+    <main style="flex:999 1 560px;min-width:0;max-width:1240px;padding:20px clamp(16px,3vw,28px) 40px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+      <header style="{{fb.style}}">
+        <nav aria-label="مسار الصفحة" style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
+          <a href="{{fb.rootHref}}" style="{{fb.crumbLink}}">{{fb.root}}</a>
+          <span aria-hidden="true" style="{{fb.sep}}"></span>
+          <span aria-current="page" style="{{fb.crumbCur}}">{{fb.current}}</span>
+        </nav>
+        <span style="{{fb.date}}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="{{fb.dateIcon}}"></path></svg>
+          <span>{{fb.dateText}}</span>
+        </span>
+        <button type="button" aria-label="الإشعارات، 3 جديدة" title="الإشعارات" style="{{fb.iconBtn}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+          <span aria-hidden="true" style="{{fb.dot}}"></span>
+        </button>
+        <!-- frame:weave -->
+      </header>
+
+
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h1 style="margin:0;display:flex;align-items:center;gap:10px;font-size:22px;line-height:32px;font-weight:700;color:var(--text-hi)">اسأل مؤشرات <span style="font-size:13px;line-height:20px;font-weight:500;color:var(--text-muted)">المساعد</span></h1>
+        <div style="margin-inline-start:auto;display:flex;align-items:center;gap:8px">
+          <a href="#tasks" class="zk-link" style="display:inline-flex;align-items:center;min-height:44px;padding-inline:14px;border-radius:10px;color:var(--text-toned);font-size:14px;font-weight:500;text-decoration:none">كل المهام</a>
+          <button type="button" class="zk-btn" onClick="{{newChat}}" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:16px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+            محادثة جديدة
+          </button>
+        </div>
+      </div>
+
+      <div style="width:100%;max-width:860px;margin:12px auto 0;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center">
+        <span aria-hidden="true" style="width:52px;height:52px;border-radius:14px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M18.4 5.6l-2.1 2.1M21 12h-3M12 18v3M6 12H3M5.6 5.6l2.1 2.1M12 9l1.2 1.8L15 12l-1.8 1.2L12 15l-1.2-1.8L9 12l1.8-1.2Z"></path></svg>
+        </span>
+        <h2 style="margin:0;font-size:26px;line-height:36px;font-weight:700;color:var(--text-hi)">بماذا أساعدك اليوم؟</h2>
+        <p style="margin:0;font-size:15px;line-height:24px;color:var(--text-toned);max-width:52ch">اطلب استبيانًا أو تحليلًا أو تقريرًا أو خطة ميدانية، وتابع التنفيذ خطوة بخطوة قبل أن تعتمده.</p>
+      </div>
+
+      <!-- Composer -->
+      <form onSubmit="{{submit}}" class="zk-composer" aria-label="اطلب من «اسأل مؤشرات»" style="position:relative;z-index:2;margin:0 auto;width:calc(100% - 32px);max-width:860px;background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-window);overflow:visible">
+        <div role="radiogroup" aria-label="ماذا نبني؟" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:12px 14px 0">
+          <span style="font-size:12px;line-height:18px;font-weight:600;color:var(--text-muted);padding-inline-end:4px">ماذا نبني؟</span>
+          <sc-for list="{{modes}}" as="m" hint-placeholder-count="5">
+            <button type="button" class="zk-btn" role="radio" aria-checked="{{m.checked}}" onClick="{{m.pick}}" style="{{m.style}}">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"></path></svg>
+              {{m.label}}
+            </button>
+          </sc-for>
+        </div>
+        <label for="zk-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">اكتب طلبك</label>
+        <textarea id="zk-input" class="zk-input" rows="3" dir="auto" placeholder="{{placeholder}}" value="{{draft}}" onChange="{{onDraft}}" onKeyDown="{{onKey}}" style="display:block;width:100%;box-sizing:border-box;border:none;background:transparent;resize:none;padding:12px 18px 6px;font-family:inherit;font-size:16px;line-height:26px;color:var(--text-hi)"></textarea>
+        <sc-if value="{{recording}}" hint-placeholder-val="{{no}}">
+          <div style="display:flex;align-items:center;gap:10px;margin:0 14px 6px;padding:8px 12px;border-radius:10px;background:var(--secondary-soft);font-size:13px;line-height:20px;color:var(--secondary)">
+            <span aria-hidden="true" style="width:9px;height:9px;transform:rotate(45deg);background:var(--sadu-thread)"></span>
+            <strong style="font-weight:600">نستمع إليك…</strong>
+            <button type="button" class="zk-btn" onClick="{{stopRec}}" style="margin-inline-start:auto;min-height:44px;padding-inline:12px;border-radius:10px;border:1px solid var(--secondary-border);background:var(--bg);color:var(--secondary);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">إيقاف وإرفاق</button>
+          </div>
+        </sc-if>
+        <div style="display:flex;align-items:center;gap:6px;padding:6px 10px 10px;flex-wrap:wrap">
+          <div style="position:relative">
+            <button type="button" class="zk-btn" onClick="{{toggleAttach}}" aria-label="إرفاق" aria-expanded="{{attachExpanded}}" title="إرفاق صورة أو ملف" style="width:44px;height:44px;border-radius:10px;border:none;background:transparent;color:var(--text-toned);cursor:pointer;display:flex;align-items:center;justify-content:center">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 11-8.6 8.6a5 5 0 0 1-7-7L14 4a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4L15.6 7"></path></svg>
+            </button>
+            <sc-if value="{{attachOpen}}" hint-placeholder-val="{{no}}">
+              <div role="menu" style="position:absolute;bottom:52px;inset-inline-start:0;z-index:5;width:260px;background:var(--bg);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow-window);padding:6px;display:flex;flex-direction:column">
+                <sc-for list="{{attachItems}}" as="a" hint-placeholder-count="3">
+                  <button type="button" role="menuitem" onClick="{{a.pick}}" style="display:flex;align-items:center;gap:10px;min-height:44px;padding-inline:10px;border:none;border-radius:8px;background:transparent;color:var(--text-hi);font-family:inherit;font-size:14px;cursor:pointer;text-align:start">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--secondary);flex:none"><path d="{{a.icon}}"></path></svg>
+                    <span style="flex:1">{{a.label}}</span>
+                    <span dir="ltr" style="font-size:11px;color:var(--text-muted)">{{a.hint}}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+          <button type="button" class="zk-btn" onClick="{{toggleRec}}" aria-label="تسجيل صوتي" aria-pressed="{{recPressed}}" title="تسجيل صوتي" style="width:44px;height:44px;border-radius:10px;border:none;background:transparent;color:var(--text-toned);cursor:pointer;display:flex;align-items:center;justify-content:center">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6v11a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4"></path></svg>
+          </button>
+          <sc-if value="{{hasAttach}}" hint-placeholder-val="{{no}}">
+            <span style="display:inline-flex;align-items:center;gap:6px;min-height:32px;padding-inline:10px 4px;border-radius:999px;background:var(--bg-elevated);font-size:12px;color:var(--text)">
+              <bdi>{{attachName}}</bdi>
+              <button type="button" class="zk-btn" onClick="{{clearAttach}}" aria-label="إزالة المرفق" style="width:44px;height:44px;border-radius:999px;border:none;background:transparent;color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button>
+            </span>
+          </sc-if>
+          <span style="margin-inline-start:auto;font-size:12px;line-height:18px;color:var(--text-muted)"><bdi dir="ltr">Enter</bdi> للإرسال · <bdi dir="ltr">Shift+Enter</bdi> لسطر جديد</span>
+          <button type="submit" class="zk-btn" aria-label="أرسل الطلب" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding-inline:18px;border-radius:10px;border:none;background:var(--primary-solid);color:#ffffff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer">أرسل
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+          </button>
+        </div>
+      </form>
+
+      <!-- The conversation -->
+      <sc-if value="{{hasTurns}}" hint-placeholder-val="{{no}}">
+        <section aria-label="المحادثة" aria-live="polite" style="width:100%;max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:22px">
+          <sc-for list="{{turns}}" as="t" hint-placeholder-count="1">
+            <div class="zk-move" style="display:flex;flex-direction:column;gap:12px;animation:zkIn .35s ease both">
+              <div style="display:flex;justify-content:flex-end">
+                <div style="max-width:76%;padding:12px 16px;border-radius:16px;border-end-end-radius:4px;background:var(--primary-solid);color:#ffffff;font-size:15px;line-height:24px;display:flex;flex-direction:column;gap:6px">
+                  <bdi>{{t.text}}</bdi>
+                  <sc-if value="{{t.hasAttach}}" hint-placeholder-val="{{no}}"><span style="align-self:flex-start;font-size:12px;line-height:18px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,0.16)"><bdi>{{t.attach}}</bdi></span></sc-if>
+                </div>
+              </div>
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span aria-hidden="true" style="width:44px;height:44px;border-radius:12px;background:var(--primary-soft);color:var(--primary);display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M18.4 5.6l-2.1 2.1M21 12h-3M12 18v3M6 12H3M5.6 5.6l2.1 2.1M12 9l1.2 1.8L15 12l-1.8 1.2L12 15l-1.2-1.8L9 12l1.8-1.2Z"></path></svg></span>
+                <div style="flex:1;min-width:0;background:var(--bg);border:1px solid var(--border);border-radius:16px;border-start-start-radius:4px;box-shadow:var(--shadow-card);overflow:hidden">
+                  <div style="padding:14px 18px;display:flex;flex-direction:column;gap:12px">
+                    <p style="margin:0;font-size:14px;line-height:22px;color:var(--text)"><strong style="font-weight:600;color:var(--text-hi)">{{t.lead}}</strong></p>
+                    <ol style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+                      <sc-for list="{{t.steps}}" as="s" hint-placeholder-count="3">
+                        <li style="display:flex;align-items:center;gap:10px;font-size:14px;line-height:22px">
+                          <span aria-hidden="true" style="{{s.mark}}"></span>
+                          <span style="{{s.text}}">{{s.label}}</span>
+                          <span style="{{s.noteStyle}}">{{s.note}}</span>
+                        </li>
+                      </sc-for>
+                    </ol>
+                    <sc-if value="{{t.isDone}}" hint-placeholder-val="{{no}}">
+                      <div style="{{t.resultBox}}">{{t.result}}</div>
+                      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                        <a href="{{t.href}}" class="zk-link" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:16px;border-radius:10px;background:var(--primary-solid);color:#ffffff;font-size:14px;font-weight:600;text-decoration:none;box-sizing:border-box">{{t.cta}}
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+                        </a>
+                        <button type="button" class="zk-btn" onClick="{{t.again}}" style="min-height:44px;padding-inline:12px;border:none;border-radius:10px;background:transparent;color:var(--text-toned);font-family:inherit;font-size:14px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px">عدّل الطلب</button>
+                      </div>
+                    </sc-if>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-for>
+        </section>
+      </sc-if>
+
+      <!-- Before the first request -->
+      <sc-if value="{{noTurns}}" hint-placeholder-val="{{yes}}">
+        <div style="width:100%;max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:28px">
+          <section aria-labelledby="zk-try" style="display:flex;flex-direction:column;gap:12px">
+            <h2 id="zk-try" style="margin:0;display:inline-flex;align-items:center;gap:10px;font-size:13px;line-height:20px;font-weight:600;color:var(--secondary)"><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0 14 7 7 14 0 7ZM7 4 4 7 7 10 10 7Z" fill="currentColor" fill-rule="evenodd"></path></svg>جرّب أن تطلب</h2>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:10px">
+              <sc-for list="{{suggestions}}" as="sg" hint-placeholder-count="6">
+                <button type="button" class="zk-btn" onClick="{{sg.pick}}" style="display:flex;align-items:flex-start;gap:12px;min-height:64px;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:inherit;font-size:14px;line-height:22px;text-align:start;cursor:pointer">
+                  <span style="width:32px;height:32px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;background:var(--secondary-soft);color:var(--secondary)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{sg.icon}}"></path></svg></span>
+                  <span>{{sg.text}}</span>
+                </button>
+              </sc-for>
+            </div>
+          </section>
+
+          <section id="tasks" aria-labelledby="zk-tasks" style="background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-card);overflow:hidden">
+            <div style="padding:14px 18px 6px;display:flex;align-items:baseline;gap:10px">
+              <h2 id="zk-tasks" style="margin:0;font-size:16px;line-height:24px;font-weight:600;color:var(--text-hi)">مهامك مع المساعد</h2>
+              <span style="font-size:12px;line-height:18px;color:var(--text-muted)">ما أنجزه، وما ينتظر موافقتك</span>
+            </div>
+            <ul style="list-style:none;margin:0;padding:0 8px 8px">
+              <sc-for list="{{recent}}" as="r" hint-placeholder-count="4">
+                <li>
+                  <a href="{{r.href}}" class="zk-link" style="{{r.wrap}}">
+                    <span aria-hidden="true" style="{{r.mark}}"></span>
+                    <span style="flex:1;min-width:0;font-size:14px;line-height:22px;font-weight:500;color:var(--text-hi)">{{r.title}}</span>
+                    <span style="{{r.badge}}">{{r.status}}</span>
+                    <span style="font-size:12px;line-height:18px;color:var(--text-muted);white-space:nowrap">{{r.at}}</span>
+                  </a>
+                </li>
+              </sc-for>
+            </ul>
+          </section>
+        </div>
+      </sc-if>
+
+      <p style="margin:0 auto;width:100%;max-width:860px;font-size:12px;line-height:19px;color:var(--text-muted)">يعمل المساعد بالنموذج الافتراضي للمنصّة <code dir="ltr" style="font-family:ui-monospace,monospace;font-size:11px;padding:1px 6px;border-radius:4px;background:var(--bg-elevated);color:var(--text)">anthropic · claude-sonnet-5-5</code> — <a href="Settings.dc.html" class="zk-link" style="color:var(--primary);font-weight:600">اربط مزوّدك الخاص</a> لتبقى الرموز على حسابك. <a href="Billing.dc.html" class="zk-link" style="color:var(--primary);font-weight:600">حدود الاستخدام</a></p>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["light","dark"],"default":"light","section":"المظهر"},"$preview":{"width":1280,"height":1260}}'>
+const LOGO_WHITE = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+const LIGHT = {
+  canvas: '#f9fafb', bg: '#ffffff', bgMuted: '#f9fafb', bgElevated: '#f3f4f6',
+  border: '#e5e7eb', borderMuted: '#f3f4f6', borderAccented: '#d1d5db',
+  text: '#374151', textHi: '#111827', textToned: '#4b5563', textMuted: '#58606e',
+  primary: '#4f46e5', primarySolid: '#4f46e5', primarySoft: '#eaeeff',
+  secondary: '#006270', secondarySoft: '#e9f1f3', secondaryBorder: '#b8d6dc',
+  success: '#065f46', successSoft: 'rgba(6,95,70,0.10)', warning: '#92400e', warningSoft: '#faede7', warningBorder: '#efcfbf',
+  heroBg: '#1e1b4b', heroText: '#ffffff', heroToned: '#c7d2fe', heroMuted: '#a5b4fc',
+  heroBorder: 'rgba(255,255,255,0.18)', heroChip: 'rgba(255,255,255,0.07)', heroAccent: '#93dae7', heroLine: 'rgba(255,255,255,0.045)',
+  sideBg: '#1e1b4b', sideBorder: '#1e1b4b',
+  saduGround: '#1e1b4b', saduMotif: '#ffffff', saduA: '#4f46e5', saduB: '#0697ab', saduThread: '#c53630', artStar: '#ffffff',
+  shadowCard: '0 1px 2px 0 rgba(17,24,39,0.04)', shadowWindow: '0 24px 48px -24px rgba(17,24,39,0.45)'
+};
+const DARK = {
+  canvas: '#0f0f12', bg: '#16171a', bgMuted: '#1b1c1f', bgElevated: '#222326',
+  border: '#27272b', borderMuted: '#1e1f22', borderAccented: '#393a3f',
+  text: '#dddee1', textHi: '#f4f5f7', textToned: '#c3c4c8', textMuted: '#a0a1a7',
+  primary: '#818cf8', primarySolid: '#4f46e5', primarySoft: '#212330',
+  secondary: '#66c6d8', secondarySoft: '#1e292d', secondaryBorder: '#2c4a52',
+  success: '#34d399', successSoft: 'rgba(52,211,153,0.14)', warning: '#fbbf24', warningSoft: '#2d2717', warningBorder: '#4a3d1c',
+  heroBg: '#121320', heroText: '#f4f5f7', heroToned: '#c3c4c8', heroMuted: '#a0a1a7',
+  heroBorder: '#393a3f', heroChip: 'rgba(255,255,255,0.05)', heroAccent: '#66c6d8', heroLine: 'rgba(255,255,255,0.035)',
+  sideBg: '#121320', sideBorder: '#27272b',
+  saduGround: '#16171a', saduMotif: '#e0e7ff', saduA: '#6366f1', saduB: '#37b0c4', saduThread: '#ec5c51', artStar: '#e0e7ff',
+  shadowCard: 'none', shadowWindow: 'none'
+};
+function tokenVars(t) {
+  return Object.keys(t).map((k) => '--' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()) + ':' + t[k]).join(';');
+}
+
+const I = {
+  zaki: 'M12 3l9 9-9 9-9-9ZM9.5 11v2M14.5 11v2',
+  chat: 'M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 0 1 3.6 11.5 8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z',
+  survey: 'M9 3h6v3H9zM6 5h2v2h8V5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z',
+  team: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9',
+  grid: 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z',
+  report: 'M4 3h11l5 5v13H4zM15 3v5h5M8 13h8M8 17h5',
+  bell: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0'
+};
+const NAV_GROUPS = [
+  { title: 'عام', items: [
+    { label: 'التطبيقات', href: 'Apps.dc.html', icon: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' },
+    { label: 'لوحة التحكم', href: 'Home.dc.html', icon: 'M3 3v18h18M7 15v3M12 10v8M17 6v12' },
+    { label: 'سعود', href: 'ChatStart.dc.html', icon: I.zaki },
+    { label: 'الاستبيانات', href: 'SurveyCreate.dc.html', icon: I.survey },
+    { label: 'التحليلات', href: 'DashboardFree.dc.html', icon: 'M21 12a9 9 0 1 1-9-9v9h9Z' },
+    { label: 'منشئ اللوحات', href: 'DashboardBuilder.dc.html', icon: I.grid },
+    { label: 'التقارير', href: 'ReportBuilder.dc.html', icon: I.report },
+    { label: 'التخطيط الميداني', href: 'TeamPlanning.dc.html', icon: I.team }
+  ]},
+  { title: 'الصلاحيات', items: [
+    { label: 'إدارة المنصّة', href: 'EnterpriseAdmin.dc.html', icon: 'M12 3 4 7v6c0 4.4 3.4 7.6 8 8 4.6-.4 8-3.6 8-8V7l-8-4ZM9.5 12l1.8 1.8 3.5-3.5' },
+    { label: 'متجر الإضافات', href: 'Marketplace.dc.html', icon: 'M20.5 7.3 12 12l-8.5-4.7M12 22V12M20.5 16.7v-9.4a1 1 0 0 0-.5-.87l-7.5-4.16a1 1 0 0 0-1 0L4 6.43a1 1 0 0 0-.5.87v9.4a1 1 0 0 0 .5.87l7.5 4.16a1 1 0 0 0 1 0l7.5-4.16a1 1 0 0 0 .5-.87Z' },
+    { label: 'الاشتراك والفوترة', href: 'Billing.dc.html', icon: 'M3 10h18M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7 15h4' },
+    { label: 'الإعدادات', href: 'Settings.dc.html', icon: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19.4 15a1.7 1.7 0 0 0 .34 1.87a2 2 0 1 1-2.83 2.83a1.7 1.7 0 0 0-2.87 1.22V21a2 2 0 1 1-4 0a1.7 1.7 0 0 0-2.87-1.22a2 2 0 1 1-2.83-2.83A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4a1.7 1.7 0 0 0 1.22-2.87a2 2 0 1 1 2.83-2.83A1.7 1.7 0 0 0 10 3a2 2 0 1 1 4 0a1.7 1.7 0 0 0 2.87 1.22a2 2 0 1 1 2.83 2.83A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z' }
+  ]}
+];
+
+// What Saud can be asked to do. node = the tool it reaches in the sky.
+const MODES = [
+  { id: 'ask', label: 'اسأل', icon: I.chat, node: 1, ph: 'اسأل عن نتائجك، أو اطلب أي مهمة…',
+    lead: 'سؤال عن نتائجك. هكذا سأجيب:', steps: ['أقرأ نتائجك', 'أحسب الأرقام', 'أصوغ الإجابة'],
+    result: 'وصل هذا الأسبوع 182 تسليمًا، ونسبة الإكمال العامة 86%. أعلى الاستبيانات إكمالًا «مقابلة الخروج من العيادة» بنسبة 91%.',
+    cta: 'افتح التحليلات', href: 'DashboardFree.dc.html', end: 'done' },
+  { id: 'survey', label: 'استبيان', icon: I.survey, node: 0, ph: 'استبيان رضا لزوّار مركز العزيزية: سؤال NPS، وزمن الانتظار، وسؤال مفتوح واحد…',
+    lead: 'أبني استبيانًا من وصفك:', steps: ['أفهم الطلب', 'أصوغ الأسئلة والمنطق', 'أراجع الصياغة والتسلسل'],
+    result: 'مسودة من 9 أسئلة في 3 صفحات، منها سؤال NPS وزمن الانتظار وسؤال مفتوح. لم يُنشر شيء بعد.',
+    cta: 'افتح المسودة في المحرر', href: 'SurveyCreate.dc.html', end: 'done' },
+  { id: 'plan', label: 'خطة ميدانية', icon: I.team, node: 3, ph: 'خطة أسبوعين لتغطية 14 مركز خدمة في مكة بخمسة فرق، 40 استمارة لكل فريق يوميًا…',
+    lead: 'أجهّز خطة ميدانية:', steps: ['أقرأ المراكز والفرق', 'أوزّع المستهدفات', 'أتحقّق من أزمنة التنقّل'],
+    result: 'خطة لخمسة فرق تغطي 14 مركزًا في أسبوعين، بأربعين استمارة يوميًا لكل فريق. لن تصل إلى الفرق قبل موافقتك.',
+    cta: 'راجع الخطة واعتمدها', href: 'TeamPlanning.dc.html', end: 'unsure' },
+  { id: 'dashboard', label: 'لوحة تحكم', icon: I.grid, node: 4, ph: 'لوحة تتابع التسليمات اليومية ومتوسط الرضا لكل حي، مع بطاقة لمعدّل الإكمال…',
+    lead: 'أرتّب لوحة تحكم:', steps: ['أحدّد المؤشرات', 'أختار المخططات', 'أرتّب البطاقات'],
+    result: 'لوحة من أربع بطاقات: التسليمات اليومية، ومتوسط الرضا لكل حي، ومعدّل الإكمال، وخريطة الأحياء.',
+    cta: 'افتح في منشئ اللوحات', href: 'DashboardBuilder.dc.html', end: 'done' },
+  { id: 'report', label: 'تقرير', icon: I.report, node: 2, ph: 'تقرير شهري لأمانة العاصمة المقدسة: ملخّص تنفيذي، وجدول بالأحياء، وتوصيات…',
+    lead: 'أكتب مسودة تقرير:', steps: ['أجمع النتائج', 'أكتب الملخّص', 'أنسّق الجداول'],
+    result: 'مسودة التقرير الشهري: ملخّص تنفيذي، وجدول بالأحياء، وثلاث توصيات. راجعها قبل مشاركتها.',
+    cta: 'افتح في التقارير', href: 'ReportBuilder.dc.html', end: 'done' }
+];
+const TASK = { id: 'task', node: 3, lead: 'أجهّز تذكيرًا للفرق:', steps: ['أحدّد الفرق المتأخرة', 'أصوغ التذكير', 'أنتظر موافقتك'],
+  result: 'جهّزت تذكيرًا لفريقين متأخرين عن مستهدف اليوم بإقفال خط الأساس يوم الخميس. لن يُرسل قبل موافقتك.',
+  cta: 'راجع التذكير وأرسله', href: 'TeamPlanning.dc.html', end: 'unsure' };
+const MODEMAP = {};
+MODES.concat([TASK]).forEach((m) => { MODEMAP[m.id] = m; });
+const ATTACH = [
+  { label: 'صورة نموذج ورقي', hint: 'PNG · JPG', name: 'نموذج-الرصيفة.jpg', icon: 'M3 5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM21 15l-5-5L5 21' },
+  { label: 'ملف بيانات', hint: 'CSV · XLSX · PDF', name: 'أسئلة-مقترحة.csv', icon: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6' },
+  { label: 'تسجيل صوتي', hint: 'ميكروفون', name: 'تسجيل-0:07.webm', icon: 'M9 2h6v11a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4' }
+];
+const SUGGESTIONS = [
+  { mode: 'survey', icon: I.survey, text: 'استبيان رضا لزوّار مركز العزيزية: سؤال NPS، وزمن الانتظار، وسؤال مفتوح واحد' },
+  { mode: 'ask', icon: I.chat, text: 'كم تسليمًا وصل هذا الأسبوع، وأي استبيان أعلى إكمالًا؟' },
+  { mode: 'plan', icon: I.team, text: 'خطة أسبوعين لتغطية 14 مركز خدمة في مكة بخمسة فرق' },
+  { mode: 'dashboard', icon: I.grid, text: 'لوحة تتابع التسليمات اليومية ومتوسط الرضا لكل حي' },
+  { mode: 'report', icon: I.report, text: 'تقرير شهري لأمانة العاصمة المقدسة بملخّص وتوصيات' },
+  { mode: 'ask', icon: I.bell, text: 'ذكّر الفرق المتأخرة بإقفال خط الأساس يوم الخميس' }
+];
+const RECENT = [
+  { title: 'استبيان رضا زوّار مركز العزيزية', status: 'مكتملة', tone: 'success', at: 'قبل ساعة', href: 'SurveyCreate.dc.html' },
+  { title: 'خطة تغطية مراكز مكة — أسبوعان', status: 'تنتظر موافقتك', tone: 'warning', at: 'اليوم', href: 'TeamPlanning.dc.html' },
+  { title: 'تجهيز أمانة العاصمة المقدسة وبدء التجربة', status: 'مكتملة', tone: 'success', at: 'أمس', href: 'Onboarding.dc.html' },
+  { title: 'لوحة متابعة الأحياء — الربع الرابع', status: 'مكتملة', tone: 'success', at: '24 أكتوبر', href: 'DashboardBuilder.dc.html' }
+];
+const NODES = [[120, 90], [250, 190], [70, 216], [330, 84], [370, 232]];
+const ZX = 860, ZY = 158;
+const SKY = (function () {
+  const r = (n) => Math.round(n * 10) / 10;
+  const circ = (cx, cy, rr) => 'M' + r(cx - rr) + ' ' + r(cy) + 'a' + rr + ' ' + rr + ' 0 1 0 ' + r(2 * rr) + ' 0a' + rr + ' ' + rr + ' 0 1 0 ' + r(-2 * rr) + ' 0Z';
+  let seed = 29, stars = '', starsDim = '';
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 90; i++) {
+    const sx = rnd() * 1000, sy = 4 + rnd() * 290, rr = r(0.5 + rnd() * 1.1);
+    if (rnd() > 0.62) stars += circ(sx, sy, rr); else starsDim += circ(sx, sy, rr);
+  }
+  return {
+    art: { stars: stars, starsDim: starsDim },
+    nodes: NODES.map((n) => ({
+      x: n[0], y: n[1], ly: n[1] + 30,
+      dia: 'M' + n[0] + ' ' + (n[1] - 9) + 'L' + (n[0] + 9) + ' ' + n[1] + 'L' + n[0] + ' ' + (n[1] + 9) + 'L' + (n[0] - 9) + ' ' + n[1] + 'Z',
+      thread: 'M' + ZX + ' ' + ZY + 'Q' + r((ZX + n[0]) / 2) + ' ' + (Math.max(n[1], ZY) + 70) + ' ' + n[0] + ' ' + n[1]
+    }))
+  };
+})();
+const MARK = 'width:14px;height:14px;transform:rotate(45deg);flex:none;margin:3px;box-sizing:border-box;';
+const CHIP = 'display:inline-flex;align-items:center;gap:6px;min-height:40px;padding-inline:12px;border-radius:999px;font-family:inherit;font-size:13px;cursor:pointer;';
+const TONE = { success: ['var(--success)', 'var(--success-soft)'], warning: ['var(--warning)', 'var(--warning-soft)'] };
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: null, theme: null, draft: '', turns: [], attach: '', attachOpen: false, recording: false };
+    this.timer = null;
+  }
+  componentWillUnmount() { clearTimeout(this.timer); }
+  advance(id) {
+    const turns = this.state.turns.map((t) => {
+      if (t.id !== id) return t;
+      if (t.phase === 'thinking') return Object.assign({}, t, { phase: 'working', step: 1 });
+      if (t.step < 3) return Object.assign({}, t, { step: t.step + 1 });
+      return Object.assign({}, t, { phase: 'done' });
+    });
+    this.setState({ turns: turns });
+    const t = turns.find((x) => x.id === id);
+    if (t && t.phase !== 'done') this.timer = setTimeout(() => this.advance(id), 900);
+  }
+  send() {
+    const s = this.state;
+    const mode = s.mode || 'ask';
+    const text = s.draft.trim() || (s.attach ? 'حلّل المرفق' : '');
+    if (!text) return;
+    const kind = mode === 'ask' && /ذكّر|ذكر|أرسل|وزّع/.test(text) ? 'task' : mode;
+    const id = Date.now();
+    clearTimeout(this.timer);
+    this.setState({ turns: s.turns.concat([{ id: id, text: text, mode: kind, attach: s.attach, phase: 'thinking', step: 0 }]), draft: '', attach: '', attachOpen: false, recording: false });
+    this.timer = setTimeout(() => this.advance(id), 1100);
+  }
+  renderVals() {
+    return __frameLayer(this.__frameVals(), this);
+  }
+  __frameVals() {
+    return __bLayer(this.__baseVals(), this);
+  }
+  __baseVals() {
+    const theme = this.state.theme || (this.props.mode === 'dark' ? 'dark' : 'light');
+    const s = this.state;
+    const mode = s.mode || 'ask';
+    const last = s.turns[s.turns.length - 1];
+    const running = last && last.phase !== 'done';
+    let zaki = 'idle';
+    if (last && last.phase === 'thinking') zaki = 'thinking';
+    else if (last && last.phase === 'working') zaki = 'working';
+    else if (s.recording || s.draft.trim()) zaki = 'listening';
+    else if (last) zaki = MODEMAP[last.mode].end;
+    const activeNode = running ? MODEMAP[last.mode].node : MODEMAP[mode].node;
+    const bubble = {
+      idle: 'أبني الاستبيانات، وأقرأ النتائج، وأجهّز الخطط والتقارير، وأنفّذ مهامك بعد موافقتك. وش نسوّي اليوم؟',
+      listening: 'تفضّل، أنا أسمعك.',
+      thinking: 'أفهم طلبك وأرتّب خطة…',
+      working: 'أعمل عليه الآن: ' + (last ? MODEMAP[last.mode].steps[Math.max(0, last.step - 1)] : '') + '…',
+      done: 'جاهز. راجع النتيجة تحت.',
+      unsure: 'جهّزته، ويحتاج موافقتك قبل أن يخرج.'
+    };
+    const nodes = {};
+    SKY.nodes.forEach((n, i) => {
+      const on = i === activeNode;
+      nodes['n' + i] = {
+        x: n.x, y: n.y, ly: n.ly, dia: n.dia, thread: n.thread,
+        threadStyle: on && running ? 'stroke:var(--hero-accent);stroke-width:2.2;opacity:1;stroke-dasharray:6 6;animation:zkFlow .9s linear infinite'
+          : on ? 'stroke:var(--hero-accent);stroke-width:2;opacity:0.9' : 'stroke:var(--sadu-thread);stroke-width:1.2;opacity:0.5',
+        style: on ? 'fill:var(--hero-accent);stroke:var(--hero-accent);transition:fill .3s ease' : 'fill:var(--hero-bg);stroke:var(--hero-muted);transition:fill .3s ease',
+        glow: 'opacity:' + (on ? 1 : 0) + ';transition:opacity .4s ease',
+        label: 'font-family:inherit;font-size:13px;' + (on ? 'font-weight:700;fill:var(--hero-text)' : 'font-weight:500;fill:var(--hero-muted)')
+      };
+    });
+
+    return {
+      shell: tokenVars(theme === 'dark' ? DARK : LIGHT) +
+        ";background:var(--canvas);color:var(--text);font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:22px;min-height:1260px",
+      logoWhite: LOGO_WHITE,
+      yes: true,
+      no: false,
+      themeLabel: theme === 'dark' ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن',
+      themeIcon: theme === 'dark' ? 'M12 7.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9ZM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19' : 'M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z',
+      toggleMode: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }),
+      navGroups: NAV_GROUPS.map((g) => ({
+        title: g.title,
+        items: g.items.map((n) => {
+          const on = n.href === 'ChatStart.dc.html';
+          return {
+            label: n.label, href: n.href, icon: n.icon, current: on ? 'page' : 'false',
+            style: 'display:flex;align-items:center;gap:10px;min-height:40px;padding-inline:10px;border-radius:8px;font-size:14px;text-decoration:none;' +
+              (on ? 'background:var(--hero-chip);color:var(--hero-text);font-weight:600;box-shadow:inset 0 0 0 1px var(--hero-border);' : 'color:var(--hero-toned);'),
+            mark: on ? 'width:7px;height:7px;transform:rotate(45deg);background:var(--hero-accent);flex:none' : 'display:none'
+          };
+        })
+      })),
+
+      art: SKY.art,
+      nodes: nodes,
+      zakiState: zaki,
+      sceneLabel: 'سماء من أدوات مؤشرات يصلها سعود بخيوط حمراء: الاستبيانات والتحليلات والتقارير والتخطيط الميداني ولوحات التحكم' + (activeNode >= 0 ? '، والخيط المضيء إلى ' + ['الاستبيانات', 'التحليلات', 'التقارير', 'التخطيط الميداني', 'لوحات التحكم'][activeNode] + '.' : '.'),
+      bubbleTitle: 'هلا البراء، أنا سعود.',
+      bubbleText: bubble[zaki],
+      newChat: () => { clearTimeout(this.timer); this.setState({ turns: [], draft: '', attach: '' }); },
+
+      modes: MODES.map((m) => ({
+        label: m.label, icon: m.icon, checked: m.id === mode ? 'true' : 'false',
+        style: CHIP + (m.id === mode ? 'border:1px solid var(--primary);background:var(--primary-soft);color:var(--primary);font-weight:600;' : 'border:1px solid var(--border);background:var(--bg);color:var(--text-toned);font-weight:500;'),
+        pick: () => this.setState({ mode: m.id })
+      })),
+      placeholder: MODEMAP[mode].ph,
+      draft: s.draft,
+      onDraft: (e) => this.setState({ draft: (e && e.target && e.target.value) || '' }),
+      onKey: (e) => { if (e && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); this.send(); } },
+      submit: (e) => { if (e && e.preventDefault) e.preventDefault(); this.send(); },
+      recording: s.recording,
+      recPressed: s.recording ? 'true' : 'false',
+      toggleRec: () => this.setState(this.state.recording ? { recording: false, attach: ATTACH[2].name } : { recording: true, attachOpen: false }),
+      stopRec: () => this.setState({ recording: false, attach: ATTACH[2].name }),
+      attachOpen: s.attachOpen,
+      attachExpanded: s.attachOpen ? 'true' : 'false',
+      toggleAttach: () => this.setState({ attachOpen: !this.state.attachOpen }),
+      attachItems: ATTACH.map((a) => ({ label: a.label, hint: a.hint, icon: a.icon, pick: () => this.setState({ attach: a.name, attachOpen: false }) })),
+      hasAttach: !!s.attach,
+      attachName: s.attach,
+      clearAttach: () => this.setState({ attach: '' }),
+
+      hasTurns: s.turns.length > 0,
+      noTurns: s.turns.length === 0,
+      turns: s.turns.map((t, i) => {
+        const M = MODEMAP[t.mode];
+        const latest = i === s.turns.length - 1;
+        return {
+          text: t.text, attach: t.attach, hasAttach: !!t.attach,
+          zstate: t.phase === 'thinking' ? 'thinking' : t.phase === 'working' ? 'working' : M.end,
+          still: latest ? 'false' : 'true',
+          lead: M.lead,
+          steps: M.steps.map((label, k) => {
+            const n = k + 1;
+            const done = t.phase === 'done' || (t.phase === 'working' && n < t.step);
+            const cur = t.phase === 'working' && n === t.step;
+            return {
+              label: label, note: cur ? 'جارٍ…' : '',
+              mark: MARK + (done ? 'background:var(--primary-solid)' : cur ? 'background:var(--hero-accent);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--hero-accent)' : 'border:1.5px solid var(--border-accented)'),
+              text: done ? 'color:var(--text)' : cur ? 'color:var(--text-hi);font-weight:600' : 'color:var(--text-muted)',
+              noteStyle: 'margin-inline-start:auto;font-size:12px;line-height:18px;font-weight:600;color:var(--secondary)'
+            };
+          }),
+          isDone: t.phase === 'done',
+          result: M.result, cta: M.cta, href: M.href,
+          resultBox: 'padding:12px 14px;border-radius:12px;font-size:14px;line-height:23px;color:var(--text);' +
+            (M.end === 'unsure' ? 'background:var(--warning-soft);border:1px solid var(--warning-border)' : 'background:var(--secondary-soft);border:1px solid var(--secondary-border)'),
+          again: () => this.setState({ draft: t.text, mode: t.mode === 'task' ? 'ask' : t.mode })
+        };
+      }),
+      suggestions: SUGGESTIONS.map((sg) => ({ text: sg.text, icon: sg.icon, pick: () => this.setState({ draft: sg.text, mode: sg.mode }) })),
+      recent: RECENT.map((r) => ({
+        title: r.title, status: r.status, at: r.at, href: r.href,
+        wrap: 'display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 10px;border-radius:10px;text-decoration:none;flex-wrap:wrap',
+        mark: 'width:8px;height:8px;transform:rotate(45deg);flex:none;background:' + TONE[r.tone][0],
+        badge: 'font-size:12px;line-height:16px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap;color:' + TONE[r.tone][0] + ';background:' + TONE[r.tone][1]
+      }))
+    };
+  }
+}
+
+/* ---- base theme layer: the plain product sidebar ---- */
+const __B_NAV = [
+  { title: 'عام', items: [
+    { label: 'التطبيقات', href: 'Apps.dc.html', icon: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' },
+    { label: 'لوحة التحكم', href: 'Home.dc.html', icon: 'M3 3v18h18M7 15v3M12 10v8M17 6v12' },
+    { label: 'اسأل مؤشرات', href: 'ChatStart.dc.html', icon: 'M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 0 1 3.6 11.5 8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z' },
+    { label: 'الاستبيانات', href: 'SurveyCreate.dc.html', icon: 'M9 3h6v3H9zM6 5h2v2h8V5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z' },
+    { label: 'التحليلات', href: 'DashboardFree.dc.html', icon: 'M21 12a9 9 0 1 1-9-9v9h9Z' },
+    { label: 'منشئ اللوحات', href: 'DashboardBuilder.dc.html', icon: 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z' },
+    { label: 'التقارير', href: 'ReportBuilder.dc.html', icon: 'M4 3h11l5 5v13H4zM15 3v5h5M8 13h8M8 17h5' },
+    { label: 'التخطيط الميداني', href: 'TeamPlanning.dc.html', icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9' }
+  ]},
+  { title: 'الصلاحيات', items: [
+    { label: 'إدارة المنصّة', href: 'EnterpriseAdmin.dc.html', icon: 'M12 3 4 7v6c0 4.4 3.4 7.6 8 8 4.6-.4 8-3.6 8-8V7l-8-4ZM9.5 12l1.8 1.8 3.5-3.5' },
+    { label: 'متجر الإضافات', href: 'Marketplace.dc.html', icon: 'M20.5 7.3 12 12l-8.5-4.7M12 22V12M20.5 16.7v-9.4a1 1 0 0 0-.5-.87l-7.5-4.16a1 1 0 0 0-1 0L4 6.43a1 1 0 0 0-.5.87v9.4a1 1 0 0 0 .5.87l7.5 4.16a1 1 0 0 0 1 0l7.5-4.16a1 1 0 0 0 .5-.87Z' },
+    { label: 'الاشتراك والفوترة', href: 'Billing.dc.html', icon: 'M3 10h18M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7 15h4' },
+    { label: 'الإعدادات', href: 'Settings.dc.html', icon: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19.4 15a1.7 1.7 0 0 0 .34 1.87a2 2 0 1 1-2.83 2.83a1.7 1.7 0 0 0-2.87 1.22V21a2 2 0 1 1-4 0a1.7 1.7 0 0 0-2.87-1.22a2 2 0 1 1-2.83-2.83A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4a1.7 1.7 0 0 0 1.22-2.87a2 2 0 1 1 2.83-2.83A1.7 1.7 0 0 0 10 3a2 2 0 1 1 4 0a1.7 1.7 0 0 0 2.87 1.22a2 2 0 1 1 2.83 2.83A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z' }
+  ]}
+];
+const __B_CUR = "اسأل مؤشرات";
+const __B_LIGHT = { bg: '#ffffff', bgMuted: '#f9fafb', border: '#e5e7eb', borderMuted: '#f3f4f6', text: '#374151', textHi: '#111827', textToned: '#4b5563', textMuted: '#58606e', primary: '#4f46e5', primarySoft: 'rgba(79,70,229,0.10)' };
+const __B_DARK = { bg: '#16171a', bgMuted: '#1b1c1f', border: '#27272b', borderMuted: '#1e1f22', text: '#dddee1', textHi: '#f4f5f7', textToned: '#c3c4c8', textMuted: '#a0a1a7', primary: '#818cf8', primarySoft: 'rgba(129,140,248,0.14)' };
+function __bLayer(v, self) {
+  const __st = (self && self.state) || {};
+  const m = [__st.theme, __st.mode, __st.colorMode].find((x) => x === 'dark' || x === 'light') || ((self && self.props && self.props.mode) || 'light');
+  const dark = v.isDark !== undefined ? !!v.isDark : m === 'dark';
+  const t = dark ? __B_DARK : __B_LIGHT;
+  const font = "font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif";
+  return Object.assign({}, v, {
+    bYes: true, bNo: false, isDark: dark, isLight: !dark,
+    logoSrc: dark ? 'assets/d1f6c5227d268f83dab621e98cb5f539.svg' : 'assets/4e623b9718c7a74868b4879d43d1a7f8.svg',
+    bNav: {
+      sidebar: 'flex:1 1 240px;max-width:240px;background:' + t.bg + ';border-inline-end:1px solid ' + t.border + ';padding:14px 10px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;' + font,
+      brandRow: 'display:flex;align-items:center;gap:8px;padding:2px 6px 4px;',
+      hamburger: 'width:30px;height:30px;border-radius:8px;border:1px solid ' + t.border + ';background:' + t.bg + ';color:' + t.textToned + ';cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;margin-inline-start:auto;',
+      groupLabel: 'font-size:11px;line-height:16px;font-weight:600;letter-spacing:0.04em;color:' + t.textMuted + ';padding:10px 10px 4px;',
+      groups: __B_NAV.map((g) => ({
+        title: g.title,
+        items: g.items.map((n) => {
+          const on = n.label === __B_CUR;
+          return {
+            label: n.label, href: n.href, icon: n.icon, current: on ? 'page' : 'false',
+            style: 'display:flex;align-items:center;gap:10px;height:38px;padding-inline:10px;border-radius:8px;font-size:13.5px;text-decoration:none;' +
+              (on ? 'background:' + t.primarySoft + ';color:' + t.primary + ';font-weight:500;box-shadow:inset 0 0 0 1px ' + t.primary + ';' : 'color:' + t.text + ';')
+          };
+        })
+      })),
+      planCard: 'margin-top:12px;background:' + t.bgMuted + ';border:1px solid ' + t.border + ';border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;gap:4px;',
+      planName: 'font-size:12.5px;line-height:18px;font-weight:500;color:' + t.textHi,
+      planNote: 'font-size:11.5px;line-height:16px;color:' + t.textToned,
+      bottomBar: 'margin-top:4px;padding-top:10px;border-block-start:1px solid ' + t.borderMuted + ';display:flex;align-items:center;gap:6px;',
+      userBtn: 'flex:1;min-width:0;display:flex;align-items:center;gap:7px;height:34px;padding-inline:8px;border-radius:8px;font-size:12.5px;color:' + t.text + ';text-decoration:none;',
+      bottomIcon: 'width:34px;height:34px;border-radius:8px;border:none;background:transparent;color:' + t.textToned + ';cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;',
+      langBtn: 'height:34px;min-width:34px;padding-inline:8px;border-radius:8px;border:none;background:transparent;color:' + t.textToned + ';cursor:pointer;font-size:12.5px;font-weight:500;flex:none;' + font
+    }
+  });
+}
+
+/* ---- app frame: the same sidebar and top bar in every theme ---- */
+const __FRAME_THEME = 'base';
+const __FRAME_CUR = "ask";
+const __FRAME_CRUMB = {"root": "مساحة العمل", "href": "Home.dc.html", "current": "اسأل مؤشرات"};
+const __FRAME_MINI = false;
+const __FRAME_EDGE = false;
+const __FRAME_NAV = [
+ {
+  "title": "عام",
+  "items": [
+   {
+    "id": "apps",
+    "label": "التطبيقات",
+    "href": "Apps.dc.html",
+    "icon": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"
+   },
+   {
+    "id": "home",
+    "label": "لوحة التحكم",
+    "href": "Home.dc.html",
+    "icon": "M3 3v18h18M7 15v3M12 10v8M17 6v12"
+   },
+   {
+    "id": "ask",
+    "label": "اسأل مؤشرات",
+    "href": "ChatStart.dc.html",
+    "icon": "M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 0 1 3.6 11.5 8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z",
+    "customLabel": "سعود",
+    "customIcon": "M12 3l9 9-9 9-9-9ZM9.5 11v2M14.5 11v2"
+   },
+   {
+    "id": "surveys",
+    "label": "الاستبيانات",
+    "href": "SurveyCreate.dc.html",
+    "icon": "M9 3h6v3H9zM6 5h2v2h8V5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"
+   },
+   {
+    "id": "groups",
+    "label": "مجموعات الاستبيانات",
+    "href": "SurveyGroups.dc.html",
+    "icon": "M12 3 3 7.5 12 12l9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"
+   },
+   {
+    "id": "journeys",
+    "label": "رحلات المستخدمين",
+    "href": "Journeys.dc.html",
+    "icon": "M6 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
+   },
+   {
+    "id": "analytics",
+    "label": "التحليلات",
+    "href": "DashboardFree.dc.html",
+    "icon": "M21 12a9 9 0 1 1-9-9v9h9Z"
+   },
+   {
+    "id": "builder",
+    "label": "منشئ اللوحات",
+    "href": "DashboardBuilder.dc.html",
+    "icon": "M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"
+   },
+   {
+    "id": "reports",
+    "label": "التقارير",
+    "href": "ReportBuilder.dc.html",
+    "icon": "M4 3h11l5 5v13H4zM15 3v5h5M8 13h8M8 17h5"
+   },
+   {
+    "id": "field",
+    "label": "التخطيط الميداني",
+    "href": "TeamPlanning.dc.html",
+    "icon": "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9"
+   }
+  ]
+ },
+ {
+  "title": "الصلاحيات",
+  "items": [
+   {
+    "id": "admin",
+    "label": "إدارة المنصّة",
+    "href": "EnterpriseAdmin.dc.html",
+    "icon": "M12 3 4 7v6c0 4.4 3.4 7.6 8 8 4.6-.4 8-3.6 8-8V7l-8-4ZM9.5 12l1.8 1.8 3.5-3.5"
+   },
+   {
+    "id": "store",
+    "label": "متجر الإضافات",
+    "href": "Marketplace.dc.html",
+    "icon": "M20.5 7.3 12 12l-8.5-4.7M12 22V12M20.5 16.7v-9.4a1 1 0 0 0-.5-.87l-7.5-4.16a1 1 0 0 0-1 0L4 6.43a1 1 0 0 0-.5.87v9.4a1 1 0 0 0 .5.87l7.5 4.16a1 1 0 0 0 1 0l7.5-4.16a1 1 0 0 0 .5-.87Z"
+   },
+   {
+    "id": "billing",
+    "label": "الاشتراك والفوترة",
+    "href": "Billing.dc.html",
+    "icon": "M3 10h18M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7 15h4"
+   },
+   {
+    "id": "settings",
+    "label": "الإعدادات",
+    "href": "Settings.dc.html",
+    "icon": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19.4 15a1.7 1.7 0 0 0 .34 1.87a2 2 0 1 1-2.83 2.83a1.7 1.7 0 0 0-2.87 1.22V21a2 2 0 1 1-4 0a1.7 1.7 0 0 0-2.87-1.22a2 2 0 1 1-2.83-2.83A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4a1.7 1.7 0 0 0 1.22-2.87a2 2 0 1 1 2.83-2.83A1.7 1.7 0 0 0 10 3a2 2 0 1 1 4 0a1.7 1.7 0 0 0 2.87 1.22a2 2 0 1 1 2.83 2.83A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z"
+   }
+  ]
+ }
+];
+const __FRAME_P = {
+  base: {
+    light: { nav: '#ffffff', navLine: '#e5e7eb', text: '#374151', hi: '#111827', muted: '#58606e', icon: '#6b7280', curBg: 'rgba(79,70,229,0.08)', curInk: '#4338ca', curIcon: '#4f46e5', curRing: 'rgba(79,70,229,0.16)',
+      hover: 'rgba(17,24,39,0.045)', field: '#f9fafb', fieldLine: '#e5e7eb', kbd: '#d1d5db', plan: '#f9fafb', planLine: '#e5e7eb', chip: 'rgba(79,70,229,0.10)', chipInk: '#4338ca',
+      track: '#e5e7eb', fill: '#4f46e5', cta: '#4f46e5', ctaInk: '#ffffff', avatar: '#eef2ff', avatarInk: '#4338ca', barLine: '#e5e7eb', barChip: '#ffffff', barInk: '#111827', barMuted: '#58606e', dot: '#4f46e5' },
+    dark: { nav: '#16171a', navLine: '#27272b', text: '#dddee1', hi: '#f4f5f7', muted: '#a0a1a7', icon: '#a0a1a7', curBg: 'rgba(129,140,248,0.14)', curInk: '#c7d2fe', curIcon: '#a5b4fc', curRing: 'rgba(129,140,248,0.24)',
+      hover: 'rgba(255,255,255,0.05)', field: '#1b1c1f', fieldLine: '#27272b', kbd: '#393a3f', plan: '#1b1c1f', planLine: '#27272b', chip: 'rgba(129,140,248,0.16)', chipInk: '#c7d2fe',
+      track: '#2f3034', fill: '#818cf8', cta: '#4f46e5', ctaInk: '#ffffff', avatar: 'rgba(129,140,248,0.18)', avatarInk: '#c7d2fe', barLine: '#27272b', barChip: '#16171a', barInk: '#f4f5f7', barMuted: '#a0a1a7', dot: '#818cf8' }
+  },
+  custom: {
+    light: { nav: 'linear-gradient(180deg,#24215c 0%,#1b1947 46%,#141238 100%)', barLine: '#e6ddcc', barChip: '#fffdf8', barInk: '#1b1931', barMuted: '#5a556b', dot: '#e9a23b' },
+    dark: { nav: 'linear-gradient(180deg,#15132f 0%,#100f26 50%,#0b0a1c 100%)', barLine: '#2a2746', barChip: '#16142a', barInk: '#f7f3ea', barMuted: '#a8a2b7', dot: '#e9a23b' }
+  }
+};
+const __FRAME_KUFI = "'Reem Kufi','IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif";
+function __frameDate(custom) {
+  try {
+    return new Intl.DateTimeFormat(custom ? 'ar-SA-u-ca-islamic-umalqura-nu-arab' : 'ar-SA-u-ca-gregory-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  } catch (e) {
+    return '';
+  }
+}
+/* controls keep one size across screens: 44px targets, 10px corners */
+function __frameNorm(s) {
+  /* One sizing rule for every control: buttons, tabs and fields 44px; chips and segments keep a compact 36px look
+     but get a full 44px target through --hit (see the frame CSS). */
+  if (typeof s !== 'string' || s.length < 12 || s.indexOf(':') < 0 || !/(^|;)\s*[a-z-]+\s*:/.test(s)) return s;
+  let o = s;
+  const linkBtn = /text-decoration:\s*none/.test(o) && /display:\s*(inline-)?flex/.test(o) && (/background(-color)?:\s*(?!transparent|none)/.test(o) || /border:\s*1(\.5)?px\s+(solid|dashed)/.test(o) || /(^|;)\s*min-height:/.test(o));
+  const pointer = /cursor:\s*pointer/.test(o) || linkBtn;
+  const hm = /(^|;)\s*(min-)?height:\s*(\d+(?:\.\d+)?)px/.exec(o);
+  const hit = () => { if (o.indexOf('--hit') >= 0) return true; if (/overflow:\s*hidden/.test(o)) return false; if (!/(^|;)\s*position:/.test(o)) o += ';position:relative'; o += ';--hit:1;'; return true; };
+  if (!hm) {
+    if (pointer && /(^|;)\s*padding:\s*0(px)?\s*(;|$)/.test(o) && /background:\s*transparent/.test(o)) hit();
+    else if (pointer && /(^|;)\s*width:\s*100%/.test(o) && /display:\s*flex/.test(o)) o += ';min-height:44px;';
+    return o;
+  }
+  const hv = +hm[3];
+  if (pointer && hv < 44 && /(^|;)\s*position:\s*absolute/.test(o)) { hit(); return o; }
+  const wm = /(^|;)\s*width:\s*(\d+)px/.exec(o);
+  const rm = /border-radius:\s*(\d+)(px|%)/.exec(o);
+  const rad = rm ? (rm[2] === '%' ? 999 : +rm[1]) : 0;
+  const filled = /background(-color)?:\s*(?!transparent|none)/.test(o);
+  const bordered = /border:\s*1(\.5)?px\s+(solid|dashed)/.test(o);
+  const setH = (v, min) => o.replace(/(^|;)(\s*)(min-)?height:\s*[\d.]+px/, '$1$2' + (min ? 'min-height:' : 'height:') + v + 'px');
+  if (hv >= 28 && hv < 44 && wm && Math.abs(+wm[2] - hv) < 6 && pointer) {
+    return o.replace(/(^|;)(\s*)(min-)?height:\s*[\d.]+px/, '$1$2height:44px').replace(/(^|;)(\s*)width:\s*\d+px/, '$1$2width:44px');
+  }
+  if (!pointer) {
+    if (hv >= 34 && hv < 44 && bordered && rad > 0 && rad < 999) o = setH(44, false).replace(/border-radius:\s*[6-9]px/, 'border-radius:10px');
+    return o;
+  }
+  if (hv < 24 || hv >= 44) return o;
+  if (wm && +wm[2] <= hv * 2.2 && hv <= 28) { hit(); return o; }
+  if (rad >= hv / 2 || (hv < 32 && (rad > 0 || filled))) {
+    if (hv < 36) o = setH(36, true);
+    if (!hit()) o = setH(44, true);
+    return o;
+  }
+  if (hv >= 32) return setH(44, true).replace(/border-radius:\s*[6-9]px/, 'border-radius:10px');
+  return o;
+}
+function __frameWalk(v, d) {
+  if (d > 7 || v == null) return v;
+  if (typeof v === 'string') return __frameNorm(v);
+  if (Array.isArray(v)) return v.map((x) => __frameWalk(x, d + 1));
+  if (typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = typeof v[k] === 'function' ? v[k] : __frameWalk(v[k], d + 1);
+    return o;
+  }
+  return v;
+}
+function __frameLayer(v, self) {
+  const __st = (self && self.state) || {};
+  const m = [__st.theme, __st.mode, __st.colorMode].find((x) => x === 'dark' || x === 'light') || ((self && self.props && self.props.mode) || 'light');
+  const dark = v.isDark !== undefined ? !!v.isDark : m === 'dark';
+  const custom = __FRAME_THEME === 'custom';
+  const out = __frameWalk(v, 0);
+  out.isDark = dark; out.isLight = !dark; out.fYes = true; out.fNo = false;
+  if (typeof out.toggleMode !== 'function') out.toggleMode = () => self.setState({ mode: dark ? 'light' : 'dark' });
+  if (!out.themeLabel) out.themeLabel = dark ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن';
+  const P = __FRAME_P[custom ? 'custom' : 'base'][dark ? 'dark' : 'light'];
+  const mini = typeof __st.navMini === 'boolean' ? __st.navMini : __FRAME_MINI;
+  const W = 'rgba(255,255,255,';
+  const kufi = custom ? 'font-family:' + __FRAME_KUFI + ';' : '';
+  const item = 'display:flex;align-items:center;gap:12px;min-height:44px;padding-inline:12px;border-radius:' + (custom ? 12 : 10) + 'px;font-size:14px;line-height:22px;text-decoration:none;box-sizing:border-box;';
+  if (typeof out.shell === 'string' && !custom) out.shell = out.shell.replace(/;?\s*$/, ';') + '--frame-hover:' + P.hover + ';--frame-hover-ink:' + P.hi;
+  const rail = 'position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:12px;text-decoration:none;box-sizing:border-box;';
+  out.fn = {
+    mini: mini, full: !mini,
+    toggleNav: () => self.setState({ navMini: !mini }),
+    navLabel: mini ? 'توسيع الشريط الجانبي' : 'طي الشريط الجانبي',
+    railBtn: rail + 'border:none;background:transparent;cursor:pointer;color:' + (custom ? W + '0.72)' : P.muted),
+    railOrg: rail + 'padding:0;border:none;background:transparent;cursor:pointer;margin-bottom:2px',
+    railSearch: rail + 'margin-bottom:4px;' + (custom ? 'background:' + W + '0.06);border:1px solid ' + W + '0.09);color:' + W + '0.72)' : 'background:' + P.field + ';border:1px solid ' + P.fieldLine + ';color:' + P.muted),
+    railCredit: rail + 'margin-top:auto;',
+    ringTrack: 'stroke:' + (custom ? W + '0.14)' : P.track),
+    ringFill: 'stroke:' + (custom ? '#f2b33d' : P.fill),
+    railUser: rail,
+    logo: custom || dark ? 'assets/d1f6c5227d268f83dab621e98cb5f539.svg' : 'assets/4e623b9718c7a74868b4879d43d1a7f8.svg',
+    searchLabel: custom ? 'ابحث أو اسأل سعود' : 'ابحث أو اسأل مؤشرات',
+    creditLabel: custom ? 'رصيد سعود هذا الشهر' : 'رصيد المساعد هذا الشهر',
+    style: mini
+      ? 'position:relative;isolation:isolate;flex:0 0 80px;width:80px;max-width:80px;box-sizing:border-box;padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:6px;' +
+        (custom ? 'padding-inline-end:8px;color:#ffffff;background:' + P.nav + ';' + (dark ? 'border-inline-end:1px solid ' + W + '0.05);' : '')
+                : 'color:' + P.text + ';background:' + P.nav + ';border-inline-end:1px solid ' + P.navLine + ';')
+      : 'position:relative;isolation:isolate;flex:1 1 268px;max-width:268px;box-sizing:border-box;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;' +
+      (custom ? 'padding-inline-end:22px;color:#ffffff;background:' + P.nav + ';' + (dark ? 'border-inline-end:1px solid ' + W + '0.05);' : '')
+              : 'color:' + P.text + ';background:' + P.nav + ';border-inline-end:1px solid ' + P.navLine + ';'),
+    collapseBtn: 'width:44px;height:44px;border-radius:10px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;margin-inline-start:auto;color:' + (custom ? W + '0.72)' : P.muted),
+    iconBtn: 'width:44px;height:44px;border-radius:10px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;font-family:inherit;font-size:13px;font-weight:600;color:' + (custom ? W + '0.72)' : P.muted),
+    org: 'display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 10px;border-radius:' + (custom ? 14 : 12) + 'px;cursor:pointer;box-sizing:border-box;font-family:inherit;' +
+      (custom ? 'border:1px solid ' + W + '0.09);background:' + W + '0.05);color:#ffffff' : 'border:1px solid ' + P.navLine + ';background:' + P.nav + ';color:' + P.hi),
+    orgMark: 'width:38px;height:38px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:17px;line-height:1;font-weight:700;' + kufi +
+      (custom ? 'background:linear-gradient(135deg,#0697ab 0%,#4f46e5 100%);box-shadow:inset 0 1px 0 ' + W + '0.28),0 6px 14px -8px rgba(6,151,171,0.8)' : 'background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%)'),
+    orgName: 'font-size:13.5px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:' + (custom ? '#ffffff' : P.hi),
+    orgMeta: 'font-size:11.5px;line-height:16px;color:' + (custom ? W + '0.58)' : P.muted),
+    search: 'display:flex;align-items:center;gap:10px;min-height:44px;padding-inline:12px;border-radius:' + (custom ? 12 : 10) + 'px;font-size:13px;line-height:20px;text-decoration:none;box-sizing:border-box;' +
+      (custom ? 'background:' + W + '0.06);border:1px solid ' + W + '0.09);color:' + W + '0.66)' : 'background:' + P.field + ';border:1px solid ' + P.fieldLine + ';color:' + P.muted),
+    kbd: 'font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;flex:none;' +
+      (custom ? 'border:1px solid ' + W + '0.16);color:' + W + '0.62)' : 'border:1px solid ' + P.kbd + ';color:' + P.muted),
+    groups: __FRAME_NAV.map((g, gi) => ({
+      title: g.title,
+      labelStyle: 'font-size:11.5px;line-height:16px;font-weight:600;padding:' + (gi ? '10px' : '4px') + ' 12px 6px;color:' + (custom ? W + '0.5)' : P.muted),
+      miniSep: gi ? 'display:block;width:28px;height:1px;margin:6px 0;flex:none;background:' + (custom ? W + '0.12)' : P.navLine) : 'display:none',
+      items: g.items.map((n) => {
+        const on = n.id === __FRAME_CUR;
+        return {
+          label: custom && n.customLabel ? n.customLabel : n.label, href: n.href, icon: custom && n.customIcon ? n.customIcon : n.icon, current: on ? 'page' : 'false',
+          style: item + (custom
+            ? (on ? 'color:#ffffff;font-weight:600;background:linear-gradient(270deg,rgba(242,179,61,0.22) 0%,rgba(242,179,61,0.05) 100%);box-shadow:inset 0 0 0 1px rgba(242,179,61,0.30);' : 'color:' + W + '0.74);')
+            : (on ? 'color:' + P.curInk + ';font-weight:600;background:' + P.curBg + ';box-shadow:inset 0 0 0 1px ' + P.curRing + ';' : 'color:' + P.text + ';')),
+          iconStyle: 'flex:none;color:' + (custom ? (on ? '#f2b33d' : W + '0.58)') : (on ? P.curIcon : P.icon)),
+          miniStyle: rail + (custom
+            ? (on ? 'color:#ffffff;background:linear-gradient(270deg,rgba(242,179,61,0.26) 0%,rgba(242,179,61,0.08) 100%);box-shadow:inset 0 0 0 1px rgba(242,179,61,0.34);' : 'color:' + W + '0.74);')
+            : (on ? 'color:' + P.curInk + ';background:' + P.curBg + ';box-shadow:inset 0 0 0 1px ' + P.curRing + ';' : 'color:' + P.text + ';')),
+          miniMark: custom && on ? 'position:absolute;inset-inline-start:-10px;top:50%;width:6px;height:6px;margin-top:-3px;transform:rotate(45deg);background:#f2b33d;box-shadow:0 0 8px 2px rgba(242,179,61,0.55)' : 'display:none',
+          mark: custom && on ? 'width:7px;height:7px;transform:rotate(45deg);background:#f2b33d;box-shadow:0 0 10px 2px rgba(242,179,61,0.55);flex:none;margin-inline-end:2px' : 'display:none'
+        };
+      })
+    })),
+    plan: 'margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:' + (custom ? 16 : 12) + 'px;' +
+      (custom ? 'background:linear-gradient(160deg,' + W + '0.09) 0%,' + W + '0.03) 100%);border:1px solid ' + W + '0.10)' : 'background:' + P.plan + ';border:1px solid ' + P.planLine),
+    planName: 'font-size:13.5px;line-height:20px;font-weight:600;color:' + (custom ? '#ffffff' : P.hi),
+    planChip: 'font-size:11px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:999px;' + (custom ? 'background:rgba(242,179,61,0.18);color:#f6c96b' : 'background:' + P.chip + ';color:' + P.chipInk),
+    planLabel: 'color:' + (custom ? W + '0.62)' : P.muted),
+    planValue: 'font-weight:600;color:' + (custom ? '#ffffff' : P.hi),
+    meter: 'display:block;height:6px;border-radius:999px;overflow:hidden;background:' + (custom ? W + '0.10)' : P.track),
+    meterFill: 'display:block;height:100%;width:62%;border-radius:999px;background:' + (custom ? 'linear-gradient(90deg,#0697ab,#4f46e5 70%,#7c74ff)' : P.fill),
+    planNote: 'font-size:11.5px;line-height:18px;color:' + (custom ? W + '0.58)' : P.muted),
+    planLink: 'display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;font-size:13.5px;line-height:20px;font-weight:600;text-decoration:none;' +
+      (custom ? 'background:#f2b33d;color:#1b1946;box-shadow:inset 0 1px 0 ' + W + '0.35),0 8px 18px -10px rgba(242,179,61,0.8)' : 'background:' + P.cta + ';color:' + P.ctaInk),
+    userRow: 'display:flex;align-items:center;gap:4px;padding-top:8px;border-top:1px solid ' + (custom ? W + '0.08)' : P.navLine),
+    user: 'flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:44px;padding-inline:4px;border-radius:10px;text-decoration:none;color:' + (custom ? '#ffffff' : P.hi),
+    avatar: 'width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;font-weight:700;' + kufi +
+      (custom ? 'background:linear-gradient(135deg,#f6c96b,#e9a23b);color:#1b1946;box-shadow:0 0 0 2px ' + W + '0.14)' : 'background:' + P.avatar + ';color:' + P.avatarInk),
+    userName: 'font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:' + (custom ? '#ffffff' : P.hi),
+    userRole: 'font-size:11.5px;line-height:16px;color:' + (custom ? W + '0.56)' : P.muted)
+  };
+  const __crumb = (out.frameCrumb && out.frameCrumb.root) ? out.frameCrumb : __FRAME_CRUMB;
+  out.fb = {
+    root: __crumb.root, rootHref: __crumb.href, current: __crumb.current, dateText: __frameDate(custom),
+    dateIcon: custom ? 'M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z' : 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
+    style: 'position:relative;display:flex;align-items:center;gap:12px;align-self:stretch;width:100%;box-sizing:border-box;min-height:52px;padding:2px 0 12px;margin-bottom:6px;border-bottom:1px solid ' + P.barLine +
+      (__FRAME_EDGE ? ';padding:10px 24px;margin-bottom:0;background:var(--bg)' : ''),
+    crumbLink: 'font-size:13px;line-height:20px;color:' + P.barMuted + ';text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center',
+    sep: custom ? 'width:6px;height:6px;transform:rotate(45deg);background:#0697ab;flex:none;opacity:0.85' : 'width:4px;height:4px;border-radius:50%;background:' + P.barMuted + ';flex:none;opacity:0.6',
+    crumbCur: 'font-size:13px;line-height:20px;font-weight:600;color:' + P.barInk + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis',
+    date: 'display:inline-flex;align-items:center;gap:7px;min-height:32px;padding-inline:12px;border-radius:999px;background:' + P.barChip + ';border:1px solid ' + P.barLine + ';color:' + P.barMuted + ';font-size:12px;line-height:18px;white-space:nowrap;flex:none',
+    iconBtn: 'position:relative;width:44px;height:44px;border-radius:12px;border:1px solid ' + P.barLine + ';background:' + P.barChip + ';color:' + P.barInk + ';cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none',
+    dot: 'position:absolute;top:10px;inset-inline-end:11px;width:7px;height:7px;border-radius:50%;background:' + P.dot + ';box-shadow:0 0 0 2px ' + P.barChip,
+    weave: 'position:absolute;inset-inline-start:0;bottom:-2px;width:84px;height:3px;border-radius:2px;background:linear-gradient(90deg,#4f46e5 0 30%,transparent 30% 34%,#c53630 34% 38%,transparent 38% 42%,#0697ab 42% 100%)'
+  };
+  return out;
+}
+</script>
+</body>
+</html>

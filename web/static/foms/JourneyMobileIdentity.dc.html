@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مؤشرات — رحلة المشارك (جوّال)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+[style*="--hit"]::after{content:"";position:absolute;inset-block:min(0px,calc(50% - 22px));inset-inline:min(0px,calc(50% - 22px))}
+[data-theme="custom"] h1,[data-theme="custom"] h2,[data-theme="custom"] h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif !important;letter-spacing:0 !important}
+[data-theme="custom"] a,[data-theme="custom"] button,[data-theme="custom"] input,[data-theme="custom"] select,[data-theme="custom"] textarea{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .22s ease,transform .18s ease,filter .18s ease}
+[data-theme="custom"] button:not(:disabled):hover{filter:brightness(1.05)}
+[data-theme="custom"] button:not(:disabled):active{transform:translateY(1px)}
+[data-theme="custom"] a:focus-visible,[data-theme="custom"] button:focus-visible,[data-theme="custom"] [tabindex]:focus-visible{outline:2px solid #0697ab !important;outline-offset:2px}
+[data-theme="custom"] input:focus,[data-theme="custom"] textarea:focus,[data-theme="custom"] select:focus{outline:none;border-color:#0697ab !important;box-shadow:0 0 0 3px rgba(6,151,171,.18) !important}
+[data-theme="custom"] ::selection{background:rgba(6,151,171,.24)}
+[data-theme="custom"] [data-frame-nav] a:not([aria-current="page"]):hover{background:rgba(255,255,255,.07) !important;color:#ffffff !important}
+[data-theme="custom"] [data-frame-nav] button:hover{background:rgba(255,255,255,.08) !important;color:#ffffff !important}
+[data-theme="custom"] [data-lift]{transition:transform .22s ease,box-shadow .22s ease}
+[data-theme="custom"] [data-lift]:hover{transform:translateY(-3px)}
+[data-idc-main] > *{animation:idcSettle .6s cubic-bezier(.2,.7,.2,1) both}
+[data-idc-main] > *:nth-child(2){animation-delay:.04s}
+[data-idc-main] > *:nth-child(3){animation-delay:.08s}
+[data-idc-main] > *:nth-child(4){animation-delay:.12s}
+[data-idc-main] > *:nth-child(n+5){animation-delay:.16s}
+@keyframes idcSettle{from{transform:translateY(10px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){[data-idc-main] > *{animation:none}[data-lift]:hover{transform:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Reem+Kufi:wght@500;600;700&amp;display=swap" rel="stylesheet">
+</helmet>
+<div data-theme="custom" style="{{shell}}">
+  <div style="{{stage}}">
+    <aside style="{{panel}}">
+      <img src="{{logoSrc}}" alt="مؤشرات" style="height:26px;width:auto;align-self:flex-start">
+      <h1 style="{{roleTitle}}">رحلة المشارك</h1>
+      <p style="{{roleDesc}}">ما يراه المشارك في رحلته: الخطوة التالية أولًا، والخطوات المقفلة ظاهرة مع سبب قفلها، ومراجعة المشرف بلا انتظار غامض. جرّب: متابعة ← أجب عن السؤالين ← أرسل، ثم اختر «أُعيد للتعديل».</p>
+      <span style="{{listLabel}}">الشاشات</span>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{screenList}}" as="x" hint-placeholder-count="8">
+          <button onClick="{{x.pick}}" aria-pressed="{{x.pressed}}" style="{{x.style}}"><span>{{x.label}}</span><span style="{{codeStyle}}">{{x.hint}}</span></button>
+        </sc-for>
+      </div>
+      <button onClick="{{toggleMode}}" aria-label="{{themeLabel}}" style="{{themeBtn}}">{{themeWord}}</button>
+    </aside>
+
+    <div style="{{phone}}">
+      <div style="{{statusBar}}"><span dir="ltr">09:42</span><span dir="ltr" style="display:flex;gap:5px;align-items:center"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"></rect><rect x="4.5" y="5" width="3" height="6" rx="1"></rect><rect x="9" y="2.5" width="3" height="8.5" rx="1"></rect><rect x="13.5" y="0" width="3" height="11" rx="1"></rect></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="currentColor" opacity="0.5"></rect><rect x="2" y="2" width="15" height="8" rx="1.8" fill="currentColor"></rect></svg></span></div>
+      <div style="{{screen}}">
+
+        <sc-if value="{{s_home}}" hint-placeholder-val="{{yes}}">
+          <div style="{{topRow}}">
+            <span style="{{avatar}}" aria-hidden="true">{{initials}}</span>
+            <div style="min-width:0;flex:1;display:flex;flex-direction:column">
+              <h2 style="{{h2big}}">رحلاتي</h2>
+              <span style="{{sub}}">{{who}}</span>
+            </div>
+          </div>
+          <sc-if value="{{hasActive}}" hint-placeholder-val="{{yes}}">
+            <span style="{{sectionCap}}">الحالية</span>
+            <section aria-labelledby="jm-active" style="{{cardPad}}">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span style="{{tileRoute}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.route}}"></path></svg></span>
+                <div style="min-width:0;flex:1;display:flex;flex-direction:column">
+                  <h3 id="jm-active" style="{{bold}};margin:0">تهيئة المفتشين الجدد</h3>
+                  <span style="{{muted}}">من فريق التفتيش · 7 خطوات</span>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <span style="{{sub}}">{{doneOf}}</span>
+                <div role="progressbar" aria-label="تقدّمك في الرحلة" aria-valuemin="0" aria-valuemax="7" aria-valuenow="{{doneN}}" aria-valuetext="{{doneOf}}" style="{{bar}}"><div style="{{barFill}}"></div></div>
+              </div>
+              <div style="{{nextBox}}">
+                <span style="{{nextCap}}">{{nextCapText}}</span>
+                <span style="{{bold}}">{{nextTitle}}</span>
+                <span style="{{muted}}">{{nextMeta}}</span>
+                <sc-if value="{{nextHasBadge}}" hint-placeholder-val="{{no}}">
+                  <span style="{{nextBadge}}"><span style="{{nextDot}}"></span>{{nextBadgeText}}</span>
+                </sc-if>
+              </div>
+              <button onClick="{{homeCta}}" style="{{btnP}}">{{homeCtaLabel}}</button>
+              <button onClick="{{goPath}}" style="{{linkBtn}};margin-top:-6px">كل الخطوات<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.next}}"></path></svg></button>
+            </section>
+          </sc-if>
+          <sc-if value="{{noActive}}" hint-placeholder-val="{{no}}">
+            <p style="{{emptyNote}}">لا رحلة مفتوحة الآن. حين تُضاف إلى رحلة جديدة يصلك إشعار.</p>
+          </sc-if>
+          <span style="{{sectionCap}}">المكتملة</span>
+          <ul style="{{stepList}}">
+            <sc-for list="{{finished}}" as="f" hint-placeholder-count="1">
+              <li style="{{f.style}}">
+                <span style="{{f.tile}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.check}}"></path></svg></span>
+                <div style="min-width:0;flex:1;display:flex;flex-direction:column">
+                  <span style="{{bold}}">{{f.title}}</span>
+                  <span style="{{muted}}">{{f.meta}}</span>
+                </div>
+                <sc-if value="{{f.canOpen}}" hint-placeholder-val="{{no}}">
+                  <button onClick="{{f.open}}" aria-label="عرض: تهيئة المفتشين الجدد" style="{{smallBtn}}">عرض</button>
+                </sc-if>
+              </li>
+            </sc-for>
+          </ul>
+        </sc-if>
+
+        <sc-if value="{{s_path}}" hint-placeholder-val="{{no}}">
+          <div style="{{backRow}}">
+            <button onClick="{{goHome}}" aria-label="رجوع" style="{{backBtn}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.prev}}"></path></svg></button>
+            <span style="{{backTitle}}">رحلاتي</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <h2 style="{{h2big}}">تهيئة المفتشين الجدد</h2>
+            <p style="{{toned}}">من فريق التفتيش · 7 خطوات</p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="{{sub}}">{{doneOf}}</span>
+            <div role="progressbar" aria-label="تقدّمك في الرحلة" aria-valuemin="0" aria-valuemax="7" aria-valuenow="{{doneN}}" aria-valuetext="{{doneOf}}" style="{{bar}}"><div style="{{barFill}}"></div></div>
+          </div>
+          <ol style="{{stepList}}">
+            <sc-for list="{{steps}}" as="x" hint-placeholder-count="7">
+              <li aria-current="{{x.ariaCurrent}}" style="{{x.style}}">
+                <span style="{{x.node}}" aria-hidden="true"><span style="{{x.inner}}">
+                  <sc-if value="{{x.isDone}}" hint-placeholder-val="{{yes}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{icon.check}}"></path></svg></sc-if>
+                  <sc-if value="{{x.showNum}}" hint-placeholder-val="{{no}}">{{x.n}}</sc-if>
+                </span></span>
+                <div style="min-width:0;flex:1;display:flex;flex-direction:column">
+                  <span style="{{x.titleStyle}}"><span style="{{srOnly}}">{{x.stateText}}</span>{{x.title}}</span>
+                  <span style="{{x.metaStyle}}">
+                    <sc-if value="{{x.isLocked}}" hint-placeholder-val="{{no}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:3px"><path d="{{lock}}"></path></svg></sc-if>
+                    <span>{{x.meta}}</span>
+                  </span>
+                </div>
+                <sc-if value="{{x.hasAct}}" hint-placeholder-val="{{no}}">
+                  <button onClick="{{x.act}}" aria-label="{{x.actLabel}}" style="{{x.actStyle}}">{{x.actText}}</button>
+                </sc-if>
+              </li>
+            </sc-for>
+          </ol>
+        </sc-if>
+
+        <sc-if value="{{s_message}}" hint-placeholder-val="{{no}}">
+          <div style="{{backRow}}">
+            <button onClick="{{goPath}}" aria-label="رجوع" style="{{backBtn}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.prev}}"></path></svg></button>
+            <span style="{{backTitle}}">الخطوة 1 من 7</span>
+          </div>
+          <span style="{{kindChip}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.message}}"></path></svg>رسالة</span>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <h2 style="{{h2big}}">أهلًا بك في فريق التفتيش</h2>
+            <span style="{{muted}}">{{msgFrom}}</span>
+          </div>
+          <div style="{{bodyCard}}">
+            <p style="{{toned}}">{{msgBody}}</p>
+          </div>
+          <div style="{{bottom}}">
+            <button onClick="{{goPath}}" style="{{btnP}}">فهمت، تابع</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{s_survey}}" hint-placeholder-val="{{no}}">
+          <div style="{{backRow}}">
+            <button onClick="{{goPath}}" aria-label="رجوع" style="{{backBtn}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.prev}}"></path></svg></button>
+            <span style="{{backTitle}}">الخطوة 3 من 7</span>
+          </div>
+          <sc-if value="{{isReturned}}" hint-placeholder-val="{{no}}">
+            <div role="note" style="{{callout}}">
+              <span style="{{calloutIcon}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.back}}"></path></svg></span>
+              <div style="min-width:0;display:flex;flex-direction:column;gap:2px">
+                <span style="{{bold}}">ملاحظة مشرف الفريق</span>
+                <span style="{{sub}}">{{supNote}}</span>
+              </div>
+            </div>
+          </sc-if>
+          <div style="display:flex;flex-direction:column;gap:2px">
+            <h2 style="{{h2big}}">تقييم الأسبوع الأول</h2>
+            <span style="{{muted}}">{{surveyMeta}}</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span id="jm-q1" style="{{legend}}">{{q1.q}}</span>
+            <div role="radiogroup" aria-labelledby="jm-q1" style="{{optGrid}}">
+              <sc-for list="{{q1.opts}}" as="o" hint-placeholder-count="4">
+                <button role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <span id="jm-q2" style="{{legend}}">{{q2.q}}</span>
+            <div role="radiogroup" aria-labelledby="jm-q2" style="{{optGrid}}">
+              <sc-for list="{{q2.opts}}" as="o" hint-placeholder-count="4">
+                <button role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" style="{{o.style}}">{{o.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <label for="jm-q3" style="{{fieldLabel}}"><span>{{q3}}</span><span style="{{optional}}">اختياري</span></label>
+            <textarea id="jm-q3" value="{{a3}}" onChange="{{setA3}}" style="{{area}}"></textarea>
+          </div>
+          <div style="{{bottom}}">
+            <button onClick="{{submit}}" disabled="{{cantSend}}" aria-describedby="jm-send-hint" style="{{sendStyle}}">{{sendLabel}}</button>
+            <sc-if value="{{cantSend}}" hint-placeholder-val="{{yes}}">
+              <p id="jm-send-hint" style="{{hintP}}">أجب عن السؤالين الأولين لتتمكّن من الإرسال.</p>
+            </sc-if>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{s_gate}}" hint-placeholder-val="{{no}}">
+          <div style="{{backRow}}">
+            <button onClick="{{goHome}}" aria-label="رجوع" style="{{backBtn}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.prev}}"></path></svg></button>
+            <span style="{{backTitle}}">الخطوة 4 من 7</span>
+          </div>
+          <div style="{{hero}}">
+            <span style="{{heroInfo}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.gate}}"></path></svg></span>
+            <h2 style="{{h2big}}">بانتظار مراجعة المشرف</h2>
+            <p style="{{toned}}">{{gateText}}</p>
+          </div>
+          <div style="{{card}}">
+            <div style="{{rowLine}}">
+              <span style="{{okTile}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.check}}"></path></svg></span>
+              <div style="min-width:0;display:flex;flex-direction:column">
+                <span style="{{bold}}">إن اعتمده</span>
+                <span style="{{sub}}">تبدأ «أسبوعان في الميدان» من تلقاء نفسها.</span>
+              </div>
+            </div>
+            <div style="{{rowPlain}}">
+              <span style="{{warnTile}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.back}}"></path></svg></span>
+              <div style="min-width:0;display:flex;flex-direction:column">
+                <span style="{{bold}}">إن طلب تعديلًا</span>
+                <span style="{{sub}}">يعود إليك مع ملاحظته، وتبقى إجاباتك محفوظة.</span>
+              </div>
+            </div>
+          </div>
+          <button onClick="{{toggleAns}}" aria-expanded="{{ansExpanded}}" style="{{linkBtn}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.eye}}"></path></svg>{{ansBtnLabel}}</button>
+          <sc-if value="{{showAns}}" hint-placeholder-val="{{no}}">
+            <dl style="{{ansList}}">
+              <sc-for list="{{answers}}" as="a" hint-placeholder-count="3">
+                <div style="{{a.style}}"><dt style="{{dt}}">{{a.q}}</dt><dd style="{{dd}}">{{a.a}}</dd></div>
+              </sc-for>
+            </dl>
+          </sc-if>
+          <div style="{{bottom}}">
+            <button onClick="{{goHome}}" style="{{btnO}}">العودة إلى رحلاتي</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{s_returned}}" hint-placeholder-val="{{no}}">
+          <div style="{{backRow}}">
+            <button onClick="{{goHome}}" aria-label="رجوع" style="{{backBtn}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.prev}}"></path></svg></button>
+            <span style="{{backTitle}}">الخطوة 3 من 7</span>
+          </div>
+          <div style="{{hero}}">
+            <span style="{{heroWarn}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.back}}"></path></svg></span>
+            <h2 style="{{h2big}}">أُعيد تسليمك للتعديل</h2>
+            <p style="{{toned}}">{{retText}}</p>
+          </div>
+          <figure style="{{noteBox}}">
+            <figcaption style="{{muted}}">ملاحظة مشرف الفريق · اليوم</figcaption>
+            <blockquote style="{{quote}}">{{supNote}}</blockquote>
+          </figure>
+          <p style="{{toned}}">{{retKeep}}</p>
+          <div style="{{bottom}}">
+            <button onClick="{{goEdit}}" style="{{btnP}}">عدّل التسليم</button>
+            <button onClick="{{goHome}}" style="{{btnO}}">لاحقًا</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{s_wait}}" hint-placeholder-val="{{no}}">
+          <div style="{{backRow}}">
+            <button onClick="{{goHome}}" aria-label="رجوع" style="{{backBtn}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.prev}}"></path></svg></button>
+            <span style="{{backTitle}}">الخطوة 5 من 7</span>
+          </div>
+          <div style="{{hero}}">
+            <span style="{{heroWait}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.wait}}"></path></svg></span>
+            <h2 style="{{h2big}}">أسبوعان في الميدان</h2>
+            <p style="{{toned}}">{{waitText}}</p>
+          </div>
+          <div style="{{dateCard}}">
+            <span style="{{muted}}">تُفتح الخطوة 6 في</span>
+            <span style="{{bigDate}}">{{waitDate}}</span>
+            <span style="{{sub}}">«تقييم نهاية الشهر الأول»، ويصلك إشعار يومها.</span>
+          </div>
+          <div style="{{bottom}}">
+            <button onClick="{{goPath}}" style="{{btnO}}">كل الخطوات</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{s_done}}" hint-placeholder-val="{{no}}">
+          <div style="{{backRow}}">
+            <button onClick="{{goHome}}" aria-label="رجوع" style="{{backBtn}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.prev}}"></path></svg></button>
+            <span style="{{backTitle}}">الخطوة 7 من 7</span>
+          </div>
+          <div style="{{hero}}">
+            <span style="{{heroDone}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.flag}}"></path></svg></span>
+            <h2 style="{{h2big}}">أكملت التهيئة</h2>
+            <p style="{{toned}}">{{doneText}}</p>
+          </div>
+          <ul aria-label="خطوات الرحلة" style="{{doneList}}">
+            <sc-for list="{{doneSteps}}" as="d" hint-placeholder-count="7">
+              <li style="{{d.style}}"><span style="{{checkMini}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{icon.check}}"></path></svg></span><span style="{{sub}}">{{d.title}}</span></li>
+            </sc-for>
+          </ul>
+          <div style="{{bottom}}">
+            <button onClick="{{goHome}}" style="{{btnP}}">العودة إلى رحلاتي</button>
+          </div>
+        </sc-if>
+
+      </div>
+    </div>
+
+    <aside style="{{notesBox}}">
+      <sc-for list="{{notes}}" as="n" hint-placeholder-count="4">
+        <div style="{{noteCard}}"><span style="{{noteH}}">{{n.h}}</span><span style="{{noteB}}">{{n.b}}</span></div>
+      </sc-for>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["light","dark"],"default":"light","section":"المظهر"},"$preview":{"width":1280,"height":1000}}'>
+const LOGO_BLACK = 'assets/4e623b9718c7a74868b4879d43d1a7f8.svg';
+const LOGO_WHITE = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+const LIGHT = {
+  canvas: '#f4efe5', bg: '#fffdf8', bgMuted: '#f8f4ec', bgElevated: '#f0eadf', bgAccented: '#e6ddcc',
+  border: '#e6ddcc', borderMuted: '#f0eadf', borderAccented: '#d6cab4',
+  text: '#35324b', textHi: '#1b1931', textToned: '#4a4660', textMuted: '#5a556b',
+  primary: '#4f46e5', primaryFill: '#4f46e5', primarySoft: 'rgba(79,70,229,0.10)',
+  primaryTint: 'rgba(79,70,229,0.05)', primaryRing: 'rgba(79,70,229,0.25)', neutralSoft: '#f0eadf',
+  success: '#065f46', successSoft: 'rgba(6,95,70,0.10)',
+  info: '#1d4ed8', infoSoft: 'rgba(29,78,216,0.10)',
+  warning: '#92400e', warningSoft: 'rgba(146,64,14,0.10)', warningRing: 'rgba(146,64,14,0.25)',
+  error: '#a52421', errorSoft: 'rgba(165,36,33,0.10)', errorRing: 'rgba(165,36,33,0.30)',
+  s1: '#4f46e5', s2: '#0697ab', s3: '#d97706', s4: '#7c3aed',
+  grid: '#f0eadf', axis: '#d6cab4',
+  scrim: 'rgba(27,25,49,0.45)',
+  shadowCard: '0 1px 2px rgba(27,25,49,0.05), 0 14px 30px -20px rgba(27,25,49,0.28)',
+  shadowPop: '0 12px 32px -8px rgba(27,25,49,0.22), 0 2px 8px -2px rgba(27,25,49,0.10)'
+};
+const DARK = {
+  canvas: '#0d0c1b', bg: '#16142a', bgMuted: '#1a1830', bgElevated: '#211f3b', bgAccented: '#312e52',
+  border: '#2a2746', borderMuted: '#1d1b34', borderAccented: '#3d3a62',
+  text: '#e3ded1', textHi: '#f7f3ea', textToned: '#ccc6b8', textMuted: '#a8a2b7',
+  primary: '#818cf8', primaryFill: '#4f46e5', primarySoft: 'rgba(129,140,248,0.14)',
+  primaryTint: 'rgba(129,140,248,0.07)', primaryRing: 'rgba(129,140,248,0.30)', neutralSoft: '#211f3b',
+  success: '#34d399', successSoft: 'rgba(52,211,153,0.14)',
+  info: '#60a5fa', infoSoft: 'rgba(96,165,250,0.14)',
+  warning: '#fbbf24', warningSoft: 'rgba(251,191,36,0.14)', warningRing: 'rgba(251,191,36,0.30)',
+  error: '#ff8b7e', errorSoft: 'rgba(255,139,126,0.14)', errorRing: 'rgba(255,139,126,0.30)',
+  s1: '#6366f1', s2: '#0697ab', s3: '#d97706', s4: '#a78bfa',
+  grid: '#1d1b34', axis: '#3d3a62',
+  scrim: 'rgba(0,0,0,0.60)',
+  shadowCard: '0 18px 36px -22px rgba(0,0,0,0.75)',
+  shadowPop: '0 12px 32px -8px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.05)'
+};
+function tokenVars(t) {
+  return Object.keys(t)
+    .map((k) => '--' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()) + ':' + t[k])
+    .join(';');
+}
+const LANG = 'ar';
+const __FRAME_THEME = 'custom';
+const ON_PRIMARY = '#fffdf8';
+const BOARD_H = 1000;
+/* ---- screen kit: the controls, badges and card anatomy these screens share ---- */
+const ICON = {
+  plus: 'M12 5v14M5 12h14',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14ZM20 20l-3.5-3.5',
+  more: 'M5 12h.01M12 12h.01M19 12h.01',
+  close: 'M6 6l12 12M18 6 6 18',
+  stages: 'M10 6h10M10 12h10M10 18h10M4 5h1.5v4M4 9h3M4.5 15.5a1.5 1.5 0 1 1 2 1.4L4 19h3',
+  up: 'M12 19V5M5 12l7-7 7 7',
+  down: 'M12 5v14M19 12l-7 7-7-7',
+  trash: 'M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-12M9 7V4h6v3',
+  open: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
+  edit: 'M4 20h4L19 9l-4-4L4 16v4ZM13.5 6.5l4 4',
+  check: 'M5 12.5 10 17 19 7',
+  survey: 'M9 3h6v3H9zM6 5h2v2h8V5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z',
+  message: 'M4 5h16v11H9l-5 4V5ZM8 9h8M8 12.5h5',
+  gate: 'M12 3 4 6v6c0 4.4 3.4 7.6 8 9 4.6-1.4 8-4.6 8-9V6l-8-3ZM9 12l2 2 4-4',
+  wait: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2',
+  users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',
+  user: 'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z',
+  team: 'M3 21V8l9-5 9 5v13M9 21v-6h6v6M3 21h18',
+  role: 'M4 7h16v13H4zM9 7V4h6v3M4 12h16',
+  link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+  copy: 'M8 8h12v12H8zM16 8V4H4v12h4',
+  eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
+  calendar: 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
+  bell: 'M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0',
+  alert: 'M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z',
+  info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 16v-4M12 8h.01',
+  back: LANG === 'ar' ? 'M15 14 20 9l-5-5M20 9H9a5 5 0 0 0 0 10h3' : 'M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3',
+  send: 'M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z',
+  pause: 'M8 5v14M16 5v14',
+  play: 'M7 4v16l13-8L7 4Z',
+  flag: 'M5 21V4h11l-1.5 4L16 12H5',
+  layers: 'M12 3 3 7.5 12 12l9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5',
+  route: 'M6 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
+  gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19.4 15a1.7 1.7 0 0 0 .34 1.87 2 2 0 1 1-2.83 2.83 1.7 1.7 0 0 0-2.87 1.22V21a2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.87-1.22 2 2 0 1 1-2.83-2.83A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.22-2.87 2 2 0 1 1 2.83-2.83A1.7 1.7 0 0 0 10 3a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.87 1.22 2 2 0 1 1 2.83 2.83A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z',
+  next: LANG === 'ar' ? 'M15 18l-6-6 6-6' : 'M9 18l6-6-6-6',
+  prev: LANG === 'ar' ? 'M9 18l6-6-6-6' : 'M15 18l-6-6 6-6'
+};
+const STEP_KIND = {
+  survey: { icon: ICON.survey, tone: 's1' },
+  message: { icon: ICON.message, tone: 's2' },
+  gate: { icon: ICON.gate, tone: 's3' },
+  wait: { icon: ICON.wait, tone: 's4' }
+};
+function __kit(t) {
+  const custom = __FRAME_THEME === 'custom';
+  const font = "font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif;";
+  const soft = (c, a) => 'color-mix(in srgb, ' + c + ' ' + a + '%, transparent)';
+  const INK = t === DARK ? { s1: '#a5b4fc', s2: '#5fd4e4', s3: '#fbbf24', s4: '#c4b5fd' } : { s1: '#4338ca', s2: '#0e7490', s3: '#b45309', s4: '#6d28d9' };
+  const tone = (k) => k === 'success' ? [t.success, t.successSoft] : k === 'warning' ? [t.warning, t.warningSoft]
+    : k === 'error' ? [t.error, t.errorSoft] : k === 'info' ? [t.info, t.infoSoft] : k === 'primary' ? [t.primary, t.primarySoft]
+    : k === 's1' || k === 's2' || k === 's3' || k === 's4' ? [INK[k], soft(t[k], 14)] : [t.textToned, t.neutralSoft];
+  const btn = 'display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding-inline:16px;border-radius:10px;font-size:14px;line-height:20px;font-weight:500;cursor:pointer;flex:none;text-decoration:none;box-sizing:border-box;white-space:nowrap;' + font;
+  const card = 'background:' + t.bg + ';border:1px solid ' + t.border + ';border-radius:12px;box-shadow:' + t.shadowCard + ';';
+  const dotShape = custom ? 'transform:rotate(45deg);border-radius:1px;' : 'border-radius:50%;';
+  const s = {
+    h1: 'margin:0;font-size:28px;line-height:36px;font-weight:600;color:' + t.textHi + ';overflow-wrap:anywhere;',
+    h2: 'margin:0;font-size:16px;line-height:24px;font-weight:600;color:' + t.textHi + ';',
+    h3: 'margin:0;font-size:14.5px;line-height:22px;font-weight:600;color:' + t.textHi + ';',
+    lede: 'margin:4px 0 0;font-size:14px;line-height:22px;color:' + t.textToned + ';max-width:720px;',
+    meta: 'font-size:12.5px;line-height:18px;color:' + t.textMuted + ';',
+    metaP: 'margin:2px 0 0;font-size:13px;line-height:20px;color:' + t.textMuted + ';',
+    body: 'font-size:14px;line-height:22px;color:' + t.text + ';',
+    strong: 'font-size:14px;line-height:20px;font-weight:600;color:' + t.textHi + ';',
+    num: 'font-variant-numeric:tabular-nums;',
+    key: 'font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:18px;color:' + t.textMuted + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;max-width:100%;',
+    clamp2: 'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;',
+    ellipsis: 'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;',
+    pageHead: 'display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;',
+    headText: 'flex:1 1 420px;min-width:0;display:flex;flex-direction:column;',
+    actions: 'display:flex;align-items:center;gap:8px;flex-wrap:wrap;',
+    primary: btn + 'border:none;background:' + t.primaryFill + ';color:' + ON_PRIMARY + ';',
+    primaryOff: btn + 'border:none;background:' + t.bgAccented + ';color:' + t.textMuted + ';cursor:not-allowed;',
+    secondary: btn + 'border:1px solid ' + t.borderAccented + ';background:' + t.bg + ';color:' + t.textHi + ';',
+    ghost: btn + 'border:none;background:transparent;color:' + t.textToned + ';',
+    danger: btn + 'border:none;background:#b42318;color:#ffffff;',
+    dangerGhost: btn + 'border:none;background:transparent;color:' + t.error + ';padding-inline:12px;',
+    linkBtn: 'display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:none;background:transparent;color:' + t.primary + ';font-size:13.5px;line-height:20px;font-weight:600;cursor:pointer;text-decoration:none;white-space:nowrap;' + font,
+    iconBtn: 'width:44px;height:44px;border-radius:10px;border:none;background:transparent;color:' + t.textToned + ';cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0;',
+    iconBtnOff: 'width:44px;height:44px;border-radius:10px;border:none;background:transparent;color:' + t.textMuted + ';opacity:0.45;cursor:not-allowed;display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0;',
+    field: 'height:44px;box-sizing:border-box;padding-inline:12px;border-radius:10px;border:1px solid ' + t.borderAccented + ';background:' + t.bg + ';color:' + t.textHi + ';font-size:14px;line-height:20px;min-width:0;width:100%;' + font,
+    area: 'box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid ' + t.borderAccented + ';background:' + t.bg + ';color:' + t.textHi + ';font-size:14px;line-height:22px;min-width:0;width:100%;min-height:96px;resize:vertical;' + font,
+    fieldLabel: 'display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:20px;font-weight:600;color:' + t.textHi + ';min-width:0;',
+    hint: 'font-size:12.5px;line-height:19px;font-weight:400;color:' + t.textMuted + ';',
+    searchWrap: 'position:relative;display:flex;align-items:center;flex:1 1 260px;min-width:0;max-width:420px;',
+    searchIcon: 'position:absolute;inset-inline-start:12px;top:50%;margin-top:-8px;color:' + t.textMuted + ';pointer-events:none;',
+    search: 'height:44px;box-sizing:border-box;padding-inline:38px 12px;border-radius:10px;border:1px solid ' + t.borderAccented + ';background:' + t.bg + ';color:' + t.textHi + ';font-size:14px;line-height:20px;min-width:0;width:100%;' + font,
+    check: 'width:18px;height:18px;margin:0;flex:none;accent-color:' + t.primaryFill + ';cursor:pointer;',
+    card: card,
+    cardFlush: card + 'overflow:hidden;',
+    cardHead: 'display:flex;align-items:flex-start;gap:12px;padding:16px 18px;',
+    cardBody: 'padding:4px 18px 16px;display:flex;flex-direction:column;gap:14px;',
+    cardFoot: 'display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:4px 18px;min-height:52px;box-sizing:border-box;background:' + t.bgMuted + ';border-top:1px solid ' + t.border + ';',
+    divider: 'border-top:1px solid ' + t.borderMuted + ';',
+    tile: (k) => 'width:32px;height:32px;border-radius:' + (custom ? 10 : 9) + 'px;flex:none;display:inline-flex;align-items:center;justify-content:center;background:' + tone(k)[1] + ';color:' + tone(k)[0] + ';',
+    badge: (k) => 'display:inline-flex;align-items:center;gap:6px;height:24px;padding-inline:9px;border-radius:999px;font-size:12px;line-height:16px;font-weight:500;white-space:nowrap;flex:none;background:' + tone(k)[1] + ';color:' + tone(k)[0] + ';',
+    dot: (k) => 'display:inline-block;flex:none;width:6px;height:6px;background:' + tone(k)[0] + ';' + dotShape,
+    node: (k, size) => 'display:inline-flex;align-items:center;justify-content:center;flex:none;width:' + size + 'px;height:' + size + 'px;background:' + tone(k)[0] + ';color:' + t.bg + ';' + dotShape,
+    chip: (on) => 'display:inline-flex;align-items:center;gap:6px;height:36px;padding-inline:12px;border-radius:999px;cursor:pointer;font-size:13px;line-height:18px;flex:none;white-space:nowrap;' + font + 'border:1px solid ' +
+      (on ? t.primary + ';background:' + t.primarySoft + ';color:' + t.primary + ';font-weight:600;' : t.border + ';background:' + t.bg + ';color:' + t.text + ';'),
+    chipCount: (on) => 'font-size:12px;font-variant-numeric:tabular-nums;color:' + (on ? t.primary : t.textMuted) + ';',
+    tab: (on) => 'position:relative;display:inline-flex;align-items:center;gap:8px;height:44px;padding-inline:4px;margin-inline-end:20px;border:none;background:transparent;cursor:pointer;font-size:14px;line-height:20px;white-space:nowrap;' + font +
+      (on ? 'color:' + t.textHi + ';font-weight:600;box-shadow:inset 0 -2px 0 ' + t.primary + ';' : 'color:' + t.textToned + ';font-weight:500;'),
+    tabCount: (on) => 'display:inline-flex;align-items:center;height:20px;padding-inline:7px;border-radius:999px;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;background:' + (on ? t.primarySoft : t.neutralSoft) + ';color:' + (on ? t.primary : t.textToned) + ';',
+    tabBar: 'display:flex;align-items:flex-end;flex-wrap:wrap;border-bottom:1px solid ' + t.border + ';',
+    track: 'display:block;height:6px;border-radius:999px;overflow:hidden;background:' + t.bgAccented + ';',
+    fill: (pct, k) => 'display:block;height:100%;border-radius:999px;width:' + Math.max(0, Math.min(100, pct)) + '%;background:' + (k ? tone(k)[0] : t.primary) + ';',
+    menu: 'position:absolute;top:calc(100% + 4px);inset-inline-end:0;z-index:30;min-width:232px;padding:6px;border-radius:12px;border:1px solid ' + t.border + ';background:' + t.bg + ';box-shadow:' + t.shadowPop + ';display:flex;flex-direction:column;',
+    menuItem: 'display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding-inline:10px;border:none;border-radius:8px;background:transparent;color:' + t.text + ';font-size:13.5px;line-height:20px;text-decoration:none;cursor:pointer;text-align:start;box-sizing:border-box;' + font,
+    menuDanger: 'display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding-inline:10px;border:none;border-radius:8px;background:transparent;color:' + t.error + ';font-size:13.5px;line-height:20px;cursor:pointer;text-align:start;box-sizing:border-box;' + font,
+    menuLabel: 'padding:8px 10px 4px;font-size:11.5px;line-height:16px;font-weight:600;color:' + t.textMuted + ';',
+    menuSep: 'display:block;height:1px;margin:4px 6px;background:' + t.borderMuted + ';',
+    scrim: 'position:fixed;inset:0;z-index:50;background:' + t.scrim + ';',
+    dlgWrap: 'position:fixed;inset:0;z-index:51;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;pointer-events:none;',
+    dlg: (w) => 'pointer-events:auto;width:min(' + w + 'px,100%);max-height:calc(100vh - 48px);display:flex;flex-direction:column;background:' + t.bg + ';color:' + t.text + ';border:1px solid ' + t.border + ';border-radius:16px;box-shadow:' + t.shadowPop + ';overflow:hidden;' + font,
+    dlgHead: 'display:flex;align-items:flex-start;gap:12px;padding:18px 20px 14px;border-bottom:1px solid ' + t.border + ';flex:none;',
+    dlgBody: 'flex:1;min-height:0;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:14px;',
+    dlgSplit: 'flex:1;min-height:0;display:flex;',
+    dlgFoot: 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid ' + t.border + ';background:' + t.bgMuted + ';flex:none;',
+    footNote: 'flex:1 1 240px;min-width:0;font-size:12.5px;line-height:19px;color:' + t.textMuted + ';',
+    rail: 'flex:0 0 220px;display:flex;flex-direction:column;gap:4px;padding:14px 12px;box-sizing:border-box;border-inline-end:1px solid ' + t.border + ';background:' + t.bgMuted + ';overflow:auto;',
+    railLabel: 'padding:2px 8px 6px;font-size:11.5px;line-height:16px;font-weight:600;color:' + t.textMuted + ';',
+    pane: 'flex:1;min-width:0;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px;',
+    note: 'display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:19px;color:' + t.textMuted + ';margin:0;',
+    callout: (k) => 'display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:10px;border:1px solid ' + tone(k)[1] + ';background:' + soft(tone(k)[0], 7) + ';color:' + t.text + ';font-size:13px;line-height:20px;',
+    calloutIcon: (k) => 'flex:none;margin-top:1px;color:' + tone(k)[0] + ';',
+    option: (on) => 'display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:10px;cursor:pointer;box-sizing:border-box;border:1px solid ' + (on ? t.primary + ';background:' + t.primaryTint + ';' : t.border + ';background:' + t.bg + ';'),
+    optionOff: 'display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:10px;cursor:not-allowed;box-sizing:border-box;border:1px solid ' + t.borderMuted + ';background:' + t.bgMuted + ';opacity:0.7;',
+    switchTrack: (on) => 'position:relative;display:inline-flex;align-items:center;flex:none;width:40px;height:24px;border-radius:999px;border:none;padding:0;cursor:pointer;background:' + (on ? t.primaryFill : t.borderAccented) + ';',
+    switchKnob: (on) => 'position:absolute;top:3px;width:18px;height:18px;border-radius:50%;background:#ffffff;box-shadow:0 1px 2px rgba(0,0,0,0.25);transition:inset-inline-start .15s ease;inset-inline-start:' + (on ? '19px' : '3px') + ';',
+    toastWrap: 'position:fixed;inset-inline:0;bottom:24px;z-index:70;display:flex;justify-content:center;pointer-events:none;padding-inline:16px;',
+    toast: 'pointer-events:auto;display:flex;align-items:center;gap:10px;max-width:560px;padding:12px 16px;border-radius:12px;background:' + t.textHi + ';color:' + t.bg + ';font-size:13.5px;line-height:20px;box-shadow:' + t.shadowPop + ';',
+    toastIcon: 'flex:none;color:' + (custom ? '#5eead4' : '#86efac') + ';',
+    statGrid: 'display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;',
+    stat: card + 'padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0;',
+    statLabel: 'display:flex;align-items:center;gap:8px;font-size:13px;line-height:20px;color:' + t.textToned + ';',
+    statValue: 'font-size:24px;line-height:32px;font-weight:600;color:' + t.textHi + ';font-variant-numeric:tabular-nums;',
+    avatar: 'width:32px;height:32px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;background:' + t.primarySoft + ';color:' + t.primary + ';',
+    thead: 'font-size:12px;line-height:18px;font-weight:600;color:' + t.textMuted + ';background:' + t.bgMuted + ';border-bottom:1px solid ' + t.border + ';',
+    empty: 'display:flex;flex-direction:column;align-items:center;gap:8px;padding:40px 20px;text-align:center;',
+    emptyIcon: 'width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:' + t.neutralSoft + ';color:' + t.textToned + ';',
+    nextBar: card + 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;',
+    numTile: 'width:28px;height:28px;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:' + t.textToned + ';background:' + t.bgElevated + ';' + (custom ? 'border-radius:8px;' : 'border-radius:50%;')
+  };
+  return { s, tone, font, custom, card, btn, soft };
+}
+function __fmtDate(d, opts) {
+  const loc = (LANG === 'ar' ? 'ar-SA' : 'en-US') + '-u-ca-' + (__FRAME_THEME === 'custom' ? 'islamic-umalqura' : 'gregory') + '-nu-latn';
+  try { return new Intl.DateTimeFormat(loc, opts || { day: 'numeric', month: 'long' }).format(d); } catch (e) { return d.toDateString(); }
+}
+function __menuCloser(self, key) {
+  return (e) => {
+    const path = e && e.composedPath ? e.composedPath() : [];
+    if (!self.state[key] || path.some((n) => n && n.hasAttribute && n.hasAttribute('data-menu'))) return;
+    self.setState({ [key]: null });
+  };
+}
+function __toast(self, text) {
+  if (self.__toastTimer) clearTimeout(self.__toastTimer);
+  self.setState({ toast: text });
+  self.__toastTimer = setTimeout(() => self.setState({ toast: '' }), 4200);
+}
+
+/* ---- JourneyMobile: the participant's side of a journey, on the phone ---- */
+const STEPS = [
+  { kind: 'message', title: 'أهلًا بك في فريق التفتيش' },
+  { kind: 'survey', title: 'بياناتك الأساسية' },
+  { kind: 'survey', title: 'تقييم الأسبوع الأول' },
+  { kind: 'gate', title: 'مراجعة المشرف' },
+  { kind: 'wait', title: 'أسبوعان في الميدان' },
+  { kind: 'survey', title: 'تقييم نهاية الشهر الأول' },
+  { kind: 'message', title: 'أكملت التهيئة' }
+];
+const KIND_NAME = { message: 'رسالة', survey: 'استبيان', gate: 'مراجعة', wait: 'انتظار' };
+const DONE_WORD = { message: 'قُرئت', survey: 'سُلّم', gate: 'اعتُمد', wait: 'انتهى' };
+const LOCK_WHY = [
+  '', '', '',
+  'تبدأ بعد تسليم الخطوة 3',
+  'تبدأ بعد الاعتماد وتستمر 14 يومًا',
+  'تُفتح بعد أسبوعين في الميدان',
+  'تُفتح بعد الخطوة 6'
+];
+const JOURNEY = 'تهيئة المفتشين الجدد';
+const ME = { name: 'جود السبيعي', team: 'دفعة نوفمبر 2026', initials: 'جس' };
+const QS = [
+  { q: 'كيف تقيّم أسبوعك الأول؟', opts: ['ممتاز', 'جيد جدًا', 'جيد', 'صعب'] },
+  { q: 'هل أكملت جولتين ميدانيتين على الأقل؟', opts: ['نعم، جولتان', 'نعم، ثلاث جولات', 'نعم، أربع أو أكثر', 'ليس بعد'] }
+];
+const Q3 = 'ما الذي تحتاج إلى دعم فيه؟';
+const PREV = { a1: 2, a2: 0, a3: 'أحتاج إلى مرافقة في بعض الزيارات.' };
+const SUP_NOTE = 'حدّد الزيارات التي تحتاج فيها إلى مرافقة، لنرتّبها هذا الأسبوع.';
+const SCREENS = [
+  { id: 'home', label: 'رحلاتي', hint: '' },
+  { id: 'path', label: 'الرحلة وخطواتها', hint: '7 خطوات' },
+  { id: 'message', label: 'رسالة الترحيب', hint: 'الخطوة 1' },
+  { id: 'survey', label: 'الاستبيان', hint: 'الخطوة 3', phase: 'now' },
+  { id: 'gate', label: 'بانتظار المراجعة', hint: 'الخطوة 4', phase: 'review' },
+  { id: 'returned', label: 'أُعيد للتعديل', hint: 'الخطوة 3', phase: 'returned' },
+  { id: 'wait', label: 'الانتظار حتى موعد', hint: 'الخطوة 5', phase: 'wait' },
+  { id: 'done', label: 'اكتملت الرحلة', hint: 'الخطوة 7', phase: 'done' }
+];
+const CUR = { now: 2, returned: 2, review: 3, wait: 4, done: 7 };
+const LOCK = 'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4';
+const TODAY = new Date();
+const dayOff = (n) => new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate() + n);
+const D = (n) => __fmtDate(dayOff(n));
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: null, scr: 'home', phase: 'now', a1: null, a2: null, a3: '', showAns: false };
+  }
+  go(scr) {
+    this.setState({ scr: scr, showAns: false });
+  }
+  pick(x) {
+    const st = this.state;
+    const patch = { scr: x.id, showAns: false };
+    if (x.phase) patch.phase = x.phase;
+    if (x.phase === 'now') Object.assign(patch, { a1: null, a2: null, a3: '' });
+    if (x.phase && x.phase !== 'now' && st.a1 === null) Object.assign(patch, PREV);
+    this.setState(patch);
+  }
+  edit() {
+    const st = this.state;
+    this.setState(Object.assign({ scr: 'survey', phase: 'returned', showAns: false }, st.a1 === null ? PREV : {}));
+  }
+  submit() {
+    const st = this.state;
+    if (st.a1 === null || st.a2 === null) return;
+    this.setState({ phase: 'review', scr: 'gate', showAns: false });
+  }
+  renderVals() {
+    return __idcLayer(this.__baseVals(), this);
+  }
+  __baseVals() {
+    const mode = this.state.mode ?? this.props.mode ?? 'light';
+    const t = mode === 'dark' ? DARK : LIGHT;
+    const K = __kit(t);
+    const s = K.s;
+    const st = this.state;
+    const ar = LANG === 'ar';
+    const font = K.font;
+    const phase = CUR[st.phase] !== undefined ? st.phase : 'now';
+    const cur = CUR[phase];
+    const doneN = phase === 'done' ? 7 : phase === 'wait' ? 4 : phase === 'review' ? 3 : 2;
+    const scr = SCREENS.some((x) => x.id === st.scr) ? st.scr : 'home';
+    const card = 'background:' + t.bg + ';border:1px solid ' + t.border + ';border-radius:14px;box-shadow:' + t.shadowCard + ';';
+    const btn = 'display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding-inline:14px;border-radius:12px;font-size:14px;line-height:20px;font-weight:600;cursor:pointer;box-sizing:border-box;text-align:center;' + font;
+    const btnP = btn + 'width:100%;border:none;background:' + t.primaryFill + ';color:' + ON_PRIMARY + ';';
+    const btnO = btn + 'width:100%;border:1.5px solid ' + t.primary + ';background:' + t.bg + ';color:' + t.primary + ';';
+    const btnOff = btn + 'width:100%;border:none;background:' + t.bgAccented + ';color:' + t.textMuted + ';cursor:not-allowed;';
+    const shape = K.custom ? 'border-radius:6px;transform:rotate(45deg);' : 'border-radius:50%;';
+    const inner = K.custom ? 'display:inline-flex;transform:rotate(-45deg);' : 'display:inline-flex;';
+    const nodeSize = K.custom ? 24 : 28;
+    const node = (bg, fg) => 'width:' + nodeSize + 'px;height:' + nodeSize + 'px;flex:none;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;background:' + bg + ';color:' + fg + ';' + shape + (K.custom ? 'margin:2px;' : '');
+    const heroTile = (k) => 'width:52px;height:52px;border-radius:' + (K.custom ? 16 : 14) + 'px;display:inline-flex;align-items:center;justify-content:center;flex:none;background:' + K.tone(k)[1] + ';color:' + K.tone(k)[0] + ';';
+    const miniTile = (k) => 'width:30px;height:30px;border-radius:' + (K.custom ? 10 : 9) + 'px;display:inline-flex;align-items:center;justify-content:center;flex:none;background:' + K.tone(k)[1] + ';color:' + K.tone(k)[0] + ';';
+    const pctW = Math.round((doneN / 7) * 100);
+    const doneOf = ar ? 'أنجزت ' + doneN + ' من 7' : doneN + ' of 7 done';
+
+    const stepMeta = (i, x) => {
+      if (i < cur) {
+        let when = '';
+        if (i === 0) when = ' ' + D(-6);
+        else if (i === 1) when = ' ' + D(-4);
+        else if (i === 2 && phase === 'review') when = ar ? ' اليوم' : ' today';
+        return KIND_NAME[x.kind] + ' · ' + DONE_WORD[x.kind] + when;
+      }
+      if (i === cur) {
+        if (phase === 'now') return KIND_NAME[x.kind] + (ar ? ' · الموعد ' : ' · due ') + D(3);
+        if (phase === 'returned') return (ar ? 'أُعيد للتعديل · الموعد ' : 'Sent back · due ') + D(3);
+        if (phase === 'review') return ar ? 'يراجع مشرف الفريق تسليمك' : 'Your team supervisor is reviewing it';
+        if (phase === 'wait') return (ar ? 'تُفتح الخطوة 6 في ' : 'Step 6 opens ') + D(16);
+      }
+      return KIND_NAME[x.kind] + ' · ' + LOCK_WHY[i];
+    };
+    const stepAct = (i) => {
+      if (i === 0 && i < cur) return { text: 'اقرأ', label: (ar ? 'اقرأ: ' : 'Read: ') + STEPS[0].title, fn: () => this.go('message'), primary: false };
+      if (i !== cur) return null;
+      if (phase === 'now') return { text: 'ابدأ', label: (ar ? 'ابدأ: ' : 'Start: ') + STEPS[2].title, fn: () => this.go('survey'), primary: true };
+      if (phase === 'returned') return { text: 'عدّل', label: (ar ? 'عدّل: ' : 'Edit: ') + STEPS[2].title, fn: () => this.edit(), primary: true };
+      if (phase === 'review') return { text: 'الحالة', label: (ar ? 'حالة: ' : 'Status: ') + STEPS[3].title, fn: () => this.go('gate'), primary: false };
+      if (phase === 'wait') return { text: 'الحالة', label: (ar ? 'حالة: ' : 'Status: ') + STEPS[4].title, fn: () => this.go('wait'), primary: false };
+      return null;
+    };
+    const steps = STEPS.map((x, i) => {
+      const isDone = i < cur;
+      const isCur = i === cur;
+      const act = stepAct(i);
+      const warn = isCur && phase === 'returned';
+      return {
+        n: String(i + 1), title: x.title, meta: stepMeta(i, x),
+        isDone: isDone, isCurrent: isCur, isLocked: !isDone && !isCur, showNum: !isDone, ariaCurrent: isCur ? 'step' : 'false',
+        stateText: isDone ? (ar ? 'مكتملة: ' : 'Done: ') : isCur ? (ar ? 'الخطوة الحالية: ' : 'Current step: ') : (ar ? 'مقفلة: ' : 'Locked: '),
+        node: isDone ? node(t.success, t.bg) : isCur ? node(warn ? t.warning : t.primaryFill, warn ? t.bg : ON_PRIMARY) : node(t.neutralSoft, t.textMuted),
+        inner: inner,
+        hasAct: !!act, actText: act ? act.text : '', actLabel: act ? act.label : '', act: act ? act.fn : () => {},
+        actStyle: act && act.primary
+          ? btn + 'flex:none;min-width:64px;padding-inline:12px;border:none;background:' + t.primaryFill + ';color:' + ON_PRIMARY + ';'
+          : btn + 'flex:none;min-width:64px;padding-inline:12px;border:1px solid ' + t.borderAccented + ';background:' + t.bg + ';color:' + t.textHi + ';font-weight:500;',
+        titleStyle: 'font-size:14px;line-height:21px;font-weight:600;color:' + (isDone || isCur ? t.textHi : t.textToned) + ';',
+        metaStyle: 'display:flex;align-items:flex-start;gap:4px;font-size:12px;line-height:18px;color:' + (warn ? t.warning : isCur ? t.primary : t.textMuted) + ';' + (isCur ? 'font-weight:500;' : ''),
+        style: 'display:flex;align-items:center;gap:12px;padding:9px 12px;min-height:60px;box-sizing:border-box;' +
+          (isCur ? 'background:' + t.primaryTint + ';' : '') + (i < STEPS.length - 1 ? 'border-bottom:1px solid ' + t.borderMuted + ';' : '')
+      };
+    });
+
+    const NEXT = {
+      now: { cap: 'التالي', title: STEPS[2].title, meta: KIND_NAME.survey + (ar ? ' · الموعد ' : ' · due ') + D(3), badge: '', tone: 'neutral', cta: 'متابعة', fn: () => this.go('survey') },
+      returned: { cap: 'الآن', title: STEPS[2].title, meta: (ar ? 'الموعد ' : 'Due ') + D(3), badge: 'أُعيد للتعديل', tone: 'warning', cta: 'عدّل التسليم', fn: () => this.go('returned') },
+      review: { cap: 'الآن', title: STEPS[3].title, meta: ar ? 'سُلّم «تقييم الأسبوع الأول» اليوم' : 'You submitted the first-week check-in today', badge: 'بانتظار المراجعة', tone: 'info', cta: 'عرض الحالة', fn: () => this.go('gate') },
+      wait: { cap: 'الآن', title: STEPS[4].title, meta: (ar ? 'تُفتح الخطوة 6 في ' : 'Step 6 opens ') + D(16), badge: '', tone: 'neutral', cta: 'عرض الحالة', fn: () => this.go('wait') }
+    };
+    const nx = NEXT[phase] || NEXT.now;
+    const finished = [{ title: 'التعريف بالمنصّة', meta: (ar ? '3 خطوات · اكتملت ' : '3 steps · finished ') + D(-5), canOpen: false, open: () => {} }];
+    if (phase === 'done') finished.unshift({ title: JOURNEY, meta: ar ? '7 خطوات · اكتملت' : '7 steps · finished', canOpen: true, open: () => this.go('done') });
+
+    const answered = st.a1 !== null && st.a2 !== null;
+    const optStyle = (on) => 'display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border-radius:12px;box-sizing:border-box;cursor:pointer;text-align:center;font-size:13.5px;line-height:19px;' + font +
+      (on ? 'border:1.5px solid ' + t.primary + ';background:' + t.primarySoft + ';color:' + t.primary + ';font-weight:600;' : 'border:1px solid ' + t.borderAccented + ';background:' + t.bg + ';color:' + t.text + ';');
+    const qBlock = (qi, key) => ({
+      q: QS[qi].q,
+      opts: QS[qi].opts.map((label, oi) => ({
+        label: label, checked: st[key] === oi ? 'true' : 'false',
+        pick: () => this.setState({ [key]: oi }), style: optStyle(st[key] === oi)
+      }))
+    });
+    const answers = [
+      { q: QS[0].q, a: st.a1 === null ? '—' : QS[0].opts[st.a1] },
+      { q: QS[1].q, a: st.a2 === null ? '—' : QS[1].opts[st.a2] },
+      { q: Q3, a: (st.a3 || '').trim() || (ar ? 'لا إجابة' : 'No answer') }
+    ].map((x, i) => ({ q: x.q, a: x.a, style: 'display:flex;flex-direction:column;gap:2px;padding:10px 0;' + (i ? 'border-top:1px solid ' + t.borderMuted + ';' : '') }));
+
+    const notes = [
+      ['الخطوة التالية أولًا', 'يرى المشارك خطوة مفتوحة واحدة في كل مرة، ومعها موعدها. الخطوات اللاحقة ظاهرة لكنها مقفلة، ويقول كل قفل متى يُفتح.'],
+      ['لا انتظار بلا خبر', 'بعد التسليم يعرف المشارك من يراجع وماذا بعد. إن أُعيد التسليم وصلته ملاحظة المشرف، وبقيت إجاباته محفوظة ليعدّلها.'],
+      ['للانتظار تاريخ', 'خطوة الانتظار تعرض يوم فتح الخطوة التالية، ويصل إشعار يومها. لا شيء مطلوب قبله.'],
+      ['الحالة نفسها في «تقدّم الرحلة»', ar
+        ? 'جود السبيعي من «دفعة نوفمبر 2026» في الخطوة 3 وموعدها ' + D(3) + '، كما في شاشة «تقدّم الرحلة». ما تفعله هنا يظهر هناك.'
+        : 'Joud Alsubaie from the November 2026 intake is on step 3, due ' + D(3) + ', as on the Journey progress screen. What she does here shows up there.']
+    ];
+
+    return {
+      s: s, icon: ICON, lock: LOCK, yes: true, no: false,
+      shell: tokenVars(t) + ';background:var(--canvas);color:var(--text);' + font + 'font-size:14px;line-height:22px;min-height:' + BOARD_H + 'px',
+      stage: 'display:flex;align-items:flex-start;justify-content:center;gap:40px;padding:56px 40px;box-sizing:border-box;min-height:' + BOARD_H + 'px;',
+      logoSrc: mode === 'dark' ? LOGO_WHITE : LOGO_BLACK,
+      panel: 'flex:0 1 340px;min-width:260px;display:flex;flex-direction:column;gap:14px;',
+      roleTitle: 'margin:6px 0 0;font-size:24px;line-height:32px;font-weight:600;color:' + t.textHi + ';',
+      roleDesc: 'margin:0;font-size:13.5px;line-height:22px;color:' + t.textToned + ';',
+      listLabel: 'font-size:11px;line-height:16px;font-weight:600;letter-spacing:0.04em;color:' + t.textMuted + ';margin-top:6px;',
+      screenList: SCREENS.map((x) => ({
+        label: x.label, hint: x.hint, pressed: x.id === scr ? 'true' : 'false', pick: () => this.pick(x),
+        style: 'display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;cursor:pointer;text-align:start;font-size:13.5px;min-height:44px;' + font +
+          (x.id === scr ? 'border:1px solid ' + t.primary + ';background:' + t.primarySoft + ';color:' + t.primary + ';font-weight:600;' : 'border:1px solid ' + t.border + ';background:' + t.bg + ';color:' + t.text + ';')
+      })),
+      codeStyle: 'margin-inline-start:auto;font-size:11.5px;color:' + t.textMuted + ';font-weight:400;white-space:nowrap;',
+      themeBtn: 'display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:44px;padding-inline:14px;border-radius:10px;border:1px solid ' + t.borderAccented + ';background:' + t.bg + ';color:' + t.text + ';cursor:pointer;font-size:13px;' + font,
+      themeWord: mode === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن',
+      themeLabel: mode === 'dark' ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن',
+      toggleMode: () => this.setState({ mode: mode === 'dark' ? 'light' : 'dark' }),
+      phone: 'width:390px;height:844px;flex:none;border-radius:48px;border:11px solid ' + (K.custom ? (mode === 'dark' ? '#262337' : '#16142a') : (mode === 'dark' ? '#2a2b30' : '#16171a')) + ';background:' + t.canvas +
+        ';box-shadow:0 30px 60px -20px rgba(0,0,0,0.35);overflow:hidden;position:relative;display:flex;flex-direction:column;box-sizing:content-box;',
+      statusBar: 'height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding-inline:26px;font-size:13px;font-weight:600;color:' + t.textHi + ';',
+      screen: 'flex:1;min-height:0;overflow:auto;padding:4px 16px 18px;display:flex;flex-direction:column;gap:12px;',
+      notesBox: 'flex:0 1 330px;min-width:240px;display:flex;flex-direction:column;gap:12px;',
+      notes: notes.map((n) => ({ h: n[0], b: n[1] })),
+      noteCard: card + 'padding:14px 16px;display:flex;flex-direction:column;gap:5px;',
+      noteH: 'font-size:13px;line-height:19px;font-weight:600;color:' + t.textHi + ';',
+      noteB: 'font-size:12.5px;line-height:20px;color:' + t.textToned + ';',
+
+      s_home: scr === 'home', s_path: scr === 'path', s_message: scr === 'message', s_survey: scr === 'survey',
+      s_gate: scr === 'gate', s_returned: scr === 'returned', s_wait: scr === 'wait', s_done: scr === 'done',
+      goHome: () => this.go('home'), goPath: () => this.go('path'), goEdit: () => this.edit(),
+
+      h2big: 'margin:0;font-size:24px;line-height:32px;font-weight:700;color:' + t.textHi + ';',
+      backRow: 'display:flex;align-items:center;gap:8px;min-height:44px;margin-inline-start:-6px;',
+      backBtn: 'width:44px;height:44px;border-radius:999px;border:none;background:transparent;color:' + t.textHi + ';display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0;',
+      backTitle: 'margin:0;flex:1;min-width:0;font-size:15px;line-height:22px;font-weight:600;color:' + t.textHi + ';' + s.ellipsis,
+      topRow: 'display:flex;align-items:center;gap:12px;padding-top:4px;',
+      avatar: 'width:44px;height:44px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:14px;font-weight:700;background:' + t.primarySoft + ';color:' + t.primary + ';',
+      who: ME.name + ' · ' + ME.team, initials: ME.initials,
+      card: card, cardPad: card + 'padding:14px;display:flex;flex-direction:column;gap:12px;',
+      bold: 'font-size:14px;line-height:21px;font-weight:600;color:' + t.textHi + ';',
+      toned: 'margin:0;font-size:13.5px;line-height:22px;color:' + t.textToned + ';',
+      muted: 'font-size:12px;line-height:18px;color:' + t.textMuted + ';',
+      sub: 'font-size:12.5px;line-height:18px;color:' + t.textToned + ';',
+      sectionCap: 'font-size:12px;line-height:18px;font-weight:600;color:' + t.textMuted + ';margin-top:2px;',
+      srOnly: 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;',
+      bar: 'height:6px;border-radius:999px;background:' + t.bgAccented + ';overflow:hidden;',
+      barFill: 'height:100%;width:' + pctW + '%;background:' + t.primaryFill + ';border-radius:999px;',
+      tileRoute: miniTile('primary') + 'width:40px;height:40px;',
+      doneOf: doneOf, doneN: String(doneN),
+      btnP: btnP, btnO: btnO, btnRow: 'display:flex;gap:10px;',
+
+      hasActive: phase !== 'done', noActive: phase === 'done',
+      nextBox: 'display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:12px;background:' + t.bgMuted + ';border:1px solid ' + t.borderMuted + ';',
+      nextCap: 'font-size:11.5px;line-height:16px;font-weight:600;color:' + t.textMuted + ';',
+      nextCapText: nx.cap, nextTitle: nx.title, nextMeta: nx.meta,
+      nextHasBadge: !!nx.badge, nextBadgeText: nx.badge, nextBadge: s.badge(nx.tone) + 'align-self:flex-start;', nextDot: s.dot(nx.tone),
+      homeCtaLabel: nx.cta, homeCta: nx.fn,
+      finished: finished.map((f, i) => ({
+        title: f.title, meta: f.meta, canOpen: f.canOpen, open: f.open, tile: miniTile('success'),
+        style: 'display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:60px;box-sizing:border-box;' + (i < finished.length - 1 ? 'border-bottom:1px solid ' + t.borderMuted + ';' : '')
+      })),
+      smallBtn: btn + 'flex:none;min-width:64px;padding-inline:12px;border:1px solid ' + t.borderAccented + ';background:' + t.bg + ';color:' + t.textHi + ';font-weight:500;',
+      emptyNote: 'padding:14px;border-radius:14px;border:1px dashed ' + t.borderAccented + ';font-size:13px;line-height:20px;color:' + t.textToned + ';',
+
+      steps: steps,
+      stepList: card + 'list-style:none;margin:0;padding:0;overflow:hidden;',
+      progRow: 'display:flex;align-items:baseline;justify-content:space-between;gap:8px;',
+
+      kindChip: 'display:inline-flex;align-items:center;gap:6px;align-self:flex-start;height:26px;padding-inline:10px;border-radius:999px;font-size:12px;font-weight:500;background:' + t.primarySoft + ';color:' + t.primary + ';',
+      msgFrom: (ar ? 'من فريق التفتيش · ' : 'From the inspection team · ') + D(-6),
+      bodyCard: card + 'padding:16px;display:flex;flex-direction:column;gap:10px;',
+      msgBody: 'يسعدنا انضمامك. ستمر خلال شهرك الأول بخطوات قصيرة تساعدك على البدء، وسترى هنا دائمًا المطلوب منك الآن.',
+
+      isReturned: phase === 'returned',
+      callout: s.callout('warning'), calloutIcon: s.calloutIcon('warning'),
+      supNote: SUP_NOTE,
+      surveyMeta: (ar ? '3 أسئلة · الموعد ' : '3 questions · due ') + D(3),
+      fieldset: 'border:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;min-width:0;',
+      legend: 'padding:0;font-size:14px;line-height:21px;font-weight:600;color:' + t.textHi + ';margin-bottom:8px;',
+      optGrid: 'display:grid;grid-template-columns:1fr 1fr;gap:8px;',
+      q1: qBlock(0, 'a1'), q2: qBlock(1, 'a2'), q3: Q3,
+      a3: st.a3, setA3: (e) => this.setState({ a3: e.target.value }),
+      area: 'box-sizing:border-box;width:100%;min-height:84px;padding:10px 12px;border-radius:12px;border:1px solid ' + t.borderAccented + ';background:' + t.bg + ';color:' + t.textHi + ';font-size:14px;line-height:22px;resize:none;' + font,
+      fieldLabel: 'display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px;line-height:21px;font-weight:600;color:' + t.textHi + ';',
+      optional: 'font-size:12px;font-weight:400;color:' + t.textMuted + ';',
+      cantSend: !answered,
+      sendStyle: answered ? btnP : btnOff,
+      sendLabel: phase === 'returned' ? 'أرسل التعديل' : 'أرسل',
+      submit: () => this.submit(),
+      hintP: 'margin:0;font-size:12.5px;line-height:19px;color:' + t.textMuted + ';text-align:center;',
+
+      hero: 'display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:6px;',
+      heroInfo: heroTile('info'), heroWarn: heroTile('warning'), heroWait: heroTile('s4'), heroDone: heroTile('success'),
+      gateText: ar ? 'سُلّم «تقييم الأسبوع الأول» اليوم. يراجعه مشرف الفريق، ويصلك إشعار حين يقرّر.' : 'Your first-week check-in was submitted today. Your team supervisor reviews it, and you’ll get a notification when they decide.',
+      rowLine: 'display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-bottom:1px solid ' + t.borderMuted + ';',
+      rowPlain: 'display:flex;align-items:flex-start;gap:12px;padding:12px 14px;',
+      okTile: miniTile('success'), warnTile: miniTile('warning'),
+      showAns: st.showAns === true, ansExpanded: st.showAns ? 'true' : 'false',
+      ansBtnLabel: st.showAns ? 'إخفاء ما سلّمته' : 'عرض ما سلّمته',
+      toggleAns: () => this.setState({ showAns: !st.showAns }),
+      linkBtn: 'align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;border:none;background:transparent;color:' + t.primary + ';font-size:14px;font-weight:600;cursor:pointer;' + font,
+      answers: answers,
+      ansList: card + 'margin:0;padding:2px 14px;',
+      dt: 'font-size:12px;line-height:18px;color:' + t.textMuted + ';',
+      dd: 'margin:0;font-size:14px;line-height:21px;font-weight:600;color:' + t.textHi + ';',
+      bottom: 'margin-top:auto;display:flex;flex-direction:column;gap:10px;',
+
+      retText: ar ? 'راجع مشرف الفريق «تقييم الأسبوع الأول» وطلب تعديلًا قبل اعتماده.' : 'Your team supervisor looked at your first-week check-in and asked for a change before approving it.',
+      noteBox: card + 'margin:0;padding:14px;display:flex;flex-direction:column;gap:6px;border-inline-start:3px solid ' + t.warning + ';',
+      quote: 'margin:0;font-size:14.5px;line-height:23px;color:' + t.textHi + ';',
+      retKeep: (ar ? 'إجاباتك محفوظة. عدّل ما يلزم وأرسله قبل ' : 'Your answers are saved. Change what’s needed and send it by ') + D(3) + (ar ? '.' : '.'),
+
+      waitText: ar ? 'اعتمد المشرف «تقييم الأسبوع الأول». لا شيء مطلوب منك الآن، واصل عملك الميداني.' : 'Your supervisor approved your first-week check-in. Nothing to do right now; carry on with your field work.',
+      dateCard: card + 'padding:16px;display:flex;flex-direction:column;gap:4px;',
+      bigDate: 'font-size:24px;line-height:32px;font-weight:700;color:' + t.textHi + ';',
+      waitDate: D(16),
+
+      doneText: 'أحسنت! أنهيت شهرك الأول. سيتواصل معك مشرفك لتحديد مهامك القادمة.',
+      doneList: card + 'list-style:none;margin:0;padding:4px 14px;',
+      doneSteps: STEPS.map((x, i) => ({ title: x.title, style: 'display:flex;align-items:center;gap:10px;min-height:36px;' + (i ? 'border-top:1px solid ' + t.borderMuted + ';' : '') })),
+      checkMini: 'flex:none;color:' + t.success + ';display:inline-flex;'
+    };
+  }
+}
+
+/* ---- custom theme «هوية مخصصة»: night sidebar, parchment surfaces, Kufi display, one lamp ---- */
+const __IDC_KUFI = "'Reem Kufi','IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif";
+const __IDC = {
+  light: {
+    card: '0 1px 0 rgba(255,255,255,0.9) inset, 0 1px 2px rgba(27,25,49,0.05), 0 14px 30px -20px rgba(27,25,49,0.28)',
+    btn: 'linear-gradient(180deg,#5b52f0 0%,#4338ca 100%)',
+    btnShadow: 'inset 0 1px 0 rgba(255,255,255,0.22), 0 8px 18px -10px rgba(67,56,202,0.75)',
+    texture: "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20d%3D%22M18%204%2032%2018%2018%2032%204%2018Z%22%20fill%3D%22none%22%20stroke%3D%22%231b1931%22%20stroke-opacity%3D%220.035%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M18%2015%2021%2018%2018%2021%2015%2018Z%22%20fill%3D%22%231b1931%22%20fill-opacity%3D%220.04%22%2F%3E%3C%2Fsvg%3E')",
+    nav: 'linear-gradient(180deg,#24215c 0%,#1b1947 46%,#141238 100%)',
+    bar: 'rgba(244,239,229,0.86)', ink: '#1b1931', muted: '#5a556b', line: '#e6ddcc', chip: '#fffdf8'
+  },
+  dark: {
+    card: '0 1px 0 rgba(255,255,255,0.04) inset, 0 18px 36px -22px rgba(0,0,0,0.75)',
+    btn: 'linear-gradient(180deg,#625af2 0%,#4338ca 100%)',
+    btnShadow: 'inset 0 1px 0 rgba(255,255,255,0.18), 0 8px 20px -10px rgba(0,0,0,0.8)',
+    texture: "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20d%3D%22M18%204%2032%2018%2018%2032%204%2018Z%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.035%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M18%2015%2021%2018%2018%2021%2015%2018Z%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.04%22%2F%3E%3C%2Fsvg%3E')",
+    nav: 'linear-gradient(180deg,#15132f 0%,#100f26 50%,#0b0a1c 100%)',
+    bar: 'rgba(13,12,27,0.86)', ink: '#f7f3ea', muted: '#a8a2b7', line: '#2a2746', chip: '#16142a'
+  }
+};
+function __idcHijri() {
+  try {
+    return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  } catch (e) {
+    return '';
+  }
+}
+function __idcStyle(s, T) {
+  if (typeof s !== 'string' || s.length < 8 || s.indexOf(':') < 0 || !/(^|;)\s*[a-z-]+\s*:/.test(s)) return s;
+  let o = s;
+  if (/background:\s*#4f46e5/i.test(o) && /(^|;)\s*color:\s*#fff/i.test(o)) {
+    o = o.replace(/background:\s*#4f46e5/i, 'background:' + T.btn);
+    if (!/box-shadow/.test(o)) o = o.replace(/;?\s*$/, ';box-shadow:' + T.btnShadow);
+    o = o.replace(/border-radius:\s*8px/, 'border-radius:10px');
+  }
+  if (/border-radius:\s*1[24]px/.test(o) && /border:\s*1px solid/.test(o) && /background:\s*(#fffdf8|#16142a|var\(--bg\))/i.test(o) && !/(^|;)\s*height:/.test(o)) {
+    o = o.replace(/border-radius:\s*12px/, 'border-radius:16px');
+    if (!/box-shadow:\s*(?!none)/.test(o)) o = o.replace(/;?\s*box-shadow:\s*none/, '').replace(/;?\s*$/, ';box-shadow:' + T.card);
+  }
+  const fs = /font-size:\s*(\d+(?:\.\d+)?)px/.exec(o);
+  if (fs && +fs[1] >= 22 && !/font-family/.test(o)) o = o.replace(/;?\s*$/, ';font-family:' + __IDC_KUFI);
+  return o;
+}
+function __idcWalk(v, T, d) {
+  if (d > 7 || v == null) return v;
+  if (typeof v === 'string') return __idcStyle(v, T);
+  if (Array.isArray(v)) return v.map((x) => __idcWalk(x, T, d + 1));
+  if (typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = typeof v[k] === 'function' ? v[k] : __idcWalk(v[k], T, d + 1);
+    return o;
+  }
+  return v;
+}
+function __idcLayer(v, self) {
+  const __st = (self && self.state) || {};
+  const m = [__st.theme, __st.mode, __st.colorMode].find((x) => x === 'dark' || x === 'light') || ((self && self.props && self.props.mode) || 'light');
+  const dark = v.isDark !== undefined ? !!v.isDark : m === 'dark';
+  const T = dark ? __IDC.dark : __IDC.light;
+  const out = __idcWalk(v, T, 0);
+  out.isDark = dark; out.isLight = !dark; out.idcYes = true; out.idcNo = false;
+  if (typeof out.toggleMode !== 'function') out.toggleMode = () => self.setState({ mode: dark ? 'light' : 'dark' });
+  if (!out.themeLabel) out.themeLabel = dark ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن';
+  const vars = '--idc-card-shadow:' + T.card + ';--idc-btn:' + T.btn + ';--idc-btn-shadow:' + T.btnShadow + ';--idc-kufi:' + __IDC_KUFI;
+  if (typeof out.shell === 'string') out.shell = out.shell.replace(/;?\s*$/, ';') + vars + ';background-image:' + T.texture + ';background-size:36px 36px';
+  const W = 'rgba(255,255,255,';
+  const kufi = 'font-family:' + __IDC_KUFI + ';';
+  if (typeof __IDC_NIGHTBAR !== 'undefined' && __IDC_NIGHTBAR) out.logoSrc = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+  out.idcEd = {
+    bar: 'position:relative;padding:10px 24px 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#ffffff;background:' + T.nav.replace('180deg', '170deg') +
+      ';--text-hi:#ffffff;--text:#e9e6f5;--text-toned:rgba(255,255,255,0.8);--text-muted:rgba(255,255,255,0.64)',
+    weave: 'position:absolute;inset-inline:0;bottom:0;height:4px;pointer-events:none;background:repeating-linear-gradient(90deg,#4f46e5 0 12px,#100e2c 12px 14px,#0697ab 14px 22px,#100e2c 22px 24px,#c53630 24px 26px,#100e2c 26px 28px,#f2b33d 28px 30px,#100e2c 30px 32px)'
+  };
+  return out;
+}
+</script>
+</body>
+</html>

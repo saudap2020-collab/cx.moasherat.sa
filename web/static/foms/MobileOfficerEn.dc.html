@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Moasherat — Field officer (mobile)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+[style*="--hit"]::after{content:"";position:absolute;inset-block:min(0px,calc(50% - 22px));inset-inline:min(0px,calc(50% - 22px))}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</helmet>
+<div style="{{shell}}">
+  <div style="{{stage}}">
+    <aside style="{{panel}}">
+      <img src="{{logoSrc}}" alt="Moasherat" style="height:26px;width:auto;align-self:flex-start">
+      <h1 style="{{roleTitle}}">Field officer</h1>
+      <p style="{{roleDesc}}">Sees their published plan and today’s stop, arrives and confirms arrival, records what they completed, and picks a valid alternative if the stop is unreachable. Try: open the next stop → confirm arrival → samples → send.</p>
+      <span style="{{listLabel}}">Screens</span>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{screenList}}" as="s" hint-placeholder-count="7">
+          <button onClick="{{s.pick}}" style="{{s.style}}"><span>{{s.label}}</span><span style="{{codeStyle}}" dir="ltr">{{s.code}}</span></button>
+        </sc-for>
+      </div>
+      <button onClick="{{toggleMode}}" style="{{themeBtn}}">{{themeWord}}</button>
+    </aside>
+
+    <div style="{{phone}}">
+      <div style="{{statusBar}}"><span dir="ltr">09:42</span><span dir="ltr" style="display:flex;gap:5px;align-items:center"><svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"></rect><rect x="4.5" y="5" width="3" height="6" rx="1"></rect><rect x="9" y="2.5" width="3" height="8.5" rx="1"></rect><rect x="13.5" y="0" width="3" height="11" rx="1"></rect></svg><svg width="25" height="12" viewBox="0 0 25 12" fill="none" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="currentColor" opacity="0.5"></rect><rect x="2" y="2" width="15" height="8" rx="1.8" fill="currentColor"></rect></svg></span></div>
+      <div style="{{screen}}">
+
+          
+          <sc-if value="{{s_today}}" hint-placeholder-val="{{yes}}">
+            <div style="{{topRow}}"><div><h2 style="{{h1}}">Today</h2><div style="{{sub}}">Officer B-04 · Group 10 · Region 1</div></div><span style="{{roleChip}}">Field officer</span></div>
+            <div style="{{pubCard}}"><span style="{{pubPill}}">Published v12</span><span style="{{pubMeta}}"><span>Distributed by administration · 07:15</span><span>Updated 09:42 · Online</span></span></div>
+            <sc-if value="{{bkDone}}" hint-placeholder-val="{{no}}"><div style="{{okBanner}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>The alternative “{{bkName}}” is active and replaces Al Nour Hotel in your view. The group leader was notified.</span></div></sc-if>
+            <sc-if value="{{sent}}" hint-placeholder-val="{{no}}"><div style="{{okBanner}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span>{{sentText}}</span></div></sc-if>
+            <div style="{{cardPad}}">
+              <div style="display:flex;align-items:center;gap:8px"><span style="{{bold}}">Today’s task</span><span style="{{pillOk}};margin-inline-start:auto;border:1px solid currentColor">On the plan</span></div>
+              <div style="display:flex;align-items:baseline;gap:8px;margin-top:2px"><span style="{{big}}">{{done}}</span><span style="{{toned}}">of 31 targets complete</span></div>
+              <div style="{{muted}}">Satisfaction {{done}} / 29 · Evaluation 0 / 2</div>
+            </div>
+            <div style="{{cardPad}};display:flex;flex-direction:column;gap:6px">
+              <span style="{{pillOutline}};align-self:flex-start">Next</span>
+              <div style="display:flex;align-items:baseline;gap:8px"><span style="{{place}}">{{nextName}}</span><span style="{{bold}};margin-inline-start:auto" dir="ltr">08:00–09:30</span></div>
+              <div style="{{toned}}">{{nextMeta}}</div>
+              <div style="{{muted}}">Published plan v12 · Stop 1 of 5</div>
+              <div style="{{btnRow}};margin-top:4px"><button onClick="{{goArrive}}" style="{{btnP}}">Open the next stop</button><button onClick="{{goBackup}}" style="{{btnO}}">Alternative options</button></div>
+            </div>
+            <div style="{{section}}"><span style="{{sectionH}}">Upcoming sites</span><span style="{{muted}}">From the same published plan</span></div>
+            <div style="{{card}}">
+              <sc-for list="{{upcoming}}" as="u" hint-placeholder-count="2">
+                <div style="{{u.style}}"><span style="{{num}}">{{u.n}}</span><div style="flex:1;min-width:0"><div style="display:flex"><span style="{{bold}}">{{u.name}}</span><span style="{{toned}};margin-inline-start:auto" dir="ltr">{{u.time}}</span></div><div style="{{toned}}">{{u.meta}}</div><div style="{{muted}}">{{u.alt}}</div></div></div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          
+          <sc-if value="{{s_plan}}" hint-placeholder-val="{{no}}">
+            <div style="{{topRow}}"><div><h2 style="{{h1}}">My plan</h2><div style="{{sub}}">November 1–14 · 5 sites today · Target 31</div></div><span style="{{roleChip}}">Field officer</span></div>
+            <div style="{{pubCard}}"><span style="{{pubPill}}">Published v12</span><span style="{{pubMeta}}"><span>Distributed by administration · 07:15</span><span>Updated 09:42 · Online</span></span></div>
+            <div style="{{infoBox}}">The published plan is the reference. It changes only by a recorded decision from administration or the supervisor, or by activating a valid alternative, and every change reaches you here and in the inbox.</div>
+            <div style="{{card}}">
+              <sc-for list="{{stops}}" as="u" hint-placeholder-count="5">
+                <div style="{{u.style}}"><span style="{{num}}">{{u.n}}</span><div style="flex:1;min-width:0"><div style="{{bold}}">{{u.name}}</div><div style="{{muted}}"><bdi dir="ltr">{{u.time}}</bdi> · {{u.meta}}</div></div>
+                  <sc-if value="{{u.cur}}" hint-placeholder-val="{{no}}"><span style="{{pillOk}};border:1px solid currentColor">{{u.tag}}</span></sc-if>
+                  <sc-if value="{{u.notCur}}" hint-placeholder-val="{{yes}}"><button onClick="{{goBackup}}" style="{{pillOutline}};background:transparent;cursor:pointer">{{u.tag}}</button></sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+
+          
+          <sc-if value="{{s_backup}}" hint-placeholder-val="{{no}}">
+            <div style="{{topRow}}"><div><h2 style="{{h1}}">Alternative plan</h2><div style="{{sub}}">Al Nour Hotel · Satisfaction · Target 6</div></div><span style="{{roleChip}}">Field officer</span></div>
+            <div style="{{infoBox}}"><div style="{{bold}};font-size:13px">Choose only if the assigned stop is unreachable</div>Options are ranked from published plan v12, and the chosen site is re-validated before activation.</div>
+            <div style="{{section}}"><span style="{{sectionH}}">Valid ranked sites</span><span style="{{muted}}">Choose one</span></div>
+            <sc-for list="{{opts}}" as="o" hint-placeholder-count="2">
+              <button onClick="{{o.pick}}" style="{{o.style}}">
+                <span style="display:flex;align-items:center;gap:8px"><span style="{{o.radio}}"></span><span style="{{pillOutline}}">{{o.tag}}</span></span>
+                <span style="display:flex;align-items:baseline"><span style="{{place}};font-size:17px">{{o.name}}</span><span style="{{bold}};margin-inline-start:auto">{{o.min}}</span></span>
+                <span style="{{muted}}">{{o.meta}}</span>
+                <span style="display:flex;align-items:center"><span style="{{o.pill}}">{{o.pillText}}</span><sc-if value="{{o.hasNote}}" hint-placeholder-val="{{yes}}"><span style="{{muted}};margin-inline-start:auto">{{o.note}}</span></sc-if></span>
+              </button>
+            </sc-for>
+            <div style="{{infoBox}}">Activation records the alternative and replaces this stop in your current operating view.</div>
+            <button onClick="{{activate}}" style="{{btnP}};flex:none">{{activateLabel}}</button>
+          </sc-if>
+
+          
+          <sc-if value="{{s_arrive}}" hint-placeholder-val="{{no}}">
+            <div style="position:relative;margin:-4px -16px 0;height:470px">
+              <svg viewBox="0 0 390 470" style="width:100%;height:100%;display:block" role="img" aria-label="Route map to Al Nour Hotel">
+                <rect width="390" height="470" style="{{mapBg}}"></rect>
+                <rect x="20" y="20" width="90" height="70" rx="6" style="{{block}}"></rect><rect x="130" y="20" width="110" height="70" rx="6" style="{{block}}"></rect><rect x="260" y="110" width="110" height="80" rx="6" style="{{block}}"></rect>
+                <rect x="20" y="110" width="90" height="110" rx="6" style="{{block}}"></rect><rect x="130" y="110" width="110" height="110" rx="6" style="{{block}}"></rect><rect x="260" y="210" width="110" height="100" rx="6" style="{{park}}"></rect>
+                <rect x="20" y="240" width="90" height="90" rx="6" style="{{block}}"></rect><rect x="130" y="240" width="110" height="90" rx="6" style="{{block}}"></rect><rect x="20" y="350" width="90" height="100" rx="6" style="{{block}}"></rect><rect x="130" y="350" width="110" height="100" rx="6" style="{{block}}"></rect><rect x="260" y="330" width="110" height="120" rx="6" style="{{block}}"></rect>
+                <path d="M118 470 C 150 380, 175 300, 230 230 S 300 120, 318 80" style="{{route}}"></path>
+                <circle cx="318" cy="72" r="20" style="{{pinFill}}"></circle><circle cx="318" cy="72" r="7" style="{{pinDot}}"></circle>
+              </svg>
+              <button onClick="{{goToday}}" aria-label="Back" style="{{mapBack}};inset-inline-start:16px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button>
+              <span style="{{mapPill}}">Confirm arrival</span>
+            </div>
+            <div style="{{sheet}}">
+              <span style="{{grab}}"></span>
+              <span style="{{place}}">Al Nour Hotel</span>
+              <span style="{{pillOk}};align-self:flex-start"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> Within arrival range</span>
+              <span style="{{toned}}">35 m from the entrance • <bdi dir="ltr">08:00–09:30</bdi></span>
+              <div style="{{btnRow}};margin-top:8px"><button style="{{btnO}}">Problem with the location</button><button onClick="{{goVisit}}" style="{{btnP}}">Confirm arrival</button></div>
+            </div>
+          </sc-if>
+
+          
+          <sc-if value="{{s_visit}}" hint-placeholder-val="{{no}}">
+            <div style="{{backRow}}"><button onClick="{{goArrive}}" aria-label="Back" style="{{backBtn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button><span style="{{backTitle}}">Visit</span></div>
+            <span style="{{place}};font-size:22px">Al Nour Hotel</span>
+            <span style="{{pillOk}};align-self:flex-start"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg> I’ve arrived</span>
+            <span style="{{toned}}" dir="ltr">08:00–09:30</span>
+            <div style="{{section}}"><span style="{{sectionH}}">Choose the work</span></div>
+            <span style="{{muted}};margin-top:-6px">Opens the assigned survey directly in the surveys app.</span>
+            <button onClick="{{goSample}}" style="{{workCard}}"><span style="{{workIcon}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v3H9zM6 5h2v2h8V5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM9 11h6M9 15h4"></path></svg></span><span style="display:flex;flex-direction:column;gap:3px"><span style="{{bold}};font-size:16px">Samples</span><span style="{{pillOk}};align-self:flex-start">Eligible</span><span style="{{muted}}">Company CMP-214 · Required: 6</span></span></button>
+            <button style="{{workCard}}"><span style="{{workIcon}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v3H9zM6 5h2v2h8V5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM9 13.5l2 2 4-4"></path></svg></span><span style="display:flex;flex-direction:column;gap:3px"><span style="{{bold}};font-size:16px">Evaluation</span><span style="{{pillOk}};align-self:flex-start">Eligible</span><span style="{{muted}}">Agent AGT-042 · Required: 10</span></span></button>
+            <span style="{{muted}}">After submitting in the surveys app, come back here to record the result.</span>
+            <div style="{{btnRow}};margin-top:auto"><button style="{{btnO}}">Report a problem</button><button style="{{btnO}}">Couldn’t start</button></div>
+          </sc-if>
+
+          
+          <sc-if value="{{s_sample}}" hint-placeholder-val="{{no}}">
+            <div style="{{backRow}}"><button onClick="{{goVisit}}" aria-label="Back" style="{{backBtn}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"></path></svg></button><span style="{{backTitle}}">Submit samples</span></div>
+            <span style="{{place}};font-size:22px">Al Nour Hotel</span>
+            <span style="{{pillInfo}};align-self:flex-start">In progress</span>
+            <span style="{{toned}}" dir="ltr">08:00–09:30</span>
+            <div style="{{cardPad}};display:flex;flex-direction:column;gap:6px;padding:16px">
+              <span style="{{muted}}">Company CMP-214 · 6 samples required</span>
+              <span style="{{bold}};font-size:16px">How many samples did you submit?</span>
+              <span style="{{muted}}">Enter only the samples submitted in the surveys app.</span>
+              <div style="display:flex;align-items:center;justify-content:center;gap:22px;margin:14px 0 6px">
+                <button onClick="{{plus}}" aria-label="Increase" style="{{stepBtn}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+                <span style="{{bigN}}">{{n}}</span>
+                <button onClick="{{minus}}" aria-label="Decrease" style="{{stepBtn}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+              </div>
+              <span style="{{muted}};text-align:center">Allowed 0–6</span>
+              <div style="{{nBar}}"><div style="{{nFill}}"></div></div>
+              <span style="{{toned}};text-align:center">{{nOf}}</span>
+            </div>
+            <div style="{{btnRow}};margin-top:auto"><button style="{{btnO}}">Couldn’t complete</button><button onClick="{{submit}}" style="{{btnP}}">Submit the samples</button></div>
+          </sc-if>
+
+          <sc-if value="{{s_inbox}}" hint-placeholder-val="{{no}}">
+            <div style="{{topRow}}"><h2 style="{{h1}}">Inbox</h2><span style="{{roleChip}}">{{roleName}}</span></div>
+            <div style="{{card}}">
+              <sc-for list="{{inbox}}" as="m" hint-placeholder-count="4">
+                <div style="{{m.style}}">
+                  <sc-if value="{{m.unread}}" hint-placeholder-val="{{yes}}"><span style="{{dot}}"></span></sc-if>
+                  <div style="flex:1;min-width:0"><div style="{{bold}}">{{m.h}}</div><div style="{{toned}}">{{m.b}}</div><div style="{{muted}}">{{m.at}}</div></div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{s_profile}}" hint-placeholder-val="{{no}}">
+            <div style="{{topRow}}"><h2 style="{{h1}}">My account</h2></div>
+            <div style="{{cardPad}};display:flex;align-items:center;gap:12px"><span style="{{avatar}}">A</span><div><div style="{{bold}};font-size:16px">{{profileName}}</div><div style="{{toned}}">{{profileRole}}</div><div style="{{muted}}">{{profileScope}}</div></div></div>
+            <div style="{{card}}">
+              <div style="{{profRow}};{{line}}"><span>Appearance</span><div style="{{seg}};width:150px"><sc-for list="{{themeSeg}}" as="x" hint-placeholder-count="2"><button onClick="{{x.pick}}" style="{{x.style}}">{{x.label}}</button></sc-for></div></div>
+              <div style="{{profRow}};{{line}}"><span>Language</span><span style="{{muted}}">Arabic</span></div>
+              <div style="{{profRow}};{{line}}"><span>Notifications</span><span style="{{muted}}">Enabled</span></div>
+              <div style="{{profRow}}"><span style="{{signOut}}">Sign out</span></div>
+            </div>
+          </sc-if>
+      </div>
+      <sc-if value="{{showTabs}}" hint-placeholder-val="{{yes}}">
+        <nav aria-label="App navigation" style="{{tabBar}}">
+          <sc-for list="{{tabs}}" as="x" hint-placeholder-count="4">
+            <button onClick="{{x.pick}}" style="{{x.style}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{x.icon}}"></path></svg>{{x.label}}</button>
+          </sc-for>
+        </nav>
+      </sc-if>
+    </div>
+
+    <aside style="{{notesBox}}">
+      <sc-for list="{{notes}}" as="n" hint-placeholder-count="4">
+        <div style="{{noteCard}}"><span style="{{noteH}}">{{n.h}}</span><span style="{{noteB}}">{{n.b}}</span></div>
+      </sc-for>
+    </aside>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":1280,"height":1000}}'>
+const LOGO_BLACK = 'assets/4e623b9718c7a74868b4879d43d1a7f8.svg';
+const LOGO_WHITE = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+const LIGHT = {
+  canvas: '#f9fafb', bg: '#ffffff', bgMuted: '#f9fafb', bgElevated: '#f3f4f6', bgAccented: '#e5e7eb',
+  border: '#e5e7eb', borderMuted: '#f3f4f6', borderAccented: '#d1d5db',
+  text: '#374151', textHi: '#111827', textToned: '#4b5563', textMuted: '#58606e',
+  primary: '#4f46e5', primaryFill: '#4f46e5', primarySoft: 'rgba(79,70,229,0.10)',
+  primaryTint: 'rgba(79,70,229,0.05)', primaryRing: 'rgba(79,70,229,0.25)', neutralSoft: '#f3f4f6',
+  success: '#065f46', successSoft: 'rgba(6,95,70,0.10)',
+  info: '#1d4ed8', infoSoft: 'rgba(29,78,216,0.10)',
+  warning: '#92400e', warningSoft: 'rgba(146,64,14,0.10)', warningRing: 'rgba(146,64,14,0.25)',
+  error: '#a52421', errorSoft: 'rgba(165,36,33,0.10)', errorRing: 'rgba(165,36,33,0.30)',
+  s1: '#4f46e5', s2: '#0697ab', s3: '#d97706', s4: '#7c3aed',
+  grid: '#f3f4f6', axis: '#d1d5db',
+  scrim: 'rgba(17,24,39,0.45)',
+  shadowCard: '0 1px 2px 0 rgba(17,24,39,0.04)',
+  shadowPop: '0 12px 32px -8px rgba(17,24,39,0.22), 0 2px 8px -2px rgba(17,24,39,0.10)'
+};
+const DARK = {
+  canvas: '#0f0f12', bg: '#16171a', bgMuted: '#1b1c1f', bgElevated: '#222326', bgAccented: '#2f3034',
+  border: '#27272b', borderMuted: '#1e1f22', borderAccented: '#393a3f',
+  text: '#dddee1', textHi: '#f4f5f7', textToned: '#c3c4c8', textMuted: '#a0a1a7',
+  primary: '#818cf8', primaryFill: '#4f46e5', primarySoft: 'rgba(129,140,248,0.14)',
+  primaryTint: 'rgba(129,140,248,0.07)', primaryRing: 'rgba(129,140,248,0.30)', neutralSoft: '#222326',
+  success: '#34d399', successSoft: 'rgba(52,211,153,0.14)',
+  info: '#60a5fa', infoSoft: 'rgba(96,165,250,0.14)',
+  warning: '#fbbf24', warningSoft: 'rgba(251,191,36,0.14)', warningRing: 'rgba(251,191,36,0.30)',
+  error: '#ff8b7e', errorSoft: 'rgba(255,139,126,0.14)', errorRing: 'rgba(255,139,126,0.30)',
+  s1: '#6366f1', s2: '#0697ab', s3: '#d97706', s4: '#a78bfa',
+  grid: '#1e1f22', axis: '#393a3f',
+  scrim: 'rgba(0,0,0,0.60)',
+  shadowCard: 'none',
+  shadowPop: '0 12px 32px -8px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.05)'
+};
+function tokenVars(t) {
+  return Object.keys(t)
+    .map((k) => '--' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()) + ':' + t[k])
+    .join(';');
+}
+
+const ROLE_NAME = 'Field officer';
+const SCREENS = [
+  { id: 'today', label: 'Today', code: 'V6 · M02' },
+  { id: 'plan', label: 'Published plan', code: 'V6 · M03' },
+  { id: 'backup', label: 'Alternative plan', code: 'V6 · M12' },
+  { id: 'arrive', label: 'Confirm arrival', code: 'M06', tabs: false },
+  { id: 'visit', label: 'Visit', code: 'M07', tabs: false },
+  { id: 'sample', label: 'Submit samples', code: 'M08', tabs: false },
+  { id: 'inbox', label: 'Inbox', code: 'M15' },
+  { id: 'profile', label: 'My account', code: 'M16' }
+];
+const TABS = [
+  { label: 'Today', icon: 'M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 2v4M16 2v4', ids: ['today', 'arrive', 'visit', 'sample'] },
+  { label: 'Plan', icon: 'm9 4-6 2.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4ZM9 4v13M15 6.5v13', ids: ['plan', 'backup'] },
+  { label: 'Inbox', icon: 'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l9 6 9-6', ids: ['inbox'] },
+  { label: 'My account', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1', ids: ['profile'] }
+];
+const PROFILE = ['Albaraa Habibullah', 'Field officer · B-04', 'Group 10 · Region 1'];
+const INBOX = [
+  ['Your published plan v12 has arrived', '5 sites today, the first is Al Nour Hotel at 08:00.', '07:15', true],
+  ['Change at Stop 3', 'The Mina service center appointment was moved to 12:30 by the supervisor’s decision.', 'Yesterday 18:20', true],
+  ['Reminder', 'Update the surveys app before starting the round.', 'Yesterday 08:00', false]
+];
+const UPCOMING = [
+  ['2', 'Al Safa camp', '10:00–11:00', 'Satisfaction · Target 5', '3 ranked alternatives'],
+  ['3', 'Mina service center', '12:30–14:00', 'Evaluation · Target 7', '2 ranked alternatives']
+];
+const STOPS = [
+  ['1', 'Al Nour Hotel', '08:00–09:30', 'Satisfaction · Target 6', 'Current'],
+  ['2', 'Al Safa camp', '10:00–11:00', 'Satisfaction · Target 5', '3 alternatives'],
+  ['3', 'Mina service center', '12:30–14:00', 'Evaluation · Target 7', '2 alternatives'],
+  ['4', 'Central Market', '14:15–15:30', 'Satisfaction · Target 6', '2 alternatives'],
+  ['5', 'Al Aziziyah municipality', '16:00–17:00', 'Satisfaction · Target 7', '1 alternative']
+];
+const OPTS = [
+  { n: 1, tag: 'Best match', name: 'Al Safa housing', min: '12 minutes', meta: 'Satisfaction · Target 6 · 18 requests remaining', pill: 'Pre-authorized', tone: 'ok', note: 'Valid until 09:55' },
+  { n: 2, tag: 'Option 2', name: 'Mina service center', min: '19 minutes', meta: 'Evaluation · Target 4 · Online verification required', pill: 'Verify first', tone: 'warn', note: '' }
+];
+const NOTES = [
+  ['Screens from Figma', 'Page 07 · Screens · Officer: the approved V6 version for “Today”, “Published plan” and “Alternative plan”, along with visit screens M06 to M08, the inbox and the account.'],
+  ['The alternative is in the officer’s hands', 'In V6 the officer picks for themselves from a precomputed ranked list of alternatives, and it is re-validated before activation. The old flow that sends a request to the leader is marked “RETIRED” in Figma.'],
+  ['Surveys app', 'In Figma the action opens an “external survey app”. In Moasherat the surveys app is built into the platform (RFC-0009), so the action button opens the survey directly.'],
+
+  ['Unified identifiers', 'Officer B-04 in Group 10, whose first stop is Al Nour Hotel, with request BP-204 — as in the administration dashboard. The Figma file mixes “Officer 142 · Group 23” and “B-04 · Group 10” in the same case, so we unified them.'],
+  ['Moasherat system', 'The colors, the IBM Plex Sans Arabic font and the two modes come from the Moasherat system, not Figma’s blue system. And the text is Arabic first.']
+];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: null, scr: 'today', bk: 1, bkDone: false, n: 4, sent: false };
+  }
+  renderVals() {
+    const mode = this.state.mode ?? this.props.mode ?? 'light';
+    const t = mode === 'dark' ? DARK : LIGHT;
+    const font = "font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif";
+    const card = 'background:' + t.bg + ';border:1px solid ' + t.border + ';border-radius:14px;box-shadow:' + t.shadowCard;
+    const scr = SCREENS.some((s) => s.id === this.state.scr) ? this.state.scr : SCREENS[0].id;
+    const cur = SCREENS.find((s) => s.id === scr);
+    const P = (k) => {
+      const c = k === 'ok' ? [t.success, t.successSoft] : k === 'warn' ? [t.warning, t.warningSoft]
+        : k === 'err' ? [t.error, t.errorSoft] : k === 'info' ? [t.info, t.infoSoft] : [t.textToned, t.neutralSoft];
+      return 'display:inline-flex;align-items:center;gap:5px;font-size:11.5px;line-height:17px;padding:2px 9px;border-radius:999px;white-space:nowrap;flex:none;background:' + c[1] + ';color:' + c[0] + ';';
+    };
+    const goto = (id) => () => this.setState({ scr: id });
+    const btn = 'display:flex;align-items:center;justify-content:center;gap:6px;height:44px;padding-inline:14px;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;box-sizing:border-box;text-decoration:none;' + font + ';';
+    const bk = this.state.bk === 2 ? 2 : 1;
+    const bkDone = this.state.bkDone === true;
+    const n = [0, 1, 2, 3, 4, 5, 6].indexOf(this.state.n) !== -1 ? this.state.n : 4;
+    const sent = this.state.sent === true;
+    const bkOpt = OPTS.find((o) => o.n === bk);
+    return {
+      shell: tokenVars(t) + ';background:var(--canvas);color:var(--text);' + font + ';font-size:14px;line-height:22px;min-height:1000px',
+      stage: 'display:flex;align-items:flex-start;justify-content:center;gap:40px;padding:56px 40px;box-sizing:border-box;min-height:1000px;',
+      logoSrc: mode === 'dark' ? LOGO_WHITE : LOGO_BLACK,
+      panel: 'flex:0 1 340px;min-width:260px;display:flex;flex-direction:column;gap:14px;',
+      roleTitle: 'margin:6px 0 0;font-size:24px;line-height:32px;font-weight:600;color:' + t.textHi + ';',
+      roleDesc: 'margin:0;font-size:13.5px;line-height:22px;color:' + t.textToned + ';',
+      listLabel: 'font-size:11px;line-height:16px;font-weight:600;letter-spacing:0.04em;color:' + t.textMuted + ';margin-top:6px;',
+      screenList: SCREENS.map((s) => ({ label: s.label, code: s.code, pick: goto(s.id),
+        style: 'display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:9px 12px;border-radius:10px;cursor:pointer;text-align:start;font-size:13.5px;;min-height:44px;' + font + ';' +
+          (s.id === scr ? 'border:1px solid ' + t.primary + ';background:' + t.primarySoft + ';color:' + t.primary + ';font-weight:600;' : 'border:1px solid ' + t.border + ';background:' + t.bg + ';color:' + t.text + ';') })),
+      codeStyle: 'margin-inline-start:auto;font-size:11px;color:' + t.textMuted + ';font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:400;',
+      themeBtn: 'display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:44px;padding-inline:14px;border-radius:10px;border:1px solid ' + t.borderAccented + ';background:' + t.bg + ';color:' + t.text + ';cursor:pointer;font-size:13px;' + font,
+      themeWord: mode === 'dark' ? 'Light mode' : 'Dark mode',
+      toggleMode: () => this.setState({ mode: mode === 'dark' ? 'light' : 'dark' }),
+      phone: 'width:390px;height:844px;flex:none;border-radius:48px;border:11px solid ' + (mode === 'dark' ? '#2a2b30' : '#16171a') + ';background:' + t.canvas +
+        ';box-shadow:0 30px 60px -20px rgba(0,0,0,0.35);overflow:hidden;position:relative;display:flex;flex-direction:column;box-sizing:content-box;',
+      statusBar: 'height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding-inline:26px;font-size:13px;font-weight:600;color:' + t.textHi + ';',
+      screen: 'flex:1;min-height:0;overflow:hidden;padding:4px 16px 14px;display:flex;flex-direction:column;gap:10px;',
+      tabBar: 'flex:none;height:78px;display:grid;grid-template-columns:repeat(4,1fr);border-block-start:1px solid ' + t.border + ';background:' + t.bg + ';padding-bottom:14px;box-sizing:border-box;',
+      showTabs: cur.tabs !== false,
+      tabs: TABS.map((x) => {
+        const on = x.ids.indexOf(scr) !== -1;
+        return { label: x.label, icon: x.icon, pick: goto(x.ids[0]),
+          style: 'display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:none;background:transparent;cursor:pointer;font-size:11px;' + font + ';' +
+            (on ? 'color:' + t.primary + ';font-weight:600;' : 'color:' + t.textMuted + ';') };
+      }),
+      notesBox: 'flex:0 1 330px;min-width:240px;display:flex;flex-direction:column;gap:12px;',
+      notes: NOTES.map((n) => ({ h: n[0], b: n[1] })),
+      noteCard: card + ';padding:14px 16px;display:flex;flex-direction:column;gap:5px;',
+      noteH: 'font-size:13px;line-height:19px;font-weight:600;color:' + t.textHi + ';',
+      noteB: 'font-size:12.5px;line-height:20px;color:' + t.textToned + ';',
+
+      h1: 'margin:0;font-size:25px;line-height:33px;font-weight:700;color:' + t.textHi + ';',
+      sub: 'font-size:12.5px;line-height:18px;color:' + t.textToned + ';',
+      roleChip: 'margin-inline-start:auto;font-size:11.5px;line-height:17px;padding:3px 10px;border-radius:999px;border:1px solid ' + t.borderAccented + ';color:' + t.text + ';background:' + t.bg + ';flex:none;',
+      topRow: 'display:flex;align-items:flex-start;gap:8px;',
+      backRow: 'display:flex;align-items:center;gap:10px;min-height:36px;',
+      backBtn: 'width:34px;height:34px;border-radius:999px;border:none;background:' + t.bgAccented + ';color:' + t.textHi + ';display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0;',
+      backTitle: 'font-size:16px;line-height:24px;font-weight:600;color:' + t.textHi + ';',
+      card: card + ';',
+      cardPad: card + ';padding:12px 14px;',
+      pubCard: card + ';padding:9px 12px;display:flex;align-items:center;gap:10px;',
+      pubPill: P('ok') + 'border:1px solid ' + t.success + ';',
+      pubMeta: 'display:flex;flex-direction:column;font-size:11.5px;line-height:16px;color:' + t.textToned + ';',
+      big: 'font-size:28px;line-height:34px;font-weight:700;color:' + t.textHi + ';font-variant-numeric:tabular-nums;',
+      place: 'font-size:19px;line-height:26px;font-weight:700;color:' + t.textHi + ';',
+      bold: 'font-size:14px;line-height:21px;font-weight:600;color:' + t.textHi + ';',
+      muted: 'font-size:12px;line-height:18px;color:' + t.textMuted + ';',
+      toned: 'font-size:13px;line-height:20px;color:' + t.textToned + ';',
+      section: 'display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:2px;',
+      sectionH: 'font-size:14.5px;line-height:21px;font-weight:600;color:' + t.textHi + ';',
+      sectionCap: 'font-size:11px;line-height:16px;font-weight:600;letter-spacing:0.04em;color:' + t.textMuted + ';',
+      line: 'border-block-end:1px solid ' + t.borderMuted + ';',
+      btnP: btn + 'flex:1;border:none;background:' + t.primaryFill + ';color:#ffffff;',
+      btnO: btn + 'flex:1;border:1.5px solid ' + t.primary + ';background:' + t.bg + ';color:' + t.primary + ';',
+      btnRow: 'display:flex;gap:10px;',
+      pillOk: P('ok'), pillWarn: P('warn'), pillErr: P('err'), pillInfo: P('info'), pillNeutral: P('neutral'),
+      pillOutline: 'display:inline-flex;align-items:center;font-size:11.5px;line-height:17px;padding:2px 9px;border-radius:999px;border:1px solid ' + t.borderAccented + ';color:' + t.text + ';flex:none;white-space:nowrap;',
+      okBanner: 'display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:12px;background:' + t.successSoft + ';color:' + t.success + ';font-size:12.5px;line-height:19px;',
+      infoBox: 'padding:10px 12px;border-radius:12px;border:1px solid ' + t.border + ';background:' + t.bg + ';font-size:12px;line-height:19px;color:' + t.textToned + ';',
+      seg: 'display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:12px;background:' + t.bgAccented + ';',
+      inbox: INBOX.map((m, i) => ({ h: m[0], b: m[1], at: m[2], unread: m[3] === true,
+        style: 'display:flex;gap:10px;padding:12px 14px;' + (i < INBOX.length - 1 ? 'border-block-end:1px solid ' + t.borderMuted + ';' : '') })),
+      dot: 'width:8px;height:8px;border-radius:999px;background:' + t.primary + ';flex:none;margin-top:6px;',
+      dotOff: 'width:8px;height:8px;flex:none;',
+      profileName: PROFILE[0], profileRole: PROFILE[1], profileScope: PROFILE[2],
+      avatar: 'width:56px;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;background:' + t.primaryFill + ';color:#ffffff;flex:none;',
+      themeSeg: [['light', 'Light'], ['dark', 'Dark']].map((x) => ({ label: x[1], pick: () => this.setState({ mode: x[0] }),
+        style: 'min-height:44px;border:none;border-radius:10px;cursor:pointer;font-size:13px;' + font + ';' + (x[0] === mode ? 'background:' + t.bg + ';color:' + t.textHi + ';font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,0.12);' : 'background:transparent;color:' + t.textToned + ';') })),
+      profRow: 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;font-size:13.5px;color:' + t.text + ';',
+      signOut: 'color:' + t.error + ';font-weight:600;',
+      s_today: scr === 'today',
+      s_plan: scr === 'plan',
+      s_backup: scr === 'backup',
+      s_arrive: scr === 'arrive',
+      s_visit: scr === 'visit',
+      s_sample: scr === 'sample',
+      s_inbox: scr === 'inbox',
+      s_profile: scr === 'profile',
+      goToday: goto('today'), goPlan: goto('plan'), goBackup: goto('backup'), goArrive: goto('arrive'), goVisit: goto('visit'), goSample: goto('sample'),
+      upcoming: UPCOMING.map((u, i) => ({ n: u[0], name: u[1], time: u[2], meta: u[3], alt: u[4],
+        style: 'display:flex;gap:12px;padding:10px 12px;' + (i < UPCOMING.length - 1 ? 'border-block-end:1px solid ' + t.borderMuted + ';' : '') })),
+      stops: STOPS.map((u, i) => ({ n: u[0], name: u[1], time: u[2], meta: u[3], tag: u[4], cur: i === 0, notCur: i !== 0,
+        style: 'display:flex;align-items:center;gap:12px;padding:9px 12px;' + (i < STOPS.length - 1 ? 'border-block-end:1px solid ' + t.borderMuted + ';' : '') })),
+      num: 'font-size:15px;font-weight:700;color:' + t.textHi + ';width:16px;flex:none;',
+      opts: OPTS.map((o) => ({ tag: o.tag, name: o.name, min: o.min, meta: o.meta, pillText: o.pill, note: o.note, hasNote: o.note !== '',
+        pill: P(o.tone) + 'border:1px solid currentColor;', pick: () => this.setState({ bk: o.n }), on: o.n === bk,
+        radio: 'width:16px;height:16px;border-radius:999px;box-sizing:border-box;flex:none;' + (o.n === bk ? 'border:5px solid ' + t.primary + ';' : 'border:1.5px solid ' + t.borderAccented + ';'),
+        style: card + ';padding:11px 13px;display:flex;flex-direction:column;gap:5px;text-align:start;cursor:pointer;' + font + ';' + (o.n === bk ? 'border:1.5px solid ' + t.primary + ';' : '') })),
+      activateLabel: 'Review and activate the option ' + bk,
+      activate: () => this.setState({ bkDone: true, scr: 'today' }),
+      bkDone: bkDone,
+      bkName: bkOpt.name,
+      nextName: bkDone ? bkOpt.name : 'Al Nour Hotel',
+      nextMeta: bkDone ? 'Alternative activated · ' + bkOpt.meta.split(' · ').slice(0, 2).join(' · ') : 'Satisfaction survey · Target 6',
+      sent: sent,
+      sentText: 'Recorded ' + n + ' samples at Al Nour Hotel. Next stop: Al Safa camp 10:00.',
+      done: sent ? 10 + n : 10,
+      n: String(n),
+      minus: () => this.setState({ n: Math.max(0, n - 1) }),
+      plus: () => this.setState({ n: Math.min(6, n + 1) }),
+      nOf: n + ' of 6',
+      nBar: 'height:6px;border-radius:999px;background:' + t.bgAccented + ';overflow:hidden;',
+      nFill: 'height:100%;width:' + Math.round(n / 6 * 100) + '%;background:' + t.primaryFill + ';border-radius:999px;',
+      stepBtn: 'width:54px;height:54px;border-radius:999px;border:2px solid ' + t.primary + ';background:' + t.bg + ';color:' + t.primary + ';cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;padding:0;',
+      bigN: 'font-size:56px;line-height:60px;font-weight:700;color:' + t.textHi + ';font-variant-numeric:tabular-nums;min-width:70px;text-align:center;',
+      submit: () => this.setState({ sent: true, scr: 'today' }),
+      mapBg: 'fill:' + (mode === 'dark' ? '#1d1e22' : '#eef0f3'),
+      block: 'fill:' + (mode === 'dark' ? '#26272c' : '#ffffff'),
+      park: 'fill:' + (mode === 'dark' ? 'rgba(52,211,153,0.16)' : 'rgba(6,95,70,0.10)'),
+      route: 'fill:none;stroke:' + t.s3 + ';stroke-width:7;stroke-linecap:round;stroke-linejoin:round',
+      pinFill: 'fill:' + t.s3,
+      pinDot: 'fill:#ffffff',
+      mapPill: 'position:absolute;top:10px;inset-inline-start:50%;transform:translateX(50%);background:' + t.bg + ';border:1px solid ' + t.border + ';border-radius:10px;padding:5px 12px;font-size:13.5px;font-weight:600;color:' + t.textHi + ';box-shadow:' + t.shadowPop + ';',
+      mapBack: 'position:absolute;top:10px;inset-inline-start:0;width:38px;height:38px;border-radius:999px;border:1px solid ' + t.border + ';background:' + t.bg + ';color:' + t.textHi + ';display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;',
+      sheet: card + ';border-radius:20px 20px 14px 14px;padding:16px;display:flex;flex-direction:column;gap:8px;margin-top:-30px;position:relative;',
+      grab: 'width:40px;height:4px;border-radius:999px;background:' + t.borderAccented + ';align-self:center;',
+      workCard: card + ';padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;text-align:start;' + font + ';',
+      workIcon: 'width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:' + t.primarySoft + ';color:' + t.primary + ';',
+      roleName: ROLE_NAME,
+      yes: true,
+      no: false
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مؤشرات — سير الاعتماد</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@media (min-width:860px){[data-frame-nav]{position:sticky !important;top:0;align-self:flex-start !important;height:100vh;box-sizing:border-box;overflow-y:auto;scrollbar-width:thin}}
+[data-shell="app"] h1{font-size:28px !important;line-height:36px !important;font-weight:600 !important}
+[data-theme="base"] a,[data-theme="base"] button,[data-theme="base"] input,[data-theme="base"] select,[data-theme="base"] textarea{transition:background-color .15s ease,color .15s ease,border-color .15s ease,box-shadow .2s ease,transform .15s ease,filter .15s ease}
+[data-theme="base"] button:not(:disabled):hover{filter:brightness(0.96)}
+[data-theme="base"] button:not(:disabled):active{transform:translateY(1px)}
+[data-theme="base"] a:focus-visible,[data-theme="base"] button:focus-visible,[data-theme="base"] [tabindex]:focus-visible{outline:2px solid #4f46e5 !important;outline-offset:2px}
+[data-theme="base"] input:focus,[data-theme="base"] textarea:focus,[data-theme="base"] select:focus{outline:none;border-color:#4f46e5 !important;box-shadow:0 0 0 3px rgba(79,70,229,.15) !important}
+[data-theme="base"] ::selection{background:rgba(79,70,229,.18)}
+[data-theme="base"] [data-frame-nav] a:not([aria-current="page"]):hover{background:var(--frame-hover) !important;color:var(--frame-hover-ink) !important}
+[data-theme="base"] [data-frame-nav] button:hover{background:var(--frame-hover) !important;filter:none}
+[data-theme="base"] [data-lift]{transition:transform .2s ease,box-shadow .2s ease}
+[data-theme="base"] [data-lift]:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(17,24,39,.35)}
+[data-stretch]::after{content:"";position:absolute;inset:0}
+[data-theme="base"] li:has([data-stretch]):hover{background:var(--frame-hover)}
+[data-theme="custom"] li:has([data-stretch]):hover{background:rgba(124,116,255,0.06)}
+[style*="--hit"]::after{content:"";position:absolute;inset-block:min(0px,calc(50% - 22px));inset-inline:min(0px,calc(50% - 22px))}
+@media (prefers-reduced-motion:reduce){[data-theme="base"] [data-lift]:hover{transform:none}[data-theme="base"] button:not(:disabled):active{transform:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&amp;display=swap" rel="stylesheet">
+</helmet>
+<div data-theme="base" data-shell="app" style="{{shell}}">
+  <div style="display:flex;flex-wrap:wrap;min-height:1120px">
+
+    <!-- Sidebar -->
+    <nav aria-label="التنقل الرئيسي" data-frame-nav style="{{fn.style}}">
+      <!-- frame:ornament -->
+      <sc-if value="{{fn.full}}" hint-placeholder-val="{{fYes}}">
+        <div style="display:flex;align-items:center;gap:8px;padding:2px 4px">
+          <img src="{{fn.logo}}" alt="مؤشرات" style="height:26px;width:auto;display:block">
+          <button type="button" onClick="{{fn.toggleNav}}" aria-expanded="true" aria-label="{{fn.navLabel}}" title="{{fn.navLabel}}" style="{{fn.collapseBtn}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+          </button>
+        </div>
+
+        <button type="button" aria-label="تبديل الجهة، الحالية: أمانة العاصمة المقدسة" style="{{fn.org}}">
+          <span aria-hidden="true" style="{{fn.orgMark}}">أ</span>
+          <span style="display:flex;flex-direction:column;min-width:0;flex:1;text-align:start">
+            <span style="{{fn.orgName}}">أمانة العاصمة المقدسة</span>
+            <span style="{{fn.orgMeta}}">مساحة العمل · 24 عضوًا</span>
+          </span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;opacity:0.6"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"></path></svg>
+        </button>
+
+        <a href="AppLauncher.dc.html" style="{{fn.search}}">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span style="flex:1;min-width:0">{{fn.searchLabel}}</span>
+          <kbd dir="ltr" style="{{fn.kbd}}">⌘K</kbd>
+        </a>
+
+        <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+          <sc-for list="{{fn.groups}}" as="fg" hint-placeholder-count="2">
+            <span style="{{fg.labelStyle}}">{{fg.title}}</span>
+            <sc-for list="{{fg.items}}" as="fi" hint-placeholder-count="6">
+              <a href="{{fi.href}}" aria-current="{{fi.current}}" style="{{fi.style}}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{fi.iconStyle}}"><path d="{{fi.icon}}"></path></svg>
+                <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{fi.label}}</span>
+                <span aria-hidden="true" style="{{fi.mark}}"></span>
+              </a>
+            </sc-for>
+          </sc-for>
+        </div>
+
+        <div style="{{fn.plan}}">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="{{fn.planName}}">الخطة القياسية</span>
+            <span style="{{fn.planChip}}">تجربة · 11 يومًا</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:18px">
+              <span style="{{fn.planLabel}}">{{fn.creditLabel}}</span>
+              <span style="{{fn.planValue}}">62%</span>
+            </div>
+            <span role="meter" aria-label="{{fn.creditLabel}}" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" style="{{fn.meter}}"><span style="{{fn.meterFill}}"></span></span>
+          </div>
+          <a href="Billing.dc.html" style="{{fn.planLink}}">ترقية الخطة</a>
+        </div>
+
+        <div style="{{fn.userRow}}">
+          <a href="Settings.dc.html" style="{{fn.user}}">
+            <span aria-hidden="true" style="{{fn.avatar}}">ب</span>
+            <span style="display:flex;flex-direction:column;min-width:0">
+              <span style="{{fn.userName}}">البراء حبيب الله</span>
+              <span style="{{fn.userRole}}">مالك المساحة</span>
+            </span>
+          </a>
+          <button type="button" onClick="{{toggleMode}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" style="{{fn.iconBtn}}">
+            <sc-if value="{{isDark}}" hint-placeholder-val="{{fNo}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"></path></svg>
+            </sc-if>
+            <sc-if value="{{isLight}}" hint-placeholder-val="{{fYes}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"></path></svg>
+            </sc-if>
+          </button>
+          <a href="PageApprovalsEn.dc.html" aria-label="التبديل إلى الإنجليزية" title="التبديل إلى الإنجليزية" style="{{fn.iconBtn}};display:inline-flex;align-items:center;justify-content:center;text-decoration:none"><span dir="ltr">En</span></a>
+        </div>
+      </sc-if>
+      <sc-if value="{{fn.mini}}" hint-placeholder-val="{{fNo}}">
+        <button type="button" onClick="{{fn.toggleNav}}" aria-expanded="false" aria-label="{{fn.navLabel}}" title="{{fn.navLabel}}" style="{{fn.railBtn}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <button type="button" aria-label="تبديل الجهة، الحالية: أمانة العاصمة المقدسة" title="أمانة العاصمة المقدسة" style="{{fn.railOrg}}">
+          <span aria-hidden="true" style="{{fn.orgMark}}">أ</span>
+        </button>
+        <a href="AppLauncher.dc.html" aria-label="{{fn.searchLabel}} (⌘K)" title="{{fn.searchLabel}} ⌘K" style="{{fn.railSearch}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        </a>
+        <sc-for list="{{fn.groups}}" as="fg" hint-placeholder-count="2">
+          <span aria-hidden="true" style="{{fg.miniSep}}"></span>
+          <sc-for list="{{fg.items}}" as="fi" hint-placeholder-count="6">
+            <a href="{{fi.href}}" aria-current="{{fi.current}}" aria-label="{{fi.label}}" title="{{fi.label}}" style="{{fi.miniStyle}}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{fi.iconStyle}}"><path d="{{fi.icon}}"></path></svg>
+              <span aria-hidden="true" style="{{fi.miniMark}}"></span>
+            </a>
+          </sc-for>
+        </sc-for>
+        <a href="Billing.dc.html" aria-label="{{fn.creditLabel}}: 62%، ترقية الخطة" title="{{fn.creditLabel}}: 62%" style="{{fn.railCredit}}">
+          <svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke-width="3.5" style="{{fn.ringTrack}}"></circle><circle cx="18" cy="18" r="14" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="54.5 88" transform="rotate(-90 18 18)" style="{{fn.ringFill}}"></circle></svg>
+        </a>
+        <a href="Settings.dc.html" aria-label="البراء حبيب الله، مالك المساحة" title="البراء حبيب الله" style="{{fn.railUser}}">
+          <span aria-hidden="true" style="{{fn.avatar}}">ب</span>
+        </a>
+        <button type="button" onClick="{{toggleMode}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" style="{{fn.iconBtn}}">
+          <sc-if value="{{isDark}}" hint-placeholder-val="{{fNo}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"></path></svg>
+          </sc-if>
+          <sc-if value="{{isLight}}" hint-placeholder-val="{{fYes}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"></path></svg>
+          </sc-if>
+        </button>
+      </sc-if>
+    </nav>
+
+
+    <!-- Content -->
+    <div style="{{content}}">
+      <header style="{{fb.style}}">
+        <nav aria-label="مسار الصفحة" style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
+          <a href="{{fb.rootHref}}" style="{{fb.crumbLink}}">{{fb.root}}</a>
+          <span aria-hidden="true" style="{{fb.sep}}"></span>
+          <span aria-current="page" style="{{fb.crumbCur}}">{{fb.current}}</span>
+        </nav>
+        <span style="{{fb.date}}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="{{fb.dateIcon}}"></path></svg>
+          <span>{{fb.dateText}}</span>
+        </span>
+        <button type="button" aria-label="الإشعارات، 3 جديدة" title="الإشعارات" style="{{fb.iconBtn}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+          <span aria-hidden="true" style="{{fb.dot}}"></span>
+        </button>
+        <!-- frame:weave -->
+      </header>
+
+
+
+      <div style="{{head}}">
+        <span style="{{tile}}">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{glyph}}"></path></svg>
+        </span>
+        <div style="flex:1;min-width:260px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <h1 style="{{h1}}">{{label}}</h1>
+            <span style="{{catChip}}">{{cat}}</span>
+            <sc-if value="{{isRoadmap}}" hint-placeholder-val="{{yes}}">
+              <span style="{{roadChip}}">في الخارطة</span>
+            </sc-if>
+          </div>
+          <p style="{{lede}}">{{desc}}</p>
+        </div>
+        <button style="{{secondaryBtn}}">{{secondary}}</button>
+        <button style="{{primaryBtn}}">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+          {{primary}}
+        </button>
+      </div>
+
+      <sc-if value="{{isExpired}}" hint-placeholder-val="{{no}}">
+        <div style="{{errBanner}}">
+          <span>انتهى ترخيص هذه الإضافة. بياناتك محفوظة وتُعرض للقراءة فقط حتى التجديد.</span>
+          <a href="Billing.dc.html" style="{{bannerBtn}}">تجديد الترخيص</a>
+        </div>
+      </sc-if>
+      <sc-if value="{{isInactive}}" hint-placeholder-val="{{no}}">
+        <div style="{{warnBanner}}">
+          <span>الإضافة مثبّتة لكنها غير مفعّلة، فلا تعمل حتى تفعّلها.</span>
+          <button onClick="{{activate}}" style="{{bannerBtn}}">تفعيل</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{isActivated}}" hint-placeholder-val="{{no}}">
+        <div style="{{okBanner}}">
+          <span>فُعِّلت الإضافة، وستظهر في الشريط الجانبي ومشغّل التطبيقات.</span>
+        </div>
+      </sc-if>
+
+      <div style="{{kpiRow}}">
+        <sc-for list="{{kpis}}" as="k" hint-placeholder-count="4">
+          <div style="{{kpiBox}}">
+            <span style="{{kpiLabel}}">{{k.label}}</span>
+            <span style="{{kpiValue}}"><bdi>{{k.value}}</bdi></span>
+            <sc-if value="{{k.hasNote}}" hint-placeholder-val="{{no}}">
+              <span style="{{kpiNote}}">{{k.note}}</span>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="{{listCard}}">
+        <div style="{{listBar}}">
+          <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+            <button onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
+          </sc-for>
+          <span style="{{count}}">{{countText}}</span>
+        </div>
+        <div style="{{thead}}">
+          <sc-for list="{{cols}}" as="h" hint-placeholder-count="5">
+            <span>{{h}}</span>
+          </sc-for>
+          <span>الحالة</span>
+        </div>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+          <div style="{{r.style}}">
+            <span style="{{firstCell}}"><bdi>{{r.first}}</bdi></span>
+            <sc-for list="{{r.rest}}" as="x" hint-placeholder-count="4">
+              <span style="{{cellStyle}}"><bdi>{{x.v}}</bdi></span>
+            </sc-for>
+            <span style="{{r.pill}}">{{r.status}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["light","dark"],"default":"light","section":"المظهر"},"$preview":{"width":1280,"height":1120}}'>
+const LOGO_BLACK = 'assets/4e623b9718c7a74868b4879d43d1a7f8.svg';
+const LOGO_WHITE = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+const LIGHT = {
+  canvas: '#f9fafb', bg: '#ffffff', bgMuted: '#f9fafb', bgElevated: '#f3f4f6', bgAccented: '#e5e7eb',
+  border: '#e5e7eb', borderMuted: '#f3f4f6', borderAccented: '#d1d5db',
+  text: '#374151', textHi: '#111827', textToned: '#4b5563', textMuted: '#58606e',
+  primary: '#4f46e5', primaryFill: '#4f46e5', primarySoft: 'rgba(79,70,229,0.10)',
+  primaryTint: 'rgba(79,70,229,0.05)', primaryRing: 'rgba(79,70,229,0.25)', neutralSoft: '#f3f4f6',
+  success: '#065f46', successSoft: 'rgba(6,95,70,0.10)',
+  info: '#1d4ed8', infoSoft: 'rgba(29,78,216,0.10)',
+  warning: '#92400e', warningSoft: 'rgba(146,64,14,0.10)', warningRing: 'rgba(146,64,14,0.25)',
+  error: '#a52421', errorSoft: 'rgba(165,36,33,0.10)', errorRing: 'rgba(165,36,33,0.30)',
+  s1: '#4f46e5', s2: '#0697ab', s3: '#d97706', s4: '#7c3aed',
+  grid: '#f3f4f6', axis: '#d1d5db',
+  scrim: 'rgba(17,24,39,0.45)',
+  shadowCard: '0 1px 2px 0 rgba(17,24,39,0.04)',
+  shadowPop: '0 12px 32px -8px rgba(17,24,39,0.22), 0 2px 8px -2px rgba(17,24,39,0.10)'
+};
+const DARK = {
+  canvas: '#0f0f12', bg: '#16171a', bgMuted: '#1b1c1f', bgElevated: '#222326', bgAccented: '#2f3034',
+  border: '#27272b', borderMuted: '#1e1f22', borderAccented: '#393a3f',
+  text: '#dddee1', textHi: '#f4f5f7', textToned: '#c3c4c8', textMuted: '#a0a1a7',
+  primary: '#818cf8', primaryFill: '#4f46e5', primarySoft: 'rgba(129,140,248,0.14)',
+  primaryTint: 'rgba(129,140,248,0.07)', primaryRing: 'rgba(129,140,248,0.30)', neutralSoft: '#222326',
+  success: '#34d399', successSoft: 'rgba(52,211,153,0.14)',
+  info: '#60a5fa', infoSoft: 'rgba(96,165,250,0.14)',
+  warning: '#fbbf24', warningSoft: 'rgba(251,191,36,0.14)', warningRing: 'rgba(251,191,36,0.30)',
+  error: '#ff8b7e', errorSoft: 'rgba(255,139,126,0.14)', errorRing: 'rgba(255,139,126,0.30)',
+  s1: '#6366f1', s2: '#0697ab', s3: '#d97706', s4: '#a78bfa',
+  grid: '#1e1f22', axis: '#393a3f',
+  scrim: 'rgba(0,0,0,0.60)',
+  shadowCard: 'none',
+  shadowPop: '0 12px 32px -8px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.05)'
+};
+function tokenVars(t) {
+  return Object.keys(t)
+    .map((k) => '--' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()) + ':' + t[k])
+    .join(';');
+}
+const NAV_GROUPS = [
+  { title: 'عام', items: [
+    { label: 'التطبيقات', href: 'Apps.dc.html', icon: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' },
+    { label: 'لوحة التحكم', href: 'Home.dc.html', icon: 'M3 3v18h18M7 15v3M12 10v8M17 6v12' },
+    { label: 'اسأل مؤشرات', href: 'ChatStart.dc.html', icon: 'M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 0 1 3.6 11.5 8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z' },
+    { label: 'الاستبيانات', href: 'SurveyCreate.dc.html', icon: 'M9 3h6v3H9zM6 5h2v2h8V5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z' },
+    { label: 'التحليلات', href: 'DashboardFree.dc.html', icon: 'M21 12a9 9 0 1 1-9-9v9h9Z' },
+    { label: 'منشئ اللوحات', href: 'DashboardBuilder.dc.html', icon: 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z' },
+    { label: 'التقارير', href: 'ReportBuilder.dc.html', icon: 'M4 3h11l5 5v13H4zM15 3v5h5M8 13h8M8 17h5' },
+    { label: 'التخطيط الميداني', href: 'TeamPlanning.dc.html', icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9' }
+  ]},
+  { title: 'الصلاحيات', items: [
+    { label: 'إدارة المنصّة', href: 'EnterpriseAdmin.dc.html', icon: 'M12 3 4 7v6c0 4.4 3.4 7.6 8 8 4.6-.4 8-3.6 8-8V7l-8-4ZM9.5 12l1.8 1.8 3.5-3.5' },
+    { label: 'متجر الإضافات', href: 'Marketplace.dc.html', icon: 'M20.5 7.3 12 12l-8.5-4.7M12 22V12M20.5 16.7v-9.4a1 1 0 0 0-.5-.87l-7.5-4.16a1 1 0 0 0-1 0L4 6.43a1 1 0 0 0-.5.87v9.4a1 1 0 0 0 .5.87l7.5 4.16a1 1 0 0 0 1 0l7.5-4.16a1 1 0 0 0 .5-.87Z' },
+    { label: 'الاشتراك والفوترة', href: 'Billing.dc.html', icon: 'M3 10h18M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7 15h4' },
+    { label: 'الإعدادات', href: 'Settings.dc.html', icon: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19.4 15a1.7 1.7 0 0 0 .34 1.87a2 2 0 1 1-2.83 2.83a1.7 1.7 0 0 0-2.87 1.22V21a2 2 0 1 1-4 0a1.7 1.7 0 0 0-2.87-1.22a2 2 0 1 1-2.83-2.83A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4a1.7 1.7 0 0 0 1.22-2.87a2 2 0 1 1 2.83-2.83A1.7 1.7 0 0 0 10 3a2 2 0 1 1 4 0a1.7 1.7 0 0 0 2.87 1.22a2 2 0 1 1 2.83 2.83A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z' }
+  ]}
+];
+
+const APP = {"id": "approvals", "file": "PageApprovals.dc.html", "label": "سير الاعتماد", "cat": "الإنتاجية", "g": "flow", "desc": "الاستبيان والتقرير والخطة تمرّ على المراجِع ثم صاحب الصلاحية قبل النشر.", "primary": "طلب اعتماد", "secondary": "تعديل المسار", "kpis": [["بانتظار قرارك", "3", ""], ["بانتظار آخرين", "7", ""], ["معتمدة هذا الشهر", "24", ""], ["متوسط زمن الاعتماد", "يوم و4 ساعات", ""]], "cols": ["الطلب", "النوع", "مقدّم الطلب", "المرحلة", "منذ"], "rows": [["نشر استبيان رضا زوّار الرصيفة", "استبيان", "سارة القحطاني", "المراجعة", "3 ساعات", "بانتظار قرارك"], ["تقرير أكتوبر لأمانة العاصمة", "تقرير", "خالد العتيبي", "الاعتماد النهائي", "يوم", "بانتظار قرارك"], ["خطة مكة — الإصدار 4", "خطة ميدانية", "فهد الحربي", "المراجعة", "يومان", "بانتظار قرارك"], ["استطلاع التجّار", "استبيان", "نورة الشهري", "المراجعة القانونية", "يومان", "بانتظار آخرين"], ["تقرير سبتمبر", "تقرير", "خالد العتيبي", "—", "5 أيام", "معتمد"], ["استطلاع الموظفين", "استبيان", "سارة القحطاني", "المراجعة", "أسبوع", "مرفوض"]], "tones": {"بانتظار قرارك": "warning", "بانتظار آخرين": "info", "معتمد": "success", "مرفوض": "error"}, "real": false, "state": "", "fill": ["#818cf8", "#4f46e5"], "glyph": "M6 3v6M6 15v6M18 9v6M6 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM18 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM18 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM9 12h6"};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { mode: null, f: 'الكل', on: false };
+  }
+  renderVals() {
+    return __frameLayer(this.__frameVals(), this);
+  }
+  __frameVals() {
+    const mode = this.state.mode ?? this.props.mode ?? 'light';
+    const t = mode === 'dark' ? DARK : LIGHT;
+    const font = "font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif";
+    const navBase = 'display:flex;align-items:center;gap:11px;height:40px;padding-inline:12px;border-radius:8px;font-size:14px;text-decoration:none;';
+    const card = 'background:' + t.bg + ';border:1px solid ' + t.border + ';border-radius:12px;box-shadow:' + t.shadowCard;
+    const statuses = APP.rows.map((r) => r[r.length - 1]).filter((s, i, a) => a.indexOf(s) === i);
+    const filters = ['الكل'].concat(statuses);
+    const f = filters.indexOf(this.state.f) !== -1 ? this.state.f : 'الكل';
+    const on = this.state.on === true;
+    const shown = APP.rows.filter((r) => f === 'الكل' || r[r.length - 1] === f);
+    const tone = (s) => {
+      const k = APP.tones[s] || 'neutral';
+      return k === 'success' ? [t.success, t.successSoft] : k === 'warning' ? [t.warning, t.warningSoft]
+        : k === 'error' ? [t.error, t.errorSoft] : k === 'info' ? [t.info, t.infoSoft] : [t.textToned, t.neutralSoft];
+    };
+    const ncol = APP.cols.length;
+    const gridCols = 'grid-template-columns:minmax(0,2.3fr) repeat(' + (ncol - 1) + ',minmax(0,1fr)) 132px;';
+    const btn = 'display:inline-flex;align-items:center;gap:7px;height:38px;padding-inline:15px;border-radius:9px;font-size:13.5px;font-weight:500;cursor:pointer;flex:none;text-decoration:none;' + font + ';';
+
+    return {
+      shell: tokenVars(t) + ';background:var(--canvas);color:var(--text);' + font +
+        ';font-size:14px;line-height:22px;min-height:1120px',
+      logoSrc: mode === 'dark' ? LOGO_WHITE : LOGO_BLACK,
+      planCard: 'margin-top:12px;background:' + t.bgMuted + ';border:1px solid ' + t.border +
+        ';border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;gap:4px;',
+      sidebar: 'flex:1 1 240px;max-width:240px;background:' + t.bg + ';border-inline-end:1px solid ' + t.border +
+        ';padding:14px 10px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;',
+      brandRow: 'display:flex;align-items:center;gap:8px;padding:2px 6px 4px;',
+      hamburger: 'width:30px;height:30px;border-radius:8px;border:1px solid ' + t.border + ';background:' + t.bg +
+        ';color:' + t.textToned + ';cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;margin-inline-start:auto;',
+      groupLabel: 'font-size:11px;line-height:16px;font-weight:600;letter-spacing:0.04em;color:' + t.textMuted +
+        ';padding:10px 10px 4px;',
+      navGroups: NAV_GROUPS.map((g) => ({
+        title: g.title,
+        items: g.items.map((n) => ({
+          label: n.label, href: n.href, icon: n.icon,
+          style: 'display:flex;align-items:center;gap:10px;height:38px;padding-inline:10px;border-radius:8px;font-size:13.5px;text-decoration:none;' +
+            (n.label === 'التطبيقات'
+              ? 'background:' + t.primarySoft + ';color:' + t.primary + ';font-weight:500;box-shadow:inset 0 0 0 1px ' + t.primary + ';'
+              : 'color:' + t.text + ';')
+        }))
+      })),
+      bottomBar: 'margin-top:4px;padding-top:10px;border-block-start:1px solid ' + t.borderMuted +
+        ';display:flex;align-items:center;gap:6px;',
+      userBtn: 'flex:1;min-width:0;display:flex;align-items:center;gap:7px;height:34px;padding-inline:8px;border-radius:8px;font-size:12.5px;color:' +
+        t.text + ';text-decoration:none;',
+      bottomIcon: 'width:34px;height:34px;border-radius:8px;border:none;background:transparent;color:' + t.textToned +
+        ';cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;',
+      langBtn: 'height:34px;min-width:34px;padding-inline:8px;border-radius:8px;border:none;background:transparent;color:' +
+        t.textToned + ';cursor:pointer;font-size:12.5px;font-weight:500;flex:none;' + font,
+      planName: 'الخطة القياسية · تجربة',
+      planNote: 'إضافات الخطة المميّزة تعمل في وضع التجربة',
+      themeWord: mode === 'dark' ? 'الوضع الفاتح' : 'الوضع الداكن',
+      themeButton: 'display:inline-flex;align-items:center;gap:7px;height:38px;padding-inline:14px;border-radius:8px;border:1px solid ' +
+        t.borderAccented + ';background:' + t.bg + ';color:' + t.text + ';cursor:pointer;flex:none;' + font,
+      isDark: mode === 'dark',
+      isLight: mode !== 'dark',
+      themeLabel: mode === 'dark' ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن',
+      toggleMode: () => this.setState({ mode: mode === 'dark' ? 'light' : 'dark' }),
+      navOn: navBase + 'background:' + t.primarySoft + ';color:' + t.primary + ';font-weight:500;',
+      navOff: navBase + 'color:' + t.text + ';',
+      content: 'flex:999 1 560px;min-width:0;max-width:1240px;padding:22px 32px 44px;box-sizing:border-box;display:flex;flex-direction:column;gap:18px;',
+      crumb: 'display:flex;align-items:center;gap:6px;font-size:12.5px;color:' + t.textMuted + ';',
+      crumbLink: 'color:' + t.primary + ';text-decoration:none;',
+      label: APP.label,
+      desc: APP.desc,
+      head: 'display:flex;align-items:center;gap:16px;flex-wrap:wrap;',
+      tile: 'width:56px;height:56px;border-radius:15px;display:flex;align-items:center;justify-content:center;flex:none;color:#ffffff;background:linear-gradient(135deg,' +
+        APP.fill[0] + ',' + APP.fill[1] + ');box-shadow:0 8px 18px -8px ' + APP.fill[1] + ';' + (APP.state && !on ? 'filter:grayscale(0.8);opacity:0.55;' : ''),
+      glyph: APP.glyph,
+      h1: 'margin:0;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-0.01em;color:' + t.textHi + ';',
+      lede: 'margin:3px 0 0;font-size:13.5px;line-height:21px;color:' + t.textToned + ';max-width:640px;',
+      catChip: 'font-size:11.5px;line-height:17px;padding:2px 9px;border-radius:999px;background:' + t.neutralSoft + ';color:' + t.textToned + ';flex:none;',
+      cat: APP.cat,
+      isRoadmap: !APP.real,
+      roadChip: 'font-size:11.5px;line-height:17px;padding:2px 9px;border-radius:999px;background:' + t.infoSoft + ';color:' + t.info + ';flex:none;',
+      primary: APP.primary,
+      secondary: APP.secondary,
+      primaryBtn: btn + 'border:none;background:' + t.primaryFill + ';color:#ffffff;' + (APP.state && !on ? 'opacity:0.45;cursor:not-allowed;' : ''),
+      secondaryBtn: btn + 'border:1px solid ' + t.borderAccented + ';background:' + t.bg + ';color:' + t.text + ';',
+      isExpired: APP.state === 'expired',
+      isInactive: APP.state === 'inactive' && !on,
+      isActivated: APP.state === 'inactive' && on,
+      activate: () => this.setState({ on: true }),
+      warnBanner: 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;border:1px solid ' + t.warningRing + ';background:' + t.warningSoft + ';color:' + t.warning + ';font-size:13.5px;line-height:21px;',
+      errBanner: 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;border:1px solid ' + t.errorRing + ';background:' + t.errorSoft + ';color:' + t.error + ';font-size:13.5px;line-height:21px;',
+      okBanner: 'display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;background:' + t.successSoft + ';color:' + t.success + ';font-size:13.5px;line-height:21px;',
+      bannerBtn: btn + 'height:32px;border:1px solid currentColor;background:' + t.bg + ';color:inherit;margin-inline-start:auto;',
+      kpiRow: 'display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;',
+      kpis: APP.kpis.map((k) => ({ label: k[0], value: k[1], note: k[2], hasNote: k[2] !== '' })),
+      kpiBox: card + ';padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0;',
+      kpiLabel: 'font-size:12.5px;line-height:18px;color:' + t.textMuted + ';',
+      kpiValue: 'font-size:22px;line-height:30px;font-weight:600;color:' + t.textHi + ';font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;',
+      kpiNote: 'font-size:12px;line-height:17px;color:' + t.textMuted + ';',
+      listCard: card + ';overflow:hidden;',
+      listBar: 'display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:12px 16px;border-block-end:1px solid ' + t.border + ';',
+      chips: filters.map((x) => ({
+        label: x,
+        pick: () => this.setState({ f: x }),
+        style: 'height:30px;padding-inline:12px;border-radius:999px;cursor:pointer;font-size:12.5px;flex:none;' + font + ';border:1px solid ' +
+          (x === f ? t.primary + ';background:' + t.primarySoft + ';color:' + t.primary + ';font-weight:500;'
+                   : t.border + ';background:' + t.bg + ';color:' + t.text + ';')
+      })),
+      countText: shown.length + ' من ' + APP.rows.length,
+      count: 'margin-inline-start:auto;font-size:12px;color:' + t.textMuted + ';',
+      thead: 'display:grid;' + gridCols + 'gap:12px;padding:10px 16px;background:' + t.bgMuted + ';border-block-end:1px solid ' + t.border +
+        ';font-size:12px;line-height:18px;font-weight:600;color:' + t.textMuted + ';',
+      cols: APP.cols,
+      rows: shown.map((r, i) => {
+        const s = r[r.length - 1];
+        const c = tone(s);
+        return {
+          first: r[0],
+          rest: r.slice(1, r.length - 1).map((x) => ({ v: x })),
+          status: s,
+          pill: 'justify-self:start;font-size:11.5px;line-height:17px;padding:2px 9px;border-radius:999px;background:' + c[1] + ';color:' + c[0] + ';white-space:nowrap;',
+          style: 'display:grid;' + gridCols + 'gap:12px;align-items:center;padding:13px 16px;font-size:13.5px;line-height:20px;color:' + t.text +
+            ';' + (i < shown.length - 1 ? 'border-block-end:1px solid ' + t.borderMuted + ';' : '')
+        };
+      }),
+      firstCell: 'color:' + t.textHi + ';font-weight:500;min-width:0;',
+      cellStyle: 'min-width:0;color:' + t.textToned + ';',
+      yes: true,
+      no: false
+    };
+  }
+}
+
+/* ---- app frame: the same sidebar and top bar in every theme ---- */
+const __FRAME_THEME = 'base';
+const __FRAME_CUR = "apps";
+const __FRAME_CRUMB = {"root": "التطبيقات", "href": "Apps.dc.html", "current": "سير الاعتماد"};
+const __FRAME_MINI = false;
+const __FRAME_EDGE = false;
+const __FRAME_NAV = [
+ {
+  "title": "عام",
+  "items": [
+   {
+    "id": "apps",
+    "label": "التطبيقات",
+    "href": "Apps.dc.html",
+    "icon": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"
+   },
+   {
+    "id": "home",
+    "label": "لوحة التحكم",
+    "href": "Home.dc.html",
+    "icon": "M3 3v18h18M7 15v3M12 10v8M17 6v12"
+   },
+   {
+    "id": "ask",
+    "label": "اسأل مؤشرات",
+    "href": "ChatStart.dc.html",
+    "icon": "M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 0 1 3.6 11.5 8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z",
+    "customLabel": "سعود",
+    "customIcon": "M12 3l9 9-9 9-9-9ZM9.5 11v2M14.5 11v2"
+   },
+   {
+    "id": "surveys",
+    "label": "الاستبيانات",
+    "href": "SurveyCreate.dc.html",
+    "icon": "M9 3h6v3H9zM6 5h2v2h8V5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"
+   },
+   {
+    "id": "groups",
+    "label": "مجموعات الاستبيانات",
+    "href": "SurveyGroups.dc.html",
+    "icon": "M12 3 3 7.5 12 12l9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"
+   },
+   {
+    "id": "journeys",
+    "label": "رحلات المستخدمين",
+    "href": "Journeys.dc.html",
+    "icon": "M6 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
+   },
+   {
+    "id": "analytics",
+    "label": "التحليلات",
+    "href": "DashboardFree.dc.html",
+    "icon": "M21 12a9 9 0 1 1-9-9v9h9Z"
+   },
+   {
+    "id": "builder",
+    "label": "منشئ اللوحات",
+    "href": "DashboardBuilder.dc.html",
+    "icon": "M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"
+   },
+   {
+    "id": "reports",
+    "label": "التقارير",
+    "href": "ReportBuilder.dc.html",
+    "icon": "M4 3h11l5 5v13H4zM15 3v5h5M8 13h8M8 17h5"
+   },
+   {
+    "id": "field",
+    "label": "التخطيط الميداني",
+    "href": "TeamPlanning.dc.html",
+    "icon": "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9"
+   }
+  ]
+ },
+ {
+  "title": "الصلاحيات",
+  "items": [
+   {
+    "id": "admin",
+    "label": "إدارة المنصّة",
+    "href": "EnterpriseAdmin.dc.html",
+    "icon": "M12 3 4 7v6c0 4.4 3.4 7.6 8 8 4.6-.4 8-3.6 8-8V7l-8-4ZM9.5 12l1.8 1.8 3.5-3.5"
+   },
+   {
+    "id": "store",
+    "label": "متجر الإضافات",
+    "href": "Marketplace.dc.html",
+    "icon": "M20.5 7.3 12 12l-8.5-4.7M12 22V12M20.5 16.7v-9.4a1 1 0 0 0-.5-.87l-7.5-4.16a1 1 0 0 0-1 0L4 6.43a1 1 0 0 0-.5.87v9.4a1 1 0 0 0 .5.87l7.5 4.16a1 1 0 0 0 1 0l7.5-4.16a1 1 0 0 0 .5-.87Z"
+   },
+   {
+    "id": "billing",
+    "label": "الاشتراك والفوترة",
+    "href": "Billing.dc.html",
+    "icon": "M3 10h18M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7 15h4"
+   },
+   {
+    "id": "settings",
+    "label": "الإعدادات",
+    "href": "Settings.dc.html",
+    "icon": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19.4 15a1.7 1.7 0 0 0 .34 1.87a2 2 0 1 1-2.83 2.83a1.7 1.7 0 0 0-2.87 1.22V21a2 2 0 1 1-4 0a1.7 1.7 0 0 0-2.87-1.22a2 2 0 1 1-2.83-2.83A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4a1.7 1.7 0 0 0 1.22-2.87a2 2 0 1 1 2.83-2.83A1.7 1.7 0 0 0 10 3a2 2 0 1 1 4 0a1.7 1.7 0 0 0 2.87 1.22a2 2 0 1 1 2.83 2.83A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z"
+   }
+  ]
+ }
+];
+const __FRAME_P = {
+  base: {
+    light: { nav: '#ffffff', navLine: '#e5e7eb', text: '#374151', hi: '#111827', muted: '#58606e', icon: '#6b7280', curBg: 'rgba(79,70,229,0.08)', curInk: '#4338ca', curIcon: '#4f46e5', curRing: 'rgba(79,70,229,0.16)',
+      hover: 'rgba(17,24,39,0.045)', field: '#f9fafb', fieldLine: '#e5e7eb', kbd: '#d1d5db', plan: '#f9fafb', planLine: '#e5e7eb', chip: 'rgba(79,70,229,0.10)', chipInk: '#4338ca',
+      track: '#e5e7eb', fill: '#4f46e5', cta: '#4f46e5', ctaInk: '#ffffff', avatar: '#eef2ff', avatarInk: '#4338ca', barLine: '#e5e7eb', barChip: '#ffffff', barInk: '#111827', barMuted: '#58606e', dot: '#4f46e5' },
+    dark: { nav: '#16171a', navLine: '#27272b', text: '#dddee1', hi: '#f4f5f7', muted: '#a0a1a7', icon: '#a0a1a7', curBg: 'rgba(129,140,248,0.14)', curInk: '#c7d2fe', curIcon: '#a5b4fc', curRing: 'rgba(129,140,248,0.24)',
+      hover: 'rgba(255,255,255,0.05)', field: '#1b1c1f', fieldLine: '#27272b', kbd: '#393a3f', plan: '#1b1c1f', planLine: '#27272b', chip: 'rgba(129,140,248,0.16)', chipInk: '#c7d2fe',
+      track: '#2f3034', fill: '#818cf8', cta: '#4f46e5', ctaInk: '#ffffff', avatar: 'rgba(129,140,248,0.18)', avatarInk: '#c7d2fe', barLine: '#27272b', barChip: '#16171a', barInk: '#f4f5f7', barMuted: '#a0a1a7', dot: '#818cf8' }
+  },
+  custom: {
+    light: { nav: 'linear-gradient(180deg,#24215c 0%,#1b1947 46%,#141238 100%)', barLine: '#e6ddcc', barChip: '#fffdf8', barInk: '#1b1931', barMuted: '#5a556b', dot: '#e9a23b' },
+    dark: { nav: 'linear-gradient(180deg,#15132f 0%,#100f26 50%,#0b0a1c 100%)', barLine: '#2a2746', barChip: '#16142a', barInk: '#f7f3ea', barMuted: '#a8a2b7', dot: '#e9a23b' }
+  }
+};
+const __FRAME_KUFI = "'Reem Kufi','IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif";
+function __frameDate(custom) {
+  try {
+    return new Intl.DateTimeFormat(custom ? 'ar-SA-u-ca-islamic-umalqura-nu-arab' : 'ar-SA-u-ca-gregory-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  } catch (e) {
+    return '';
+  }
+}
+/* controls keep one size across screens: 44px targets, 10px corners */
+function __frameNorm(s) {
+  /* One sizing rule for every control: buttons, tabs and fields 44px; chips and segments keep a compact 36px look
+     but get a full 44px target through --hit (see the frame CSS). */
+  if (typeof s !== 'string' || s.length < 12 || s.indexOf(':') < 0 || !/(^|;)\s*[a-z-]+\s*:/.test(s)) return s;
+  let o = s;
+  const linkBtn = /text-decoration:\s*none/.test(o) && /display:\s*(inline-)?flex/.test(o) && (/background(-color)?:\s*(?!transparent|none)/.test(o) || /border:\s*1(\.5)?px\s+(solid|dashed)/.test(o) || /(^|;)\s*min-height:/.test(o));
+  const pointer = /cursor:\s*pointer/.test(o) || linkBtn;
+  const hm = /(^|;)\s*(min-)?height:\s*(\d+(?:\.\d+)?)px/.exec(o);
+  const hit = () => { if (o.indexOf('--hit') >= 0) return true; if (/overflow:\s*hidden/.test(o)) return false; if (!/(^|;)\s*position:/.test(o)) o += ';position:relative'; o += ';--hit:1;'; return true; };
+  if (!hm) {
+    if (pointer && /(^|;)\s*padding:\s*0(px)?\s*(;|$)/.test(o) && /background:\s*transparent/.test(o)) hit();
+    else if (pointer && /(^|;)\s*width:\s*100%/.test(o) && /display:\s*flex/.test(o)) o += ';min-height:44px;';
+    return o;
+  }
+  const hv = +hm[3];
+  if (pointer && hv < 44 && /(^|;)\s*position:\s*absolute/.test(o)) { hit(); return o; }
+  const wm = /(^|;)\s*width:\s*(\d+)px/.exec(o);
+  const rm = /border-radius:\s*(\d+)(px|%)/.exec(o);
+  const rad = rm ? (rm[2] === '%' ? 999 : +rm[1]) : 0;
+  const filled = /background(-color)?:\s*(?!transparent|none)/.test(o);
+  const bordered = /border:\s*1(\.5)?px\s+(solid|dashed)/.test(o);
+  const setH = (v, min) => o.replace(/(^|;)(\s*)(min-)?height:\s*[\d.]+px/, '$1$2' + (min ? 'min-height:' : 'height:') + v + 'px');
+  if (hv >= 28 && hv < 44 && wm && Math.abs(+wm[2] - hv) < 6 && pointer) {
+    return o.replace(/(^|;)(\s*)(min-)?height:\s*[\d.]+px/, '$1$2height:44px').replace(/(^|;)(\s*)width:\s*\d+px/, '$1$2width:44px');
+  }
+  if (!pointer) {
+    if (hv >= 34 && hv < 44 && bordered && rad > 0 && rad < 999) o = setH(44, false).replace(/border-radius:\s*[6-9]px/, 'border-radius:10px');
+    return o;
+  }
+  if (hv < 24 || hv >= 44) return o;
+  if (wm && +wm[2] <= hv * 2.2 && hv <= 28) { hit(); return o; }
+  if (rad >= hv / 2 || (hv < 32 && (rad > 0 || filled))) {
+    if (hv < 36) o = setH(36, true);
+    if (!hit()) o = setH(44, true);
+    return o;
+  }
+  if (hv >= 32) return setH(44, true).replace(/border-radius:\s*[6-9]px/, 'border-radius:10px');
+  return o;
+}
+function __frameWalk(v, d) {
+  if (d > 7 || v == null) return v;
+  if (typeof v === 'string') return __frameNorm(v);
+  if (Array.isArray(v)) return v.map((x) => __frameWalk(x, d + 1));
+  if (typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = typeof v[k] === 'function' ? v[k] : __frameWalk(v[k], d + 1);
+    return o;
+  }
+  return v;
+}
+function __frameLayer(v, self) {
+  const __st = (self && self.state) || {};
+  const m = [__st.theme, __st.mode, __st.colorMode].find((x) => x === 'dark' || x === 'light') || ((self && self.props && self.props.mode) || 'light');
+  const dark = v.isDark !== undefined ? !!v.isDark : m === 'dark';
+  const custom = __FRAME_THEME === 'custom';
+  const out = __frameWalk(v, 0);
+  out.isDark = dark; out.isLight = !dark; out.fYes = true; out.fNo = false;
+  if (typeof out.toggleMode !== 'function') out.toggleMode = () => self.setState({ mode: dark ? 'light' : 'dark' });
+  if (!out.themeLabel) out.themeLabel = dark ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن';
+  const P = __FRAME_P[custom ? 'custom' : 'base'][dark ? 'dark' : 'light'];
+  const mini = typeof __st.navMini === 'boolean' ? __st.navMini : __FRAME_MINI;
+  const W = 'rgba(255,255,255,';
+  const kufi = custom ? 'font-family:' + __FRAME_KUFI + ';' : '';
+  const item = 'display:flex;align-items:center;gap:12px;min-height:44px;padding-inline:12px;border-radius:' + (custom ? 12 : 10) + 'px;font-size:14px;line-height:22px;text-decoration:none;box-sizing:border-box;';
+  if (typeof out.shell === 'string' && !custom) out.shell = out.shell.replace(/;?\s*$/, ';') + '--frame-hover:' + P.hover + ';--frame-hover-ink:' + P.hi;
+  const rail = 'position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:12px;text-decoration:none;box-sizing:border-box;';
+  out.fn = {
+    mini: mini, full: !mini,
+    toggleNav: () => self.setState({ navMini: !mini }),
+    navLabel: mini ? 'توسيع الشريط الجانبي' : 'طي الشريط الجانبي',
+    railBtn: rail + 'border:none;background:transparent;cursor:pointer;color:' + (custom ? W + '0.72)' : P.muted),
+    railOrg: rail + 'padding:0;border:none;background:transparent;cursor:pointer;margin-bottom:2px',
+    railSearch: rail + 'margin-bottom:4px;' + (custom ? 'background:' + W + '0.06);border:1px solid ' + W + '0.09);color:' + W + '0.72)' : 'background:' + P.field + ';border:1px solid ' + P.fieldLine + ';color:' + P.muted),
+    railCredit: rail + 'margin-top:auto;',
+    ringTrack: 'stroke:' + (custom ? W + '0.14)' : P.track),
+    ringFill: 'stroke:' + (custom ? '#f2b33d' : P.fill),
+    railUser: rail,
+    logo: custom || dark ? 'assets/d1f6c5227d268f83dab621e98cb5f539.svg' : 'assets/4e623b9718c7a74868b4879d43d1a7f8.svg',
+    searchLabel: custom ? 'ابحث أو اسأل سعود' : 'ابحث أو اسأل مؤشرات',
+    creditLabel: custom ? 'رصيد سعود هذا الشهر' : 'رصيد المساعد هذا الشهر',
+    style: mini
+      ? 'position:relative;isolation:isolate;flex:0 0 80px;width:80px;max-width:80px;box-sizing:border-box;padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:6px;' +
+        (custom ? 'padding-inline-end:8px;color:#ffffff;background:' + P.nav + ';' + (dark ? 'border-inline-end:1px solid ' + W + '0.05);' : '')
+                : 'color:' + P.text + ';background:' + P.nav + ';border-inline-end:1px solid ' + P.navLine + ';')
+      : 'position:relative;isolation:isolate;flex:1 1 268px;max-width:268px;box-sizing:border-box;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;' +
+      (custom ? 'padding-inline-end:22px;color:#ffffff;background:' + P.nav + ';' + (dark ? 'border-inline-end:1px solid ' + W + '0.05);' : '')
+              : 'color:' + P.text + ';background:' + P.nav + ';border-inline-end:1px solid ' + P.navLine + ';'),
+    collapseBtn: 'width:44px;height:44px;border-radius:10px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;margin-inline-start:auto;color:' + (custom ? W + '0.72)' : P.muted),
+    iconBtn: 'width:44px;height:44px;border-radius:10px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;font-family:inherit;font-size:13px;font-weight:600;color:' + (custom ? W + '0.72)' : P.muted),
+    org: 'display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 10px;border-radius:' + (custom ? 14 : 12) + 'px;cursor:pointer;box-sizing:border-box;font-family:inherit;' +
+      (custom ? 'border:1px solid ' + W + '0.09);background:' + W + '0.05);color:#ffffff' : 'border:1px solid ' + P.navLine + ';background:' + P.nav + ';color:' + P.hi),
+    orgMark: 'width:38px;height:38px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:17px;line-height:1;font-weight:700;' + kufi +
+      (custom ? 'background:linear-gradient(135deg,#0697ab 0%,#4f46e5 100%);box-shadow:inset 0 1px 0 ' + W + '0.28),0 6px 14px -8px rgba(6,151,171,0.8)' : 'background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%)'),
+    orgName: 'font-size:13.5px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:' + (custom ? '#ffffff' : P.hi),
+    orgMeta: 'font-size:11.5px;line-height:16px;color:' + (custom ? W + '0.58)' : P.muted),
+    search: 'display:flex;align-items:center;gap:10px;min-height:44px;padding-inline:12px;border-radius:' + (custom ? 12 : 10) + 'px;font-size:13px;line-height:20px;text-decoration:none;box-sizing:border-box;' +
+      (custom ? 'background:' + W + '0.06);border:1px solid ' + W + '0.09);color:' + W + '0.66)' : 'background:' + P.field + ';border:1px solid ' + P.fieldLine + ';color:' + P.muted),
+    kbd: 'font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;flex:none;' +
+      (custom ? 'border:1px solid ' + W + '0.16);color:' + W + '0.62)' : 'border:1px solid ' + P.kbd + ';color:' + P.muted),
+    groups: __FRAME_NAV.map((g, gi) => ({
+      title: g.title,
+      labelStyle: 'font-size:11.5px;line-height:16px;font-weight:600;padding:' + (gi ? '10px' : '4px') + ' 12px 6px;color:' + (custom ? W + '0.5)' : P.muted),
+      miniSep: gi ? 'display:block;width:28px;height:1px;margin:6px 0;flex:none;background:' + (custom ? W + '0.12)' : P.navLine) : 'display:none',
+      items: g.items.map((n) => {
+        const on = n.id === __FRAME_CUR;
+        return {
+          label: custom && n.customLabel ? n.customLabel : n.label, href: n.href, icon: custom && n.customIcon ? n.customIcon : n.icon, current: on ? 'page' : 'false',
+          style: item + (custom
+            ? (on ? 'color:#ffffff;font-weight:600;background:linear-gradient(270deg,rgba(242,179,61,0.22) 0%,rgba(242,179,61,0.05) 100%);box-shadow:inset 0 0 0 1px rgba(242,179,61,0.30);' : 'color:' + W + '0.74);')
+            : (on ? 'color:' + P.curInk + ';font-weight:600;background:' + P.curBg + ';box-shadow:inset 0 0 0 1px ' + P.curRing + ';' : 'color:' + P.text + ';')),
+          iconStyle: 'flex:none;color:' + (custom ? (on ? '#f2b33d' : W + '0.58)') : (on ? P.curIcon : P.icon)),
+          miniStyle: rail + (custom
+            ? (on ? 'color:#ffffff;background:linear-gradient(270deg,rgba(242,179,61,0.26) 0%,rgba(242,179,61,0.08) 100%);box-shadow:inset 0 0 0 1px rgba(242,179,61,0.34);' : 'color:' + W + '0.74);')
+            : (on ? 'color:' + P.curInk + ';background:' + P.curBg + ';box-shadow:inset 0 0 0 1px ' + P.curRing + ';' : 'color:' + P.text + ';')),
+          miniMark: custom && on ? 'position:absolute;inset-inline-start:-10px;top:50%;width:6px;height:6px;margin-top:-3px;transform:rotate(45deg);background:#f2b33d;box-shadow:0 0 8px 2px rgba(242,179,61,0.55)' : 'display:none',
+          mark: custom && on ? 'width:7px;height:7px;transform:rotate(45deg);background:#f2b33d;box-shadow:0 0 10px 2px rgba(242,179,61,0.55);flex:none;margin-inline-end:2px' : 'display:none'
+        };
+      })
+    })),
+    plan: 'margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:' + (custom ? 16 : 12) + 'px;' +
+      (custom ? 'background:linear-gradient(160deg,' + W + '0.09) 0%,' + W + '0.03) 100%);border:1px solid ' + W + '0.10)' : 'background:' + P.plan + ';border:1px solid ' + P.planLine),
+    planName: 'font-size:13.5px;line-height:20px;font-weight:600;color:' + (custom ? '#ffffff' : P.hi),
+    planChip: 'font-size:11px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:999px;' + (custom ? 'background:rgba(242,179,61,0.18);color:#f6c96b' : 'background:' + P.chip + ';color:' + P.chipInk),
+    planLabel: 'color:' + (custom ? W + '0.62)' : P.muted),
+    planValue: 'font-weight:600;color:' + (custom ? '#ffffff' : P.hi),
+    meter: 'display:block;height:6px;border-radius:999px;overflow:hidden;background:' + (custom ? W + '0.10)' : P.track),
+    meterFill: 'display:block;height:100%;width:62%;border-radius:999px;background:' + (custom ? 'linear-gradient(90deg,#0697ab,#4f46e5 70%,#7c74ff)' : P.fill),
+    planNote: 'font-size:11.5px;line-height:18px;color:' + (custom ? W + '0.58)' : P.muted),
+    planLink: 'display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;font-size:13.5px;line-height:20px;font-weight:600;text-decoration:none;' +
+      (custom ? 'background:#f2b33d;color:#1b1946;box-shadow:inset 0 1px 0 ' + W + '0.35),0 8px 18px -10px rgba(242,179,61,0.8)' : 'background:' + P.cta + ';color:' + P.ctaInk),
+    userRow: 'display:flex;align-items:center;gap:4px;padding-top:8px;border-top:1px solid ' + (custom ? W + '0.08)' : P.navLine),
+    user: 'flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:44px;padding-inline:4px;border-radius:10px;text-decoration:none;color:' + (custom ? '#ffffff' : P.hi),
+    avatar: 'width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;font-weight:700;' + kufi +
+      (custom ? 'background:linear-gradient(135deg,#f6c96b,#e9a23b);color:#1b1946;box-shadow:0 0 0 2px ' + W + '0.14)' : 'background:' + P.avatar + ';color:' + P.avatarInk),
+    userName: 'font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:' + (custom ? '#ffffff' : P.hi),
+    userRole: 'font-size:11.5px;line-height:16px;color:' + (custom ? W + '0.56)' : P.muted)
+  };
+  const __crumb = (out.frameCrumb && out.frameCrumb.root) ? out.frameCrumb : __FRAME_CRUMB;
+  out.fb = {
+    root: __crumb.root, rootHref: __crumb.href, current: __crumb.current, dateText: __frameDate(custom),
+    dateIcon: custom ? 'M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z' : 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
+    style: 'position:relative;display:flex;align-items:center;gap:12px;align-self:stretch;width:100%;box-sizing:border-box;min-height:52px;padding:2px 0 12px;margin-bottom:6px;border-bottom:1px solid ' + P.barLine +
+      (__FRAME_EDGE ? ';padding:10px 24px;margin-bottom:0;background:var(--bg)' : ''),
+    crumbLink: 'font-size:13px;line-height:20px;color:' + P.barMuted + ';text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center',
+    sep: custom ? 'width:6px;height:6px;transform:rotate(45deg);background:#0697ab;flex:none;opacity:0.85' : 'width:4px;height:4px;border-radius:50%;background:' + P.barMuted + ';flex:none;opacity:0.6',
+    crumbCur: 'font-size:13px;line-height:20px;font-weight:600;color:' + P.barInk + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis',
+    date: 'display:inline-flex;align-items:center;gap:7px;min-height:32px;padding-inline:12px;border-radius:999px;background:' + P.barChip + ';border:1px solid ' + P.barLine + ';color:' + P.barMuted + ';font-size:12px;line-height:18px;white-space:nowrap;flex:none',
+    iconBtn: 'position:relative;width:44px;height:44px;border-radius:12px;border:1px solid ' + P.barLine + ';background:' + P.barChip + ';color:' + P.barInk + ';cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none',
+    dot: 'position:absolute;top:10px;inset-inline-end:11px;width:7px;height:7px;border-radius:50%;background:' + P.dot + ';box-shadow:0 0 0 2px ' + P.barChip,
+    weave: 'position:absolute;inset-inline-start:0;bottom:-2px;width:84px;height:3px;border-radius:2px;background:linear-gradient(90deg,#4f46e5 0 30%,transparent 30% 34%,#c53630 34% 38%,transparent 38% 42%,#0697ab 42% 100%)'
+  };
+  return out;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مؤشرات — إنشاء حساب أو تسجيل الدخول</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@keyframes adIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ad-input:focus{outline:2px solid var(--primary);outline-offset:1px;border-color:var(--primary)}
+.ad-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.ad-move{transition:none!important;animation:none!important}}
+[style*="--hit"]::after{content:"";position:absolute;inset-block:min(0px,calc(50% - 22px));inset-inline:min(0px,calc(50% - 22px))}
+[data-theme="custom"] h1,[data-theme="custom"] h2,[data-theme="custom"] h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif !important;letter-spacing:0 !important}
+[data-theme="custom"] a,[data-theme="custom"] button,[data-theme="custom"] input,[data-theme="custom"] select,[data-theme="custom"] textarea{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .22s ease,transform .18s ease,filter .18s ease}
+[data-theme="custom"] button:not(:disabled):hover{filter:brightness(1.05)}
+[data-theme="custom"] button:not(:disabled):active{transform:translateY(1px)}
+[data-theme="custom"] a:focus-visible,[data-theme="custom"] button:focus-visible,[data-theme="custom"] [tabindex]:focus-visible{outline:2px solid #0697ab !important;outline-offset:2px}
+[data-theme="custom"] input:focus,[data-theme="custom"] textarea:focus,[data-theme="custom"] select:focus{outline:none;border-color:#0697ab !important;box-shadow:0 0 0 3px rgba(6,151,171,.18) !important}
+[data-theme="custom"] ::selection{background:rgba(6,151,171,.24)}
+[data-theme="custom"] [data-frame-nav] a:not([aria-current="page"]):hover{background:rgba(255,255,255,.07) !important;color:#ffffff !important}
+[data-theme="custom"] [data-frame-nav] button:hover{background:rgba(255,255,255,.08) !important;color:#ffffff !important}
+[data-theme="custom"] [data-lift]{transition:transform .22s ease,box-shadow .22s ease}
+[data-theme="custom"] [data-lift]:hover{transform:translateY(-3px)}
+[data-idc-main] > *{animation:idcSettle .6s cubic-bezier(.2,.7,.2,1) both}
+[data-idc-main] > *:nth-child(2){animation-delay:.04s}
+[data-idc-main] > *:nth-child(3){animation-delay:.08s}
+[data-idc-main] > *:nth-child(4){animation-delay:.12s}
+[data-idc-main] > *:nth-child(n+5){animation-delay:.16s}
+@keyframes idcSettle{from{transform:translateY(10px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){[data-idc-main] > *{animation:none}[data-lift]:hover{transform:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Reem+Kufi:wght@500;600;700&amp;display=swap" rel="stylesheet">
+</helmet>
+<div dir="rtl" lang="ar" data-theme="custom" style="{{shell}}">
+
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <pattern id="msMini" width="24" height="20" patternUnits="userSpaceOnUse">
+        <rect width="24" height="20" style="fill:var(--sadu-ground)"></rect>
+        <rect width="24" height="3" style="fill:var(--sadu-a)"></rect>
+        <path d="M0 15 6 5 12 15ZM12 15 18 5 24 15Z" style="fill:var(--sadu-motif)"></path>
+        <rect y="15" width="24" height="2" style="fill:var(--sadu-thread)"></rect>
+        <rect y="17" width="24" height="3" style="fill:var(--sadu-b)"></rect>
+      </pattern>
+      <radialGradient id="adGlow">
+        <stop offset="0" style="stop-color:var(--art-lamp);stop-opacity:0.6"></stop>
+        <stop offset="1" style="stop-color:var(--art-lamp);stop-opacity:0"></stop>
+      </radialGradient>
+      <radialGradient id="adKey">
+        <stop offset="0" style="stop-color:var(--hero-accent);stop-opacity:0.9"></stop>
+        <stop offset="1" style="stop-color:var(--hero-accent);stop-opacity:0"></stop>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- Artwork: a Najdi door at dawn -->
+  <section aria-label="مؤشرات" style="flex:1 1 460px;min-width:0;position:relative;overflow:hidden;min-height:clamp(600px,70vw,900px);display:flex;flex-direction:column;background-color:var(--hero-bg);background-image:linear-gradient(var(--hero-line) 1px,transparent 1px),linear-gradient(90deg,var(--hero-line) 1px,transparent 1px);background-size:32px 32px;color:var(--hero-text)">
+    <svg viewBox="0 0 640 900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="{{artLabel}}" style="position:absolute;inset:0;width:100%;height:100%;display:block">
+      <defs>
+        <mask id="adCres"><rect x="66" y="326" width="60" height="60" fill="#fffdf8"></rect><circle cx="104" cy="350" r="13" fill="#000000"></circle></mask>
+      </defs>
+      <path d="{{art.starsDim}}" style="fill:var(--art-star)" opacity="0.4"></path>
+      <path d="{{art.stars}}" style="fill:var(--art-star)" opacity="0.9"></path>
+      <circle cx="96" cy="356" r="30" style="fill:var(--art-moon)" opacity="0.06"></circle>
+      <circle cx="96" cy="356" r="15" style="fill:var(--art-moon)" mask="url(#adCres)"></circle>
+
+      <rect x="0" y="400" width="640" height="40" style="fill:var(--dawn1)"></rect>
+      <rect x="0" y="440" width="640" height="40" style="fill:var(--dawn2)"></rect>
+      <rect x="0" y="480" width="640" height="40" style="fill:var(--dawn3)"></rect>
+      <rect x="0" y="520" width="640" height="40" style="fill:var(--dawn4)"></rect>
+      <path d="M0 440.5h640M0 480.5h640M0 520.5h640" fill="none" stroke-width="1" style="stroke:var(--thread)"></path>
+      <g class="ad-move" style="{{sunStyle}}">
+        <circle cx="540" cy="560" r="78" fill="url(#adGlow)"></circle>
+        <circle cx="540" cy="560" r="40" style="fill:var(--art-lamp)"></circle>
+      </g>
+      <path d="{{art.palm}}" fill="none" stroke-width="5" stroke-linecap="round" style="stroke:var(--art-ground)"></path>
+      <path d="{{art.fronds}}" fill="none" stroke-width="3" stroke-linecap="round" style="stroke:var(--art-ground)"></path>
+
+      <!-- Walls -->
+      <path d="{{art.backWall}}" style="fill:var(--art-back)"></path>
+      <path d="{{art.backHole}}" style="fill:var(--art-hole)"></path>
+      <path d="{{art.backLit}}" style="fill:var(--art-lamp)" opacity="0.9"></path>
+      <path d="{{art.facade}}" style="fill:var(--art-wall)"></path>
+      <path d="{{art.facadeTrim}}" style="fill:var(--art-trim)"></path>
+      <rect x="150" y="440" width="340" height="20" fill="url(#msMini)"></rect>
+      <path d="{{art.facadeHole}}" style="fill:var(--art-hole)"></path>
+      <path d="{{art.facadeLit}}" style="fill:var(--art-lamp)" opacity="0.9"></path>
+
+      <!-- The doorway -->
+      <path d="{{art.pediment}}" style="fill:var(--door-line)" opacity="0.92"></path>
+      <path d="{{art.pedimentCut}}" style="fill:var(--art-wall)"></path>
+      <path d="{{art.surround}}" style="fill:var(--door-line)" opacity="0.92"></path>
+      <path d="{{art.surroundCut}}" style="fill:var(--art-wall)"></path>
+      <rect x="212" y="540" width="216" height="280" style="fill:var(--interior)"></rect>
+      <rect x="212" y="790" width="216" height="30" style="fill:var(--interior-floor)"></rect>
+      <path d="{{art.dallah}}" style="fill:var(--art-ground)" opacity="0.88"></path>
+      <path d="{{art.dallahLine}}" fill="none" stroke-width="3" stroke-linecap="round" style="stroke:var(--art-ground)" opacity="0.88"></path>
+
+      <g class="ad-move" style="{{leafL}}">
+        <path d="{{art.L.base}}" style="fill:var(--door-base)"></path>
+        <path d="{{art.L.line}}" fill="none" stroke-width="1.4" opacity="0.85" style="stroke:var(--door-line)"></path>
+        <path d="{{art.L.white}}" style="fill:var(--door-line)"></path>
+        <path d="{{art.L.red}}" style="fill:var(--door-red)"></path>
+        <path d="{{art.L.amber}}" style="fill:var(--door-amber)"></path>
+        <path d="{{art.L.indigo}}" style="fill:var(--door-indigo)"></path>
+        <path d="{{art.L.studs}}" style="fill:var(--door-amber)"></path>
+        <path d="{{art.L.ring}}" fill="none" stroke-width="2" style="stroke:var(--door-amber)"></path>
+        <rect class="ad-move" x="212" y="540" width="108" height="280" fill="#000000" style="{{shade}}"></rect>
+      </g>
+      <g class="ad-move" style="{{leafR}}">
+        <path d="{{art.R.base}}" style="fill:var(--door-base)"></path>
+        <path d="{{art.R.line}}" fill="none" stroke-width="1.4" opacity="0.85" style="stroke:var(--door-line)"></path>
+        <path d="{{art.R.white}}" style="fill:var(--door-line)"></path>
+        <path d="{{art.R.red}}" style="fill:var(--door-red)"></path>
+        <path d="{{art.R.amber}}" style="fill:var(--door-amber)"></path>
+        <path d="{{art.R.indigo}}" style="fill:var(--door-indigo)"></path>
+        <path d="{{art.R.studs}}" style="fill:var(--door-amber)"></path>
+        <path d="{{art.R.ring}}" fill="none" stroke-width="2" style="stroke:var(--door-amber)"></path>
+        <rect class="ad-move" x="320" y="540" width="108" height="280" fill="#000000" style="{{shade}}"></rect>
+      </g>
+      <circle class="ad-move" cx="338" cy="712" r="44" fill="url(#adKey)" style="{{keyGlow}}"></circle>
+      <circle class="ad-move" cx="338" cy="712" r="9.5" fill="none" stroke-width="2" style="{{keyRing}}"></circle>
+
+      <!-- Lanterns -->
+      <circle cx="176" cy="586" r="44" fill="url(#adGlow)"></circle>
+      <circle cx="464" cy="586" r="44" fill="url(#adGlow)"></circle>
+      <path d="{{art.lanternLine}}" fill="none" stroke-width="2" style="stroke:var(--art-ground)"></path>
+      <path d="{{art.lantern}}" style="fill:var(--art-ground)"></path>
+      <path d="{{art.lanternGlass}}" style="fill:var(--art-lamp)"></path>
+
+      <!-- Threshold, ground and a Sadu mat -->
+      <rect x="200" y="820" width="240" height="12" style="fill:var(--art-trim)"></rect>
+      <rect x="0" y="832" width="640" height="68" style="fill:var(--art-ground)"></rect>
+      <rect x="252" y="840" width="136" height="20" fill="url(#msMini)"></rect>
+      <path class="ad-move" d="M212 832L428 832L480 900L160 900Z" style="{{spill}}"></path>
+    </svg>
+
+    <svg aria-hidden="true" width="100%" height="20" style="display:block;position:relative;z-index:1"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+    <div style="position:relative;z-index:1;padding:clamp(20px,3vw,28px) clamp(20px,4vw,48px) 0;display:flex;flex-direction:column;align-items:flex-start;gap:16px">
+      <a href="MainIdentity.dc.html" style="display:flex;border-radius:6px"><img src="{{logoWhite}}" alt="مؤشرات — الصفحة الرئيسية" style="height:34px;width:auto;display:block"></a>
+      <h1 style="margin:8px 0 0;font-size:clamp(30px,3.6vw,44px);line-height:1.2;font-weight:700;color:var(--hero-text);text-wrap:balance">{{h1a}} <span style="color:var(--hero-accent)">{{h1b}}</span></h1>
+      <p style="margin:0;max-width:430px;font-size:16px;line-height:1.75;color:var(--hero-toned)">{{lede}}</p>
+      <dl style="margin:4px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));width:100%;max-width:480px;background:var(--hero-chip);border:1px solid var(--hero-border);border-radius:12px;overflow:hidden">
+        <div style="padding:10px 14px;display:flex;flex-direction:column;gap:2px;border-inline-end:1px solid var(--hero-border)">
+          <dt style="font-size:12px;line-height:16px;color:var(--hero-muted)">الخطة المجانية</dt>
+          <dd style="margin:0;font-size:14px;line-height:22px;font-weight:600;color:var(--hero-text)">دائمة</dd>
+        </div>
+        <div style="padding:10px 14px;display:flex;flex-direction:column;gap:2px;border-inline-end:1px solid var(--hero-border)">
+          <dt style="font-size:12px;line-height:16px;color:var(--hero-muted)">الدخول الموحّد</dt>
+          <dd style="margin:0;font-size:14px;line-height:22px;font-weight:600;color:var(--hero-text)"><span dir="ltr">OIDC</span></dd>
+        </div>
+        <div style="padding:10px 14px;display:flex;flex-direction:column;gap:2px">
+          <dt style="font-size:12px;line-height:16px;color:var(--hero-muted)">موقع البيانات</dt>
+          <dd style="margin:0;font-size:14px;line-height:22px;font-weight:600;color:var(--hero-text)"><span dir="ltr">me-central2</span></dd>
+        </div>
+      </dl>
+    </div>
+    <p style="position:absolute;inset-inline:0;bottom:0;z-index:1;margin:0;padding:10px clamp(20px,4vw,48px);font-size:12px;line-height:18px;color:var(--hero-toned)">اللوحة مستوحاة من الأبواب النجدية المزخرفة: خشب ملوّن بالمثلثات والمعينات، بين فانوسين، وعلى عتبته بساط من السدو.</p>
+  </section>
+
+  <!-- Form -->
+  <section style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px;padding:20px clamp(16px,4vw,48px) 28px;box-sizing:border-box">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap">
+      <a href="MainIdentity.dc.html" style="display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;line-height:22px;font-weight:500;color:var(--text-toned);text-decoration:none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        الصفحة الرئيسية
+      </a>
+      <a href="AuthIdentityEn.dc.html" class="ad-btn" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-inline:12px;border-radius:8px;border:none;background:transparent;font-family:inherit;font-size:13px;font-weight:500;color:var(--text-toned);cursor:pointer;text-decoration:none">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"></path><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path></svg>
+        <span lang="en" dir="ltr">English</span>
+      </a>
+    </div>
+
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px">
+      <form onSubmit="{{submit}}" aria-label="{{formLabel}}" style="width:100%;max-width:440px;background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-window);overflow:hidden">
+        <svg aria-hidden="true" width="100%" height="20" style="display:block"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+        <div style="padding:22px 28px 26px;display:flex;flex-direction:column;gap:16px">
+
+          <sc-if value="{{showTabs}}" hint-placeholder-val="{{yes}}">
+            <div role="group" aria-label="اختر إنشاء حساب أو تسجيل الدخول" style="display:flex;background:var(--bg-elevated);border-radius:10px;padding:4px;gap:4px">
+              <button type="button" class="ad-btn" onClick="{{pickSignup}}" aria-pressed="{{signupPressed}}" style="{{signupTab}}">إنشاء حساب</button>
+              <button type="button" class="ad-btn" onClick="{{pickLogin}}" aria-pressed="{{loginPressed}}" style="{{loginTab}}">تسجيل الدخول</button>
+            </div>
+          </sc-if>
+
+          <!-- Sign up -->
+          <div class="ad-move" style="{{pSignup}}">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <h2 style="margin:0;font-size:20px;line-height:30px;font-weight:700;color:var(--text-hi)">أنشئ حسابك</h2>
+              <p style="margin:0;font-size:13px;line-height:20px;color:var(--text-toned)">تبدأ على الخطة المجانية، ويمكنك الترقية في أي وقت.</p>
+            </div>
+            <button type="button" class="ad-btn" onClick="{{openSso}}" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--secondary)"><path d="M19 7.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM11.3 10.7 3 19v2h3v-2h2v-2h2l2.3-2.3"></path></svg>
+              المتابعة بالدخول الموحّد
+              <span dir="ltr" style="font-size:11px;line-height:16px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--secondary-soft);color:var(--secondary)">SSO</span>
+            </button>
+            <div style="display:flex;align-items:center;gap:12px;color:var(--text-muted);font-size:12px;line-height:16px"><span style="flex:1;height:1px;background:var(--border)"></span>أو بالبريد الإلكتروني<span style="flex:1;height:1px;background:var(--border)"></span></div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap">
+              <div style="flex:1 1 140px;display:flex;flex-direction:column;gap:6px;min-width:0">
+                <label for="su-first" style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">الاسم الأول</label>
+                <input id="su-first" class="ad-input" type="text" onInput="{{onFirst}}" style="width:100%;box-sizing:border-box;height:46px;padding-inline:14px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:16px">
+              </div>
+              <div style="flex:1 1 140px;display:flex;flex-direction:column;gap:6px;min-width:0">
+                <label for="su-last" style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">اسم العائلة</label>
+                <input id="su-last" class="ad-input" type="text" style="width:100%;box-sizing:border-box;height:46px;padding-inline:14px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:16px">
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <label for="su-email" style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">بريد العمل</label>
+              <input id="su-email" class="ad-input" type="email" dir="ltr" placeholder="name@organization.sa" onInput="{{onSuEmail}}" style="width:100%;box-sizing:border-box;height:46px;padding-inline:14px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:16px">
+            </div>
+            <sc-if value="{{suSso}}" hint-placeholder-val="{{no}}">
+              <div style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:12px;background:var(--secondary-soft);border:1px solid var(--secondary-border)">
+                <div style="display:flex;gap:10px;align-items:flex-start">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--secondary);flex:none;margin-top:1px"><path d="M19 7.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM11.3 10.7 3 19v2h3v-2h2v-2h2l2.3-2.3"></path></svg>
+                  <p style="margin:0;font-size:13px;line-height:20px;color:var(--text)"><strong style="font-weight:600;color:var(--text-hi)">جهتك تستخدم الدخول الموحّد</strong> على <bdi dir="ltr">{{suDomain}}</bdi>. يُنشأ حسابك عند أول دخول عبر بوابتها، دون كلمة مرور جديدة.</p>
+                </div>
+                <button type="submit" class="ad-btn" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:10px;border:none;background:var(--primary-solid);color:#fffdf8;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">المتابعة عبر بوابة جهتك
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+                </button>
+                <button type="button" class="ad-btn" onClick="{{suUsePw}}" style="align-self:center;min-height:44px;padding-inline:10px;border:none;background:transparent;color:var(--text-toned);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px">أفضّل كلمة مرور</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{suPw}}" hint-placeholder-val="{{yes}}">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <label for="su-pass" style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">كلمة المرور</label>
+                <div style="position:relative">
+                  <input id="su-pass" class="ad-input" type="{{pwType}}" onInput="{{onPw}}" style="width:100%;box-sizing:border-box;height:46px;padding-inline:14px;padding-inline-end:52px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:16px">
+                  <button type="button" class="ad-btn" onClick="{{togglePw}}" aria-label="{{eyeLabel}}" aria-pressed="{{eyePressed}}" style="position:absolute;inset-inline-end:3px;top:3px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:none;border-radius:8px;background:transparent;color:var(--text-muted);cursor:pointer;--hit:1;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{eyeIcon}}"></path></svg>
+                  </button>
+                </div>
+                <ul aria-label="شروط كلمة المرور" style="list-style:none;margin:2px 0 0;padding:0;display:flex;gap:6px 14px;flex-wrap:wrap">
+                  <sc-for list="{{pwRules}}" as="p" hint-placeholder-count="3">
+                    <li style="{{p.style}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.icon}}"></path></svg>{{p.label}}<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">{{p.sr}}</span></li>
+                  </sc-for>
+                </ul>
+              </div>
+              <label style="display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:20px;color:var(--text);cursor:pointer">
+                <input type="checkbox" style="width:18px;height:18px;margin:1px 0 0;accent-color:var(--primary-solid);flex:none">
+                أوافق على الشروط والأحكام وسياسة الخصوصية
+              </label>
+              <button type="submit" class="ad-btn" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:10px;border:none;background:var(--primary-solid);color:#fffdf8;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">إنشاء حساب
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+              </button>
+            </sc-if>
+          </div>
+
+          <!-- Log in -->
+          <div class="ad-move" style="{{pLogin}}">
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <h2 style="margin:0;font-size:20px;line-height:30px;font-weight:700;color:var(--text-hi)">أهلًا بعودتك</h2>
+              <p style="margin:0;font-size:13px;line-height:20px;color:var(--text-toned)">ادخل ببريد العمل، أو بالدخول الموحّد لجهتك.</p>
+            </div>
+            <button type="button" class="ad-btn" onClick="{{openSso}}" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--secondary)"><path d="M19 7.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM11.3 10.7 3 19v2h3v-2h2v-2h2l2.3-2.3"></path></svg>
+              المتابعة بالدخول الموحّد
+              <span dir="ltr" style="font-size:11px;line-height:16px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--secondary-soft);color:var(--secondary)">SSO</span>
+            </button>
+            <div style="display:flex;align-items:center;gap:12px;color:var(--text-muted);font-size:12px;line-height:16px"><span style="flex:1;height:1px;background:var(--border)"></span>أو بالبريد الإلكتروني<span style="flex:1;height:1px;background:var(--border)"></span></div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <label for="li-email" style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">بريد العمل</label>
+              <input id="li-email" class="ad-input" type="email" dir="ltr" placeholder="name@organization.sa" onInput="{{onLiEmail}}" style="width:100%;box-sizing:border-box;height:46px;padding-inline:14px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:16px">
+            </div>
+            <sc-if value="{{liSso}}" hint-placeholder-val="{{no}}">
+              <div style="display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:12px;background:var(--secondary-soft);border:1px solid var(--secondary-border)">
+                <div style="display:flex;gap:10px;align-items:flex-start">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--secondary);flex:none;margin-top:1px"><path d="M19 7.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM11.3 10.7 3 19v2h3v-2h2v-2h2l2.3-2.3"></path></svg>
+                  <p style="margin:0;font-size:13px;line-height:20px;color:var(--text)"><strong style="font-weight:600;color:var(--text-hi)">جهتك تستخدم الدخول الموحّد</strong> على <bdi dir="ltr">{{liDomain}}</bdi>. ادخل عبر بوابتها بحساب العمل، دون كلمة مرور.</p>
+                </div>
+                <button type="submit" class="ad-btn" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:10px;border:none;background:var(--primary-solid);color:#fffdf8;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">المتابعة عبر بوابة جهتك
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+                </button>
+                <button type="button" class="ad-btn" onClick="{{liUsePw}}" style="align-self:center;min-height:44px;padding-inline:10px;border:none;background:transparent;color:var(--text-toned);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px">أفضّل كلمة المرور</button>
+              </div>
+            </sc-if>
+            <sc-if value="{{liPw}}" hint-placeholder-val="{{yes}}">
+              <div style="display:flex;flex-direction:column;gap:6px">
+                <label for="li-pass" style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">كلمة المرور</label>
+                <div style="position:relative">
+                  <input id="li-pass" class="ad-input" type="{{pwType}}" style="width:100%;box-sizing:border-box;height:46px;padding-inline:14px;padding-inline-end:52px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:16px">
+                  <button type="button" class="ad-btn" onClick="{{togglePw}}" aria-label="{{eyeLabel}}" aria-pressed="{{eyePressed}}" style="position:absolute;inset-inline-end:3px;top:3px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:none;border-radius:8px;background:transparent;color:var(--text-muted);cursor:pointer;--hit:1;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{eyeIcon}}"></path></svg>
+                  </button>
+                </div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;font-size:13px;line-height:20px">
+                <label style="display:flex;align-items:center;gap:8px;min-height:44px;color:var(--text);cursor:pointer"><input type="checkbox" style="width:18px;height:18px;margin:0;accent-color:var(--primary-solid)">تذكّرني</label>
+                <a href="ForgotPasswordIdentity.dc.html" style="display:inline-flex;align-items:center;min-height:44px;color:var(--primary);font-weight:600;text-decoration:none">نسيت كلمة المرور؟</a>
+              </div>
+              <button type="submit" class="ad-btn" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:10px;border:none;background:var(--primary-solid);color:#fffdf8;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">تسجيل الدخول
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+              </button>
+            </sc-if>
+          </div>
+
+          <!-- SSO -->
+          <div class="ad-move" style="{{pSso}}">
+            <button type="button" class="ad-btn" onClick="{{closeSso}}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-inline:8px;margin-inline-start:-8px;border:none;border-radius:10px;background:transparent;color:var(--text-toned);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+              رجوع إلى البريد وكلمة المرور
+            </button>
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <h2 style="margin:0;font-size:20px;line-height:30px;font-weight:700;color:var(--text-hi)">الدخول الموحّد</h2>
+              <p style="margin:0;font-size:13px;line-height:20px;color:var(--text-toned)">اكتب بريد العمل، ونجد بوابة الدخول في جهتك.</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <label for="sso-email" style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">بريد العمل</label>
+              <input id="sso-email" class="ad-input" type="email" dir="ltr" placeholder="name@organization.sa" onInput="{{onSsoEmail}}" style="width:100%;box-sizing:border-box;height:46px;padding-inline:14px;border-radius:10px;border:1px solid var(--border-accented);background:var(--bg);color:var(--text-hi);font-family:inherit;font-size:16px">
+              <p aria-live="polite" style="{{ssoStatusStyle}}">{{ssoStatus}}</p>
+            </div>
+            <button type="submit" class="ad-btn" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:10px;border:none;background:var(--primary-solid);color:#fffdf8;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">المتابعة إلى بوابة جهتك
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+            </button>
+            <sc-if value="{{ssoUnknown}}" hint-placeholder-val="{{no}}">
+              <button type="button" class="ad-btn" onClick="{{closeSso}}" style="align-self:center;min-height:44px;padding-inline:10px;border:none;background:transparent;color:var(--primary);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer">الدخول بكلمة المرور</button>
+            </sc-if>
+            <p style="margin:0;font-size:12px;line-height:18px;color:var(--text-muted)">الدخول الموحّد ضمن الخطة المؤسسية، عبر <span dir="ltr">OpenID Connect</span>.</p>
+          </div>
+
+          <!-- Through the door -->
+          <div class="ad-move" aria-live="polite" style="{{pEntered}}">
+            <div style="display:flex;align-items:center;gap:14px">
+              <span aria-hidden="true" style="width:30px;height:30px;transform:rotate(45deg);background:var(--primary-solid);display:flex;align-items:center;justify-content:center;flex:none;margin:5px">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fffdf8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(-45deg)"><path d="M20 6 9 17l-5-5"></path></svg>
+              </span>
+              <h2 style="margin:0;font-size:20px;line-height:30px;font-weight:700;color:var(--text-hi)">{{enteredTitle}}</h2>
+            </div>
+            <p style="margin:0;font-size:14px;line-height:22px;color:var(--text-toned)">{{enteredBody}}</p>
+            <sc-if value="{{enteredIsSso}}" hint-placeholder-val="{{no}}">
+              <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;background:var(--secondary-soft);border:1px solid var(--secondary-border);font-size:13px;line-height:20px;color:var(--text)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--secondary);flex:none"><path d="M19 7.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM11.3 10.7 3 19v2h3v-2h2v-2h2l2.3-2.3"></path></svg>
+                <span>بوابة <bdi dir="ltr" style="font-weight:600;color:var(--text-hi)">{{enteredDomain}}</bdi> · <span dir="ltr">OIDC</span></span>
+              </div>
+            </sc-if>
+            <a href="{{enteredHref}}" style="display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:10px;background:var(--primary-solid);color:#fffdf8;font-size:15px;font-weight:600;text-decoration:none;box-sizing:border-box">{{enteredCta}}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+            </a>
+            <button type="button" class="ad-btn" onClick="{{reset}}" style="align-self:center;min-height:44px;padding-inline:10px;border:none;background:transparent;color:var(--text-toned);font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px">ليس الآن؟ ارجع</button>
+          </div>
+
+        </div>
+      </form>
+      <p style="margin:0;width:100%;max-width:440px;display:flex;gap:10px;align-items:flex-start;font-size:12px;line-height:18px;color:var(--text-muted)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:1px"><rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        بياناتك تبقى داخل بنيتك. الخطة المؤسسية تعمل مستقلة تمامًا وبلا إنترنت.
+      </p>
+    </div>
+  </section>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["light","dark"],"default":"light","section":"المظهر"},"$preview":{"width":1280,"height":900}}'>
+const LOGO_WHITE = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+const LIGHT = {
+  canvas: '#f4efe5', bg: '#fffdf8', bgMuted: '#f8f4ec', bgElevated: '#f0eadf',
+  border: '#e6ddcc', borderMuted: '#f0eadf', borderAccented: '#d6cab4',
+  text: '#35324b', textHi: '#1b1931', textToned: '#4a4660', textMuted: '#5a556b',
+  primary: '#4f46e5', primarySolid: '#4f46e5', primarySoft: '#eaeeff',
+  secondary: '#006270', secondarySoft: '#e9f1f3', secondaryBorder: '#b8d6dc',
+  success: '#065f46', warning: '#92400e',
+  heroBg: '#1e1b4b', heroText: '#fffdf8', heroToned: '#c7d2fe', heroMuted: '#a5b4fc',
+  heroBorder: 'rgba(255,255,255,0.18)', heroChip: 'rgba(255,255,255,0.07)', heroAccent: '#93dae7',
+  heroLine: 'rgba(255,255,255,0.045)', thread: 'rgba(255,255,255,0.07)',
+  saduGround: '#1e1b4b', saduMotif: '#fffdf8', saduA: '#4f46e5', saduB: '#0697ab', saduThread: '#c53630',
+  dawn1: '#221f57', dawn2: '#2a2668', dawn3: '#342e7a', dawn4: '#44398a',
+  artBack: '#312e81', artWall: '#3730a3', artTrim: '#4338ca', artHole: '#1e1b4b',
+  artLamp: '#fbbf24', artMoon: '#e0e7ff', artStar: '#fffdf8', artGround: '#14123a',
+  doorBase: '#006270', doorLine: '#fffdf8', doorRed: '#c53630', doorAmber: '#fbbf24', doorIndigo: '#312e81',
+  interior: '#fde68a', interiorFloor: '#f2c14e',
+  shadowWindow: '0 40px 80px -24px rgba(27,25,49,0.45)'
+};
+const DARK = {
+  canvas: '#0d0c1b', bg: '#16142a', bgMuted: '#1a1830', bgElevated: '#211f3b',
+  border: '#2a2746', borderMuted: '#1d1b34', borderAccented: '#3d3a62',
+  text: '#e3ded1', textHi: '#f7f3ea', textToned: '#ccc6b8', textMuted: '#a8a2b7',
+  primary: '#818cf8', primarySolid: '#4f46e5', primarySoft: '#212330',
+  secondary: '#66c6d8', secondarySoft: '#1e292d', secondaryBorder: '#2c4a52',
+  success: '#34d399', warning: '#fbbf24',
+  heroBg: '#0e0d1c', heroText: '#f7f3ea', heroToned: '#ccc6b8', heroMuted: '#a8a2b7',
+  heroBorder: '#3d3a62', heroChip: '#16142a', heroAccent: '#66c6d8',
+  heroLine: 'rgba(255,255,255,0.035)', thread: 'rgba(255,255,255,0.05)',
+  saduGround: '#16142a', saduMotif: '#e0e7ff', saduA: '#6366f1', saduB: '#37b0c4', saduThread: '#ec5c51',
+  dawn1: '#12131c', dawn2: '#171826', dawn3: '#1d1e30', dawn4: '#27253f',
+  artBack: '#1f2135', artWall: '#292c48', artTrim: '#363a60', artHole: '#121320',
+  artLamp: '#e9a23b', artMoon: '#c7d2fe', artStar: '#e0e7ff', artGround: '#0a0b14',
+  doorBase: '#0d5964', doorLine: '#e0e7ff', doorRed: '#ec5c51', doorAmber: '#e9a23b', doorIndigo: '#1f2135',
+  interior: '#e9a23b', interiorFloor: '#c98a2e',
+  shadowWindow: '0 40px 80px -24px rgba(0,0,0,0.7)'
+};
+function tokenVars(t) {
+  return Object.keys(t)
+    .map((k) => '--' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()) + ':' + t[k])
+    .join(';');
+}
+
+// Domains whose organisation has switched on SSO (demo: the placeholder domain).
+const SSO_DOMAINS = ['organization.sa'];
+function emailDomain(email) {
+  const m = /^[^@\s]+@([^@\s]+\.[^@\s]+)$/.exec((email || '').trim().toLowerCase());
+  return m ? m[1] : '';
+}
+function ssoDomain(email) {
+  const d = emailDomain(email);
+  return d && SSO_DOMAINS.some((x) => d === x || d.endsWith('.' + x)) ? d : '';
+}
+
+const ART = (function buildArt() {
+  const r = (n) => Math.round(n * 10) / 10;
+  const rect = (x, y, w, h) => 'M' + r(x) + ' ' + r(y) + 'h' + r(w) + 'v' + r(h) + 'h' + r(-w) + 'Z';
+  const triUp = (x, b, w, h) => 'M' + r(x) + ' ' + r(b) + 'L' + r(x + w / 2) + ' ' + r(b - h) + 'L' + r(x + w) + ' ' + r(b) + 'Z';
+  const triDown = (x, t, w, h) => 'M' + r(x) + ' ' + r(t) + 'L' + r(x + w / 2) + ' ' + r(t + h) + 'L' + r(x + w) + ' ' + r(t) + 'Z';
+  const tris = (x0, x1, b, w, h, gap) => {
+    const out = [];
+    const n = Math.max(0, Math.floor((x1 - x0 + gap) / (w + gap)));
+    let x = x0 + (x1 - x0 - (n * w + (n - 1) * gap)) / 2;
+    for (let i = 0; i < n; i++) { out.push(triUp(x, b, w, h)); x += w + gap; }
+    return out;
+  };
+  const dia = (cx, cy, h) => 'M' + r(cx) + ' ' + r(cy - h) + 'L' + r(cx + h) + ' ' + r(cy) + 'L' + r(cx) + ' ' + r(cy + h) + 'L' + r(cx - h) + ' ' + r(cy) + 'Z';
+  const circ = (cx, cy, rr) => 'M' + r(cx - rr) + ' ' + r(cy) + 'a' + rr + ' ' + rr + ' 0 1 0 ' + r(2 * rr) + ' 0a' + rr + ' ' + rr + ' 0 1 0 ' + r(-2 * rr) + ' 0Z';
+  const star8 = (cx, cy, R) => {
+    let d = '';
+    for (let k = 0; k < 16; k++) {
+      const a = (k * 22.5 - 90) * Math.PI / 180, rr = k % 2 ? R * 0.765 : R;
+      d += (k ? 'L' : 'M') + r(cx + rr * Math.cos(a)) + ' ' + r(cy + rr * Math.sin(a));
+    }
+    return d + 'Z';
+  };
+  const corners = (x0, x1, y0, y1) =>
+    'M' + x0 + ' ' + y0 + 'h16L' + x0 + ' ' + (y0 + 16) + 'Z' + 'M' + x1 + ' ' + y0 + 'h-16L' + x1 + ' ' + (y0 + 16) + 'Z' +
+    'M' + x0 + ' ' + y1 + 'h16L' + x0 + ' ' + (y1 - 16) + 'Z' + 'M' + x1 + ' ' + y1 + 'h-16L' + x1 + ' ' + (y1 - 16) + 'Z';
+
+  const A = { stars: '', starsDim: '', palm: '', fronds: '', backWall: '', backHole: '', backLit: '', facade: '', facadeTrim: '', facadeHole: '', facadeLit: '', lantern: '', lanternGlass: '', lanternLine: '' };
+  let seed = 23;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 64; i++) {
+    const sx = rnd() * 640, sy = 14 + rnd() * 380, rr = r(0.6 + rnd() * 1.0), bright = rnd() > 0.6;
+    if (Math.hypot(sx - 96, sy - 356) < 40) continue;
+    if (bright) A.stars += circ(sx, sy, rr); else A.starsDim += circ(sx, sy, rr);
+  }
+  const palm = (x, top, lean) => {
+    const b = 640, tx = x + lean;
+    A.palm += 'M' + x + ' ' + b + 'Q' + r(x + lean * 0.2) + ' ' + r((b + top) / 2) + ' ' + r(tx) + ' ' + r(top);
+    [[-40, 14], [-32, -4], [-18, -18], [2, -22], [20, -16], [34, -2], [40, 16], [-24, 26], [26, 26]].forEach((f) => {
+      A.fronds += 'M' + r(tx) + ' ' + r(top) + 'q' + r(f[0] * 0.5) + ' ' + r(Math.min(f[1], 0) - 12) + ' ' + f[0] + ' ' + f[1];
+    });
+  };
+  palm(44, 452, 10); palm(606, 476, -8);
+
+  A.backWall = rect(0, 556, 640, 280) + tris(0, 640, 556, 12, 12, 4).join('');
+  tris(8, 142, 590, 9, 9, 10).concat(tris(498, 632, 590, 9, 9, 10)).forEach((t, i) => { if (i % 3 === 1) A.backLit += t; else A.backHole += t; });
+  A.facade = rect(150, 432, 340, 404) + tris(152, 488, 432, 14, 14, 4).join('');
+  A.facadeTrim = rect(150, 432, 340, 3);
+  tris(160, 236, 498, 10, 10, 8).concat(tris(404, 480, 498, 10, 10, 8)).forEach((t, i) => { if (i % 2 === 0) A.facadeLit += t; else A.facadeHole += t; });
+
+  A.pediment = 'M196 506L320 474L444 506Z';
+  A.pedimentCut = 'M234 503L320 481L406 503Z';
+  A.surround = rect(196, 506, 248, 314) + dia(320, 494, 6);
+  let jambs = '';
+  for (let y = 560; y <= 800; y += 30) jambs += dia(204, y, 4) + dia(436, y, 4);
+  A.surroundCut = tris(206, 434, 532, 12, 10, 4).join('') + jambs;
+
+  A.dallah = 'M300 814h40l-4-6h-32Z' +
+    'M304 808C296 794 296 776 306 766C312 760 314 754 312 748L328 748C326 754 328 760 334 766C344 776 344 794 336 808Z' +
+    'M312 748L314 736L326 736L328 748Z' + 'M312 736L320 716L328 736Z' + circ(320, 713, 3) +
+    'M306 770C296 764 288 754 284 738L290 736C294 750 300 758 310 762Z' +
+    'M352 814h10l-2-7h-6Z' + 'M368 814h10l-2-7h-6Z';
+  A.dallahLine = 'M334 764C350 760 352 742 336 738';
+
+  [[176, -1], [464, 1]].forEach((p) => {
+    const x = p[0], side = p[1];
+    A.lanternLine += 'M' + (x + side * 12) + ' 548H' + x + 'V566';
+    A.lantern += triUp(x - 9, 574, 18, 9) + rect(x - 7, 574, 14, 24) + triDown(x - 9, 598, 18, 8);
+    A.lanternGlass += rect(x - 4, 578, 8, 16);
+  });
+
+  // One leaf of the door: five carved panels, brass studs, a knocker by the seam.
+  const leaf = (x0, seamOnLeft) => {
+    const W = 108, Y = 540, H = 280, cx = x0 + W / 2, xa = x0 + 10, xb = x0 + W - 10;
+    const o = { base: rect(x0, Y, W, H), line: rect(x0 + 5, Y + 5, W - 10, H - 10), white: '', red: '', amber: '', indigo: '', studs: '', ring: '' };
+    [[550, 40], [596, 56], [658, 64], [728, 56], [790, 20]].forEach((p) => { o.line += rect(xa, p[0], W - 20, p[1]); });
+    const tw = (W - 20) / 7;
+    for (let i = 0; i < 7; i++) { const t = triUp(xa + i * tw, 586, tw, 28); if (i % 2) o.red += t; else o.white += t; }
+    o.white += dia(cx, 624, 22); o.amber += dia(cx, 624, 14); o.red += dia(cx, 624, 6); o.indigo += corners(xa, xb, 596, 652);
+    o.white += star8(cx, 690, 24); o.indigo += circ(cx, 690, 9); o.amber += circ(cx, 690, 3.5);
+    o.amber += dia(cx, 756, 22); o.white += dia(cx, 756, 14); o.indigo += dia(cx, 756, 6); o.red += corners(xa, xb, 728, 784);
+    for (let i = 0; i < 7; i++) { const t = triDown(xa + i * tw, 792, tw, 16); if (i % 2) o.white += t; else o.red += t; }
+    for (let x = x0 + 8; x <= x0 + W - 7; x += 12.5) o.studs += circ(x, 543, 1.5) + circ(x, 817, 1.5);
+    for (let y = 556; y <= 806; y += 18) o.studs += circ(x0 + 2.6, y, 1.5) + circ(x0 + W - 2.6, y, 1.5);
+    const kx = seamOnLeft ? x0 + 18 : x0 + W - 18;
+    o.ring = circ(kx, 690, 7);
+    if (seamOnLeft) { o.amber += circ(kx, 712, 5); o.indigo += circ(kx, 711, 1.6) + 'M' + (kx - 1) + ' 712h2l1 4h-4Z'; }
+    return o;
+  };
+  A.L = leaf(212, false);
+  A.R = leaf(320, true);
+  return A;
+})();
+const EASE = 'cubic-bezier(.65,0,.35,1)';
+const HIDE = 'display:none';
+const PANEL = 'display:flex;flex-direction:column;gap:16px;animation:adIn .4s ease both';
+const TAB = 'flex:1;min-height:44px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:600;border:none;cursor:pointer;transition:background-color .2s,color .2s;';
+const TAB_ON = TAB + 'background:var(--bg);color:var(--text-hi);box-shadow:0 1px 2px 0 rgba(27,25,49,0.10);';
+const TAB_OFF = TAB + 'background:transparent;color:var(--text-toned);';
+const EYE = 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z';
+const EYE_OFF = 'M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9.7 9.7 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 5.4-1.6';
+const RULES = [['len', '8 أحرف'], ['upper', 'حرف كبير A–Z'], ['digit', 'رقم 0–9']];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      tab: 'signup', mode: 'signup', entered: null, from: 'signup', used: '',
+      first: '', suEmail: '', liEmail: '', ssoEmail: '', ssoTried: false,
+      suForcePw: false, liForcePw: false, showPw: false,
+      pw: { len: false, upper: false, digit: false }
+    };
+  }
+  renderVals() {
+    return __idcLayer(this.__baseVals(), this);
+  }
+  __baseVals() {
+    const mode = this.props.mode === 'dark' ? 'dark' : 'light';
+    const s = this.state;
+    const open = !!s.entered;
+    const suD = ssoDomain(s.suEmail), liD = ssoDomain(s.liEmail);
+    const suSso = !!suD && !s.suForcePw, liSso = !!liD && !s.liForcePw;
+    const ssoD = ssoDomain(s.ssoEmail), ssoAny = emailDomain(s.ssoEmail);
+    const keyOn = !open && (s.mode === 'sso' || (s.mode === 'signup' && suSso) || (s.mode === 'login' && liSso));
+    const head = open ? ['تفضّل.', 'الباب مفتوح.']
+      : s.mode === 'sso' ? ['مفتاح جهتك', 'يفتح الباب.']
+      : s.tab === 'signup' ? ['افتح الباب', 'لأول سؤال.'] : ['أهلًا بعودتك', 'إلى الميدان.'];
+    const lede = open ? 'القهوة جاهزة، ومساحة عملك كذلك.'
+      : s.mode === 'sso' ? 'إن كانت جهتك تستخدم الدخول الموحّد، فلا حاجة إلى كلمة مرور جديدة.'
+      : s.tab === 'signup' ? 'حسابك جاهز في أقل من دقيقة، ورحلة التهيئة ترافقك محطةً محطة.'
+      : 'ادخل ببريد العمل وكلمة المرور، أو بالدخول الموحّد لجهتك.';
+    const ent = s.entered;
+    const toHome = ent === 'login' || (ent === 'sso' && s.from === 'login');
+
+    return {
+      shell: tokenVars(mode === 'dark' ? DARK : LIGHT) +
+        ";display:flex;flex-wrap:wrap;min-height:900px;background:var(--canvas);color:var(--text);font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:22px;position:relative",
+      logoWhite: LOGO_WHITE,
+      art: ART,
+      yes: true,
+      no: false,
+      artLabel: 'لوحة: باب نجدي مزخرف عند الفجر بين فانوسين، وأمامه بساط من السدو' +
+        (open ? '. الباب مفتوح، وفي الداخل دلّة قهوة وفنجانان.' : keyOn ? '. قفل الباب يتوهّج: الدخول الموحّد لجهتك جاهز.' : '.'),
+      h1a: head[0],
+      h1b: head[1],
+      lede: lede,
+      leafL: 'transform-box:fill-box;transform-origin:0% 50%;transform:scaleX(' + (open ? 0.16 : 1) + ');transition:transform 1.2s ' + EASE,
+      leafR: 'transform-box:fill-box;transform-origin:100% 50%;transform:scaleX(' + (open ? 0.16 : 1) + ');transition:transform 1.2s ' + EASE,
+      shade: 'opacity:' + (open ? 0.35 : 0) + ';transition:opacity 1.2s ease',
+      spill: 'fill:var(--art-lamp);opacity:' + (open ? 0.22 : 0) + ';transition:opacity 1s ease ' + (open ? '.5s' : '0s'),
+      keyGlow: 'opacity:' + (keyOn ? 1 : 0) + ';transition:opacity .5s ease',
+      keyRing: 'stroke:var(--hero-accent);opacity:' + (keyOn ? 1 : 0) + ';transition:opacity .5s ease',
+      sunStyle: 'transform:translateY(' + (open ? -34 : 0) + 'px);transition:transform 2.4s ' + EASE,
+
+      formLabel: open ? 'الدخول' : s.mode === 'sso' ? 'الدخول الموحّد' : s.tab === 'signup' ? 'إنشاء حساب' : 'تسجيل الدخول',
+      showTabs: !open && s.mode !== 'sso',
+      signupTab: s.tab === 'signup' ? TAB_ON : TAB_OFF,
+      loginTab: s.tab === 'login' ? TAB_ON : TAB_OFF,
+      signupPressed: s.tab === 'signup' ? 'true' : 'false',
+      loginPressed: s.tab === 'login' ? 'true' : 'false',
+      pickSignup: () => this.setState({ tab: 'signup', mode: 'signup', entered: null }),
+      pickLogin: () => this.setState({ tab: 'login', mode: 'login', entered: null }),
+      pSignup: !open && s.mode === 'signup' ? PANEL : HIDE,
+      pLogin: !open && s.mode === 'login' ? PANEL : HIDE,
+      pSso: !open && s.mode === 'sso' ? PANEL : HIDE,
+      pEntered: open ? PANEL : HIDE,
+      openSso: () => this.setState({ mode: 'sso', ssoTried: false }),
+      closeSso: () => this.setState({ mode: this.state.tab }),
+
+      onFirst: (e) => this.setState({ first: ((e && e.target && e.target.value) || '').trim() }),
+      onSuEmail: (e) => this.setState({ suEmail: (e && e.target && e.target.value) || '' }),
+      onLiEmail: (e) => this.setState({ liEmail: (e && e.target && e.target.value) || '' }),
+      onSsoEmail: (e) => this.setState({ ssoEmail: (e && e.target && e.target.value) || '' }),
+      suSso: suSso,
+      suPw: !suSso,
+      suDomain: suD,
+      suUsePw: () => this.setState({ suForcePw: true }),
+      liSso: liSso,
+      liPw: !liSso,
+      liDomain: liD,
+      liUsePw: () => this.setState({ liForcePw: true }),
+
+      pwType: s.showPw ? 'text' : 'password',
+      eyeIcon: s.showPw ? EYE_OFF : EYE,
+      eyeLabel: s.showPw ? 'إخفاء كلمة المرور' : 'إظهار كلمة المرور',
+      eyePressed: s.showPw ? 'true' : 'false',
+      togglePw: () => this.setState({ showPw: !this.state.showPw }),
+      onPw: (e) => {
+        const v = (e && e.target && e.target.value) || '';
+        this.setState({ pw: { len: v.length >= 8, upper: /[A-Z]/.test(v), digit: /[0-9]/.test(v) } });
+      },
+      pwRules: RULES.map((rule) => {
+        const ok = s.pw[rule[0]];
+        return {
+          label: rule[1],
+          sr: ok ? ' — تحقّق' : ' — لم يتحقّق بعد',
+          icon: ok ? 'M20 6 9 17l-5-5' : 'M12 12h.01',
+          style: 'display:inline-flex;align-items:center;gap:6px;font-size:12px;line-height:18px;font-weight:500;color:' + (ok ? 'var(--success)' : 'var(--text-muted)')
+        };
+      }),
+
+      ssoStatus: ssoD ? 'وجدنا جهتك: ' + ssoD + ' — بوابة الدخول جاهزة.'
+        : ssoAny ? 'لا يوجد دخول موحّد مفعّل للنطاق ' + ssoAny + ' بعد. اطلب من مسؤول جهتك تفعيله، أو ادخل بكلمة المرور.'
+        : s.ssoTried ? 'اكتب بريد العمل كاملًا أولًا.' : 'نتعرّف على جهتك من نطاق بريدها.',
+      ssoStatusStyle: 'margin:2px 0 0;font-size:13px;line-height:20px;' +
+        (ssoD ? 'color:var(--secondary);font-weight:600' : ssoAny || s.ssoTried ? 'color:var(--warning)' : 'color:var(--text-muted)'),
+      ssoUnknown: !ssoD && !!ssoAny,
+
+      enteredTitle: ent === 'signup' ? 'حسابك جاهز' + (s.first ? '، ' + s.first : '') + '.'
+        : ent === 'login' ? 'أهلًا بعودتك.' : 'سننقلك إلى بوابة جهتك.',
+      enteredBody: ent === 'signup' ? 'بقيت أربع محطات قصيرة نجهّز فيها مساحة عملك، في دقيقة تقريبًا.'
+        : ent === 'login' ? 'الباب مفتوح، ومساحة عملك كما تركتها.'
+        : 'تدخل هناك بحساب العمل، ثم تعود إلى مؤشرات مباشرة' + (s.from === 'signup' ? '، ويُنشأ حسابك عند أول دخول.' : '.'),
+      enteredIsSso: ent === 'sso',
+      enteredDomain: s.used,
+      enteredHref: toHome ? 'HomeIdentity.dc.html' : 'OnboardingIdentity.dc.html',
+      enteredCta: ent === 'signup' ? 'ابدأ رحلة التهيئة' : ent === 'login' ? 'ادخل مساحة العمل' : 'المتابعة إلى بوابة الدخول',
+      reset: () => this.setState({ entered: null, mode: this.state.tab }),
+
+      submit: (e) => {
+        if (e && e.preventDefault) e.preventDefault();
+        const st = this.state;
+        if (st.entered) return;
+        if (st.mode === 'sso') {
+          const d = ssoDomain(st.ssoEmail);
+          if (d) this.setState({ entered: 'sso', from: st.tab, used: d });
+          else this.setState({ ssoTried: true });
+          return;
+        }
+        const d = ssoDomain(st.mode === 'signup' ? st.suEmail : st.liEmail);
+        const force = st.mode === 'signup' ? st.suForcePw : st.liForcePw;
+        if (d && !force) this.setState({ entered: 'sso', from: st.mode, used: d });
+        else this.setState({ entered: st.mode, from: st.mode, used: '' });
+      }
+    };
+  }
+}
+
+/* ---- custom theme «هوية مخصصة»: night sidebar, parchment surfaces, Kufi display, one lamp ---- */
+const __IDC_KUFI = "'Reem Kufi','IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif";
+const __IDC = {
+  light: {
+    card: '0 1px 0 rgba(255,255,255,0.9) inset, 0 1px 2px rgba(27,25,49,0.05), 0 14px 30px -20px rgba(27,25,49,0.28)',
+    btn: 'linear-gradient(180deg,#5b52f0 0%,#4338ca 100%)',
+    btnShadow: 'inset 0 1px 0 rgba(255,255,255,0.22), 0 8px 18px -10px rgba(67,56,202,0.75)',
+    texture: "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20d%3D%22M18%204%2032%2018%2018%2032%204%2018Z%22%20fill%3D%22none%22%20stroke%3D%22%231b1931%22%20stroke-opacity%3D%220.035%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M18%2015%2021%2018%2018%2021%2015%2018Z%22%20fill%3D%22%231b1931%22%20fill-opacity%3D%220.04%22%2F%3E%3C%2Fsvg%3E')",
+    nav: 'linear-gradient(180deg,#24215c 0%,#1b1947 46%,#141238 100%)',
+    bar: 'rgba(244,239,229,0.86)', ink: '#1b1931', muted: '#5a556b', line: '#e6ddcc', chip: '#fffdf8'
+  },
+  dark: {
+    card: '0 1px 0 rgba(255,255,255,0.04) inset, 0 18px 36px -22px rgba(0,0,0,0.75)',
+    btn: 'linear-gradient(180deg,#625af2 0%,#4338ca 100%)',
+    btnShadow: 'inset 0 1px 0 rgba(255,255,255,0.18), 0 8px 20px -10px rgba(0,0,0,0.8)',
+    texture: "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20d%3D%22M18%204%2032%2018%2018%2032%204%2018Z%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.035%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M18%2015%2021%2018%2018%2021%2015%2018Z%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.04%22%2F%3E%3C%2Fsvg%3E')",
+    nav: 'linear-gradient(180deg,#15132f 0%,#100f26 50%,#0b0a1c 100%)',
+    bar: 'rgba(13,12,27,0.86)', ink: '#f7f3ea', muted: '#a8a2b7', line: '#2a2746', chip: '#16142a'
+  }
+};
+function __idcHijri() {
+  try {
+    return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-arab', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  } catch (e) {
+    return '';
+  }
+}
+function __idcStyle(s, T) {
+  if (typeof s !== 'string' || s.length < 8 || s.indexOf(':') < 0 || !/(^|;)\s*[a-z-]+\s*:/.test(s)) return s;
+  let o = s;
+  if (/background:\s*#4f46e5/i.test(o) && /(^|;)\s*color:\s*#fff/i.test(o)) {
+    o = o.replace(/background:\s*#4f46e5/i, 'background:' + T.btn);
+    if (!/box-shadow/.test(o)) o = o.replace(/;?\s*$/, ';box-shadow:' + T.btnShadow);
+    o = o.replace(/border-radius:\s*8px/, 'border-radius:10px');
+  }
+  if (/border-radius:\s*1[24]px/.test(o) && /border:\s*1px solid/.test(o) && /background:\s*(#fffdf8|#16142a|var\(--bg\))/i.test(o) && !/(^|;)\s*height:/.test(o)) {
+    o = o.replace(/border-radius:\s*12px/, 'border-radius:16px');
+    if (!/box-shadow:\s*(?!none)/.test(o)) o = o.replace(/;?\s*box-shadow:\s*none/, '').replace(/;?\s*$/, ';box-shadow:' + T.card);
+  }
+  const fs = /font-size:\s*(\d+(?:\.\d+)?)px/.exec(o);
+  if (fs && +fs[1] >= 22 && !/font-family/.test(o)) o = o.replace(/;?\s*$/, ';font-family:' + __IDC_KUFI);
+  return o;
+}
+function __idcWalk(v, T, d) {
+  if (d > 7 || v == null) return v;
+  if (typeof v === 'string') return __idcStyle(v, T);
+  if (Array.isArray(v)) return v.map((x) => __idcWalk(x, T, d + 1));
+  if (typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = typeof v[k] === 'function' ? v[k] : __idcWalk(v[k], T, d + 1);
+    return o;
+  }
+  return v;
+}
+function __idcLayer(v, self) {
+  const __st = (self && self.state) || {};
+  const m = [__st.theme, __st.mode, __st.colorMode].find((x) => x === 'dark' || x === 'light') || ((self && self.props && self.props.mode) || 'light');
+  const dark = v.isDark !== undefined ? !!v.isDark : m === 'dark';
+  const T = dark ? __IDC.dark : __IDC.light;
+  const out = __idcWalk(v, T, 0);
+  out.isDark = dark; out.isLight = !dark; out.idcYes = true; out.idcNo = false;
+  if (typeof out.toggleMode !== 'function') out.toggleMode = () => self.setState({ mode: dark ? 'light' : 'dark' });
+  if (!out.themeLabel) out.themeLabel = dark ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن';
+  const vars = '--idc-card-shadow:' + T.card + ';--idc-btn:' + T.btn + ';--idc-btn-shadow:' + T.btnShadow + ';--idc-kufi:' + __IDC_KUFI;
+  if (typeof out.shell === 'string') out.shell = out.shell.replace(/;?\s*$/, ';') + vars + ';background-image:' + T.texture + ';background-size:36px 36px';
+  const W = 'rgba(255,255,255,';
+  const kufi = 'font-family:' + __IDC_KUFI + ';';
+  if (typeof __IDC_NIGHTBAR !== 'undefined' && __IDC_NIGHTBAR) out.logoSrc = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+  out.idcEd = {
+    bar: 'position:relative;padding:10px 24px 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#ffffff;background:' + T.nav.replace('180deg', '170deg') +
+      ';--text-hi:#ffffff;--text:#e9e6f5;--text-toned:rgba(255,255,255,0.8);--text-muted:rgba(255,255,255,0.64)',
+    weave: 'position:absolute;inset-inline:0;bottom:0;height:4px;pointer-events:none;background:repeating-linear-gradient(90deg,#4f46e5 0 12px,#100e2c 12px 14px,#0697ab 14px 22px,#100e2c 22px 24px,#c53630 24px 26px,#100e2c 26px 28px,#f2b33d 28px 30px,#100e2c 30px 32px)'
+  };
+  return out;
+}
+</script>
+</body>
+</html>

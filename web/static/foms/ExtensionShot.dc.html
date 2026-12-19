@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مؤشرات — لقطات الإضافات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</helmet>
+<div dir="rtl" lang="ar" role="img" aria-label="{{shotLabel}}" style="{{frame}}">
+  <sc-if value="{{hasCaption}}" hint-placeholder-val="{{yes}}">
+    <div style="position:absolute;inset-inline:6cqw;top:4.4cqw;display:flex;flex-direction:column;gap:0.7cqw;color:#ffffff">
+      <span style="font-size:3.5cqw;line-height:1.3;font-weight:700">{{caption}}</span>
+      <span style="font-size:2cqw;line-height:1.4;color:rgba(255,255,255,0.78)">{{captionSub}}</span>
+    </div>
+  </sc-if>
+
+  <div style="{{win}}">
+    <div style="display:flex;align-items:center;gap:1cqw;height:4.8cqw;padding-inline:1.8cqw;border-block-end:1px solid var(--border-muted);flex:none;background:var(--bg)">
+      <span style="{{appIcon}}"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="{{appGlyph}}"><path d="{{appPath}}"></path></svg></span>
+      <span style="font-size:1.6cqw;font-weight:600;color:var(--text-hi)">{{appName}}</span>
+      <span style="font-size:1.4cqw;color:var(--text-muted)">/ {{crumb}}</span>
+      <span style="margin-inline-start:auto;display:flex;align-items:center;gap:0.8cqw;font-size:1.3cqw;color:var(--text-muted)"><span style="width:2.2cqw;height:2.2cqw;border-radius:50%;background:var(--secondary-soft);color:var(--secondary);display:flex;align-items:center;justify-content:center;font-size:1.1cqw;font-weight:700">ب</span>أمانة العاصمة المقدسة</span>
+    </div>
+    <div style="flex:1;min-height:0;padding:1.8cqw;display:flex;flex-direction:column;gap:1.4cqw;background:var(--canvas)">
+
+      <!-- journey -->
+      <sc-if value="{{isJourney}}" hint-placeholder-val="{{no}}">
+        <div style="display:flex;gap:1.2cqw">
+          <sc-for list="{{metrics}}" as="m" hint-placeholder-count="3">
+            <div style="flex:1;padding:1cqw 1.4cqw;border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted);display:flex;flex-direction:column;gap:0.2cqw">
+              <span style="font-size:1.25cqw;color:var(--text-muted)">{{m.label}}</span>
+              <span style="font-size:2.5cqw;line-height:1.2;font-weight:700;color:var(--text-hi)"><bdi dir="ltr">{{m.value}}</bdi></span>
+              <span style="font-size:1.15cqw;color:{{m.trendColor}}"><bdi dir="ltr">{{m.trend}}</bdi> عن الشهر الماضي</span>
+            </div>
+          </sc-for>
+        </div>
+        <div style="flex:1;min-height:0;display:flex;flex-direction:column;gap:0.6cqw;border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted);padding:1.2cqw 1.4cqw 1.4cqw">
+          <div style="display:flex">
+            <sc-for list="{{stageCols}}" as="sc" hint-placeholder-count="4">
+              <span style="{{sc.style}}">{{sc.name}}</span>
+            </sc-for>
+          </div>
+          <div style="position:relative;flex:1;min-height:8cqw">
+            <svg viewBox="0 0 400 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
+              <path d="M0 15C30 14 40 14 50 14S125 21 150 28S225 82 250 82S325 22 350 18S390 16 400 16V100H0Z" style="fill:var(--primary);opacity:0.08"></path>
+              <path d="M0 15C30 14 40 14 50 14S125 21 150 28S225 82 250 82S325 22 350 18S390 16 400 16" fill="none" vector-effect="non-scaling-stroke" style="stroke:var(--primary);stroke-width:2.5"></path>
+              <path d="M100 0V100M200 0V100M300 0V100" fill="none" vector-effect="non-scaling-stroke" style="stroke:var(--border-muted);stroke-width:1;stroke-dasharray:3 4"></path>
+            </svg>
+            <sc-for list="{{dots}}" as="dt" hint-placeholder-count="4">
+              <span style="{{dt.style}}"></span>
+            </sc-for>
+            <span style="position:absolute;left:62.5%;top:82%;transform:translate(-50%,-150%);padding:0.3cqw 0.9cqw;border-radius:99px;background:var(--error-soft);color:var(--error);font-size:1.2cqw;font-weight:600;white-space:nowrap">ينسحب <bdi dir="ltr">34%</bdi> هنا</span>
+          </div>
+          <div style="display:flex;gap:1.6cqw;font-size:1.2cqw;color:var(--text-muted)"><span>متوسط الانتظار 27 دقيقة</span><span><bdi dir="ltr">1,284</bdi> ردًا هذا الشهر</span></div>
+        </div>
+      </sc-if>
+
+      <!-- stages -->
+      <sc-if value="{{isStages}}" hint-placeholder-val="{{no}}">
+        <div style="border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted);overflow:hidden">
+          <div style="display:grid;grid-template-columns:1.1fr 2fr 0.8fr 0.8fr;gap:1.2cqw;padding:1cqw 1.4cqw;font-size:1.2cqw;font-weight:600;color:var(--text-muted);border-block-end:1px solid var(--border-muted)"><span>المرحلة</span><span>الرضا CSAT</span><span>NPS</span><span>الجهد CES</span></div>
+          <sc-for list="{{stageRows}}" as="r" hint-placeholder-count="4">
+            <div style="{{r.rowStyle}}">
+              <span style="font-weight:600;color:var(--text-hi)">{{r.name}}</span>
+              <span style="display:flex;align-items:center;gap:0.8cqw"><span style="flex:1;height:0.9cqw;border-radius:99px;background:var(--bg-elevated);overflow:hidden;display:flex"><span style="{{r.bar}}"></span></span><bdi dir="ltr" style="{{r.valStyle}}">{{r.csat}}</bdi></span>
+              <bdi dir="ltr" style="{{r.valStyle}}">{{r.nps}}</bdi>
+              <bdi dir="ltr" style="{{r.valStyle}}">{{r.ces}}</bdi>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display:flex;align-items:center;gap:1cqw;padding:1cqw 1.4cqw;border-radius:1cqw;background:var(--warning-soft);color:var(--warning);font-size:1.3cqw;font-weight:600"><span style="width:1cqw;height:1cqw;transform:rotate(45deg);background:currentColor;flex:none"></span>الانتظار أضعف مرحلة هذا الشهر: الرضا 54% والجهد 3.9 من 5</div>
+      </sc-if>
+
+      <!-- funnel -->
+      <sc-if value="{{isFunnel}}" hint-placeholder-val="{{no}}">
+        <div style="flex:1;display:flex;flex-direction:column;gap:0.6cqw;border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted);padding:1.4cqw 1.6cqw">
+          <sc-for list="{{funnel}}" as="f" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;gap:0.4cqw">
+              <div style="display:flex;align-items:baseline;gap:1cqw;font-size:1.35cqw"><span style="font-weight:600;color:var(--text-hi)">{{f.label}}</span><bdi dir="ltr" style="color:var(--text-muted)">{{f.count}}</bdi><span style="{{f.dropStyle}}">{{f.drop}}</span></div>
+              <span style="{{f.bar}}"></span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- surveys -->
+      <sc-if value="{{isSurveys}}" hint-placeholder-val="{{no}}">
+        <div style="display:flex;align-items:center;gap:1cqw">
+          <span style="font-size:1.9cqw;font-weight:700;color:var(--text-hi)">استبياناتي</span>
+          <span style="font-size:1.2cqw;padding:0.2cqw 0.8cqw;border-radius:99px;background:var(--bg-elevated);color:var(--text-muted)">5</span>
+          <span style="margin-inline-start:auto;padding:0.7cqw 1.4cqw;border-radius:0.8cqw;background:var(--primary-solid);color:#ffffff;font-size:1.3cqw;font-weight:600">استبيان جديد</span>
+        </div>
+        <div style="border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted);overflow:hidden">
+          <sc-for list="{{surveys}}" as="sv" hint-placeholder-count="5">
+            <div style="display:grid;grid-template-columns:3fr 1fr 1fr 1.4fr;align-items:center;gap:1.2cqw;padding:1.05cqw 1.4cqw;border-block-end:1px solid var(--border-muted);font-size:1.3cqw">
+              <span style="font-weight:600;color:var(--text-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{sv.name}}</span>
+              <span style="{{sv.chip}}">{{sv.status}}</span>
+              <span style="color:var(--text-muted)"><bdi dir="ltr">{{sv.count}}</bdi> ردًا</span>
+              <span style="height:0.8cqw;border-radius:99px;background:var(--bg-elevated);overflow:hidden;display:flex"><span style="{{sv.bar}}"></span></span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- builder -->
+      <sc-if value="{{isBuilder}}" hint-placeholder-val="{{no}}">
+        <div style="flex:1;min-height:0;display:flex;gap:1.4cqw">
+          <div style="width:26%;flex:none;display:flex;flex-direction:column;gap:0.6cqw;padding:1.2cqw;border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted)">
+            <span style="font-size:1.2cqw;font-weight:600;color:var(--text-muted);margin-bottom:0.3cqw">أنواع الأسئلة</span>
+            <sc-for list="{{qtypes}}" as="qt" hint-placeholder-count="5">
+              <span style="display:flex;align-items:center;gap:0.8cqw;padding:0.7cqw 0.9cqw;border-radius:0.7cqw;background:var(--bg-muted);border:1px solid var(--border-muted);font-size:1.25cqw;color:var(--text)"><span style="width:1.4cqw;height:1.4cqw;border-radius:0.35cqw;background:var(--primary-soft);flex:none"></span>{{qt}}</span>
+            </sc-for>
+          </div>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1.2cqw">
+            <div style="padding:1.4cqw 1.6cqw;border-radius:1cqw;background:var(--bg);border:2px solid var(--primary);display:flex;flex-direction:column;gap:1.1cqw">
+              <span style="font-size:1.15cqw;font-weight:600;color:var(--primary)">السؤال 1 · مقياس</span>
+              <span style="font-size:1.7cqw;font-weight:600;color:var(--text-hi)">ما مدى رضاك عن سرعة الخدمة اليوم؟</span>
+              <div style="display:flex;gap:1cqw">
+                <sc-for list="{{scale}}" as="pt" hint-placeholder-count="5">
+                  <span style="{{pt.style}}">{{pt.n}}</span>
+                </sc-for>
+              </div>
+            </div>
+            <div style="padding:1.4cqw 1.6cqw;border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted);display:flex;flex-direction:column;gap:1cqw">
+              <span style="font-size:1.15cqw;font-weight:600;color:var(--text-muted)">السؤال 2 · نص</span>
+              <span style="font-size:1.6cqw;font-weight:600;color:var(--text-hi)">ما الذي يمكن أن نحسّنه في زيارتك القادمة؟</span>
+              <span style="height:4cqw;border-radius:0.7cqw;background:var(--bg-muted);border:1px solid var(--border-muted)"></span>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- tasks -->
+      <sc-if value="{{isTasks}}" hint-placeholder-val="{{no}}">
+        <div style="display:flex;align-items:center;gap:1.4cqw;font-size:1.35cqw">
+          <span style="font-size:1.9cqw;font-weight:700;color:var(--text-hi);margin-inline-end:1cqw">مهام الفريق</span>
+          <span style="padding:0.5cqw 1.2cqw;border-radius:99px;background:var(--primary-soft);color:var(--primary);font-weight:600">الكل 12</span>
+          <span style="color:var(--text-muted)">لي 4</span>
+          <span style="color:var(--error)">متأخرة 1</span>
+        </div>
+        <div style="border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted);overflow:hidden">
+          <sc-for list="{{tasks}}" as="t" hint-placeholder-count="5">
+            <div style="display:flex;align-items:center;gap:1.2cqw;padding:1.05cqw 1.4cqw;border-block-end:1px solid var(--border-muted);font-size:1.35cqw">
+              <span style="{{t.box}}"></span>
+              <span style="{{t.titleStyle}}">{{t.title}}</span>
+              <span style="{{t.avatar}}">{{t.who}}</span>
+              <span style="{{t.dueStyle}}">{{t.due}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- timer -->
+      <sc-if value="{{isTimer}}" hint-placeholder-val="{{no}}">
+        <div style="flex:1;min-height:0;display:flex;gap:1.4cqw">
+          <div style="flex:1.3;display:flex;flex-direction:column;gap:1.2cqw;padding:1.6cqw;border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted)">
+            <span style="font-size:1.2cqw;color:var(--text-muted)">مهمة · تجهيز جولة تفتيش الشوقية</span>
+            <div style="display:flex;align-items:center;gap:1.4cqw">
+              <bdi dir="ltr" style="font-size:4.4cqw;line-height:1;font-weight:700;color:var(--text-hi);font-variant-numeric:tabular-nums">01:24:10</bdi>
+              <span style="width:4cqw;height:4cqw;border-radius:50%;background:var(--primary-solid);display:flex;align-items:center;justify-content:center;gap:0.5cqw"><span style="width:0.5cqw;height:1.6cqw;background:#ffffff;border-radius:0.2cqw"></span><span style="width:0.5cqw;height:1.6cqw;background:#ffffff;border-radius:0.2cqw"></span></span>
+            </div>
+            <sc-for list="{{subtasks}}" as="st" hint-placeholder-count="3">
+              <span style="display:flex;align-items:center;gap:1cqw;font-size:1.35cqw;color:var(--text)"><span style="{{st.box}}"></span>{{st.title}}</span>
+            </sc-for>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:1.1cqw;padding:1.6cqw;border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted)">
+            <span style="font-size:1.3cqw;font-weight:600;color:var(--text-hi)">وقت الفريق هذا الأسبوع</span>
+            <sc-for list="{{teamTime}}" as="tt" hint-placeholder-count="4">
+              <div style="display:flex;flex-direction:column;gap:0.4cqw;font-size:1.2cqw">
+                <span style="display:flex;justify-content:space-between;color:var(--text)"><span>{{tt.name}}</span><bdi dir="ltr" style="color:var(--text-muted)">{{tt.hours}}</bdi></span>
+                <span style="height:0.8cqw;border-radius:99px;background:var(--bg-elevated);overflow:hidden;display:flex"><span style="{{tt.bar}}"></span></span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- kanban -->
+      <sc-if value="{{isKanban}}" hint-placeholder-val="{{no}}">
+        <div style="flex:1;min-height:0;display:flex;gap:1.2cqw;align-items:flex-start">
+          <sc-for list="{{columns}}" as="col" hint-placeholder-count="3">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:0.9cqw;padding:1.1cqw;border-radius:1cqw;background:var(--bg-elevated)">
+              <span style="display:flex;align-items:center;gap:0.8cqw;font-size:1.3cqw;font-weight:600;color:var(--text-hi)"><span style="{{col.dot}}"></span>{{col.name}}<span style="margin-inline-start:auto;color:var(--text-muted);font-weight:500">{{col.count}}</span></span>
+              <sc-for list="{{col.cards}}" as="cd" hint-placeholder-count="3">
+                <div style="display:flex;flex-direction:column;gap:0.8cqw;padding:1cqw 1.1cqw;border-radius:0.8cqw;background:var(--bg);border:1px solid var(--border-muted);box-shadow:0 0.2cqw 0.6cqw rgba(17,24,39,0.06)">
+                  <span style="font-size:1.3cqw;font-weight:600;color:var(--text-hi)">{{cd.title}}</span>
+                  <span style="display:flex;align-items:center;gap:0.7cqw;font-size:1.1cqw;color:var(--text-muted)"><span style="{{cd.flag}}">{{cd.prio}}</span><span style="margin-inline-start:auto;{{cd.avatar}}">{{cd.who}}</span></span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
+      <!-- recurring -->
+      <sc-if value="{{isRecurring}}" hint-placeholder-val="{{no}}">
+        <div style="display:flex;gap:0.8cqw">
+          <sc-for list="{{week}}" as="wd" hint-placeholder-count="7">
+            <span style="{{wd.style}}"><span style="font-size:1.1cqw">{{wd.name}}</span><span style="font-size:1.7cqw;font-weight:700">{{wd.n}}</span></span>
+          </sc-for>
+        </div>
+        <div style="border-radius:1cqw;background:var(--bg);border:1px solid var(--border-muted);overflow:hidden">
+          <sc-for list="{{recurring}}" as="rc" hint-placeholder-count="4">
+            <div style="display:flex;align-items:center;gap:1.2cqw;padding:1.1cqw 1.4cqw;border-block-end:1px solid var(--border-muted);font-size:1.35cqw">
+              <span style="width:2.6cqw;height:2.6cqw;border-radius:0.7cqw;background:var(--secondary-soft);display:flex;align-items:center;justify-content:center;flex:none"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:1.6cqw;height:1.6cqw;stroke:var(--secondary)"><path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3"></path></svg></span>
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-weight:600;color:var(--text-hi)">{{rc.title}}</span><span style="font-size:1.15cqw;color:var(--text-muted)">{{rc.when}}</span></span>
+              <span style="padding:0.3cqw 1cqw;border-radius:99px;background:var(--bg-elevated);color:var(--text-toned);font-size:1.15cqw">{{rc.next}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":"enum","options":["journey","stages","funnel","surveys","builder","tasks","timer","kanban","recurring"],"default":"journey","section":"اللقطة"},"bare":{"editor":"enum","options":["no","yes"],"default":"no","section":"اللقطة"},"mode":{"editor":"enum","options":["light","dark"],"default":"light","section":"المظهر"},"$preview":{"width":640,"height":400}}'>
+const LIGHT = {
+  canvas: '#f6f7f9', bg: '#ffffff', bgMuted: '#f9fafb', bgElevated: '#f0f1f4', border: '#e5e7eb', borderMuted: '#eceef1',
+  text: '#374151', textHi: '#111827', textToned: '#4b5563', textMuted: '#6b7280',
+  primary: '#4f46e5', primarySolid: '#4f46e5', primarySoft: '#eaeeff', secondary: '#006270', secondarySoft: '#e3eff1',
+  success: '#047857', successSoft: '#e3f2ec', warning: '#92400e', warningSoft: '#fbefe6', error: '#b42318', errorSoft: '#fdecea'
+};
+const DARK = {
+  canvas: '#131417', bg: '#1b1c20', bgMuted: '#1f2024', bgElevated: '#26272c', border: '#2c2d32', borderMuted: '#2a2b30',
+  text: '#dddee1', textHi: '#f4f5f7', textToned: '#c3c4c8', textMuted: '#a0a1a7',
+  primary: '#818cf8', primarySolid: '#4f46e5', primarySoft: '#252845', secondary: '#66c6d8', secondarySoft: '#1e2d31',
+  success: '#34d399', successSoft: '#15302a', warning: '#fbbf24', warningSoft: '#33291a', error: '#ff8b7e', errorSoft: '#3a2526'
+};
+function tokenVars(t) {
+  return Object.keys(t).map((k) => '--' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()) + ':' + t[k]).join(';');
+}
+const POSTER = {
+  navy: 'radial-gradient(110% 90% at 88% -10%, #4b47b0 0%, rgba(75,71,176,0) 58%), linear-gradient(165deg, #1e1b4b 0%, #121033 100%)',
+  indigo: 'radial-gradient(110% 90% at 88% -10%, #8b87ff 0%, rgba(139,135,255,0) 55%), linear-gradient(165deg, #4f46e5 0%, #2e2a85 100%)',
+  teal: 'radial-gradient(110% 90% at 88% -10%, #3fcbdc 0%, rgba(63,203,220,0) 55%), linear-gradient(165deg, #078da0 0%, #003f49 100%)'
+};
+const MAT = {
+  indigo: { bg: 'linear-gradient(145deg,#6d6af8 0%,#4f46e5 45%,#3730a3 100%)', fg: '#ffffff' },
+  teal: { bg: 'linear-gradient(145deg,#19b5c8 0%,#0697ab 40%,#006270 100%)', fg: '#ffffff' },
+  navy: { bg: 'linear-gradient(145deg,#3b3790 0%,#1e1b4b 100%)', fg: '#93dae7' },
+  white: { bg: 'linear-gradient(145deg,#ffffff 0%,#e9ecff 100%)', fg: '#4f46e5' }
+};
+const APPS = {
+  'customer-journey': { name: 'رحلة المتعامل', mat: 'white', path: 'M3 17c4 0 5-10 9-10s5 6 9 6M3 21h18M5 5h.01' },
+  'survey-manager': { name: 'مدير الاستبيانات', mat: 'indigo', path: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M9 13h6M9 17h6' },
+  'task-manager': { name: 'مدير المهام', mat: 'teal', path: 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9' },
+  'advanced-todo': { name: 'المهام المتقدّمة برو', mat: 'navy', path: 'M4 6h16M4 12h10M4 18h7M18 15l2 2 4-4' }
+};
+const KINDS = {
+  journey: { app: 'customer-journey', crumb: 'خدمات البلدية', poster: 'navy', caption: 'ارسم رحلة المراجع كاملة', sub: 'من الوصول إلى المغادرة، في شاشة واحدة' },
+  stages: { app: 'customer-journey', crumb: 'المراحل', poster: 'teal', caption: 'قِس كل مرحلة على حدة', sub: 'الرضا والولاء والجهد لكل نقطة تماس' },
+  funnel: { app: 'customer-journey', crumb: 'نقاط الانسحاب', poster: 'indigo', caption: 'اعرف أين ينسحب المراجعون', sub: 'ونسبة الانسحاب بين كل مرحلتين' },
+  surveys: { app: 'survey-manager', crumb: 'الكل', poster: 'indigo', caption: 'كل استبياناتك في قائمة واحدة', sub: 'الحالة والردود والتقدّم بلمحة' },
+  builder: { app: 'survey-manager', crumb: 'رضا المراجعين', poster: 'navy', caption: 'ابنِ الأسئلة بالسحب والإفلات', sub: 'أنواع أسئلة جاهزة، بالعربية أولًا' },
+  tasks: { app: 'task-manager', crumb: 'فريق الميدان', poster: 'teal', caption: 'مهام يراها الفريق كله', sub: 'لكل مهمة مسؤول وموعد' },
+  timer: { app: 'task-manager', crumb: 'تتبّع الوقت', poster: 'navy', caption: 'اعرف أين يذهب وقت الفريق', sub: 'مؤقّت لكل مهمة، وتقرير لكل أسبوع' },
+  kanban: { app: 'advanced-todo', crumb: 'لوحة الربع الرابع', poster: 'navy', caption: 'وزّع العمل على لوحة كانبان', sub: 'اسحب المهمة من عمود إلى آخر' },
+  recurring: { app: 'advanced-todo', crumb: 'المهام المتكرّرة', poster: 'indigo', caption: 'مهام تتكرّر وحدها', sub: 'جولات أسبوعية وتقارير شهرية دون نسخ' }
+};
+const AV = ['#4f46e5', '#0697ab', '#b45309', '#047857', '#7c3aed'];
+function avatar(letter, i, size) {
+  return 'width:' + size + 'cqw;height:' + size + 'cqw;border-radius:50%;background:' + AV[i % AV.length] + ';color:#ffffff;display:flex;align-items:center;justify-content:center;font-size:' + (size * 0.5) + 'cqw;font-weight:700;flex:none';
+}
+function box(done) {
+  return 'width:1.7cqw;height:1.7cqw;border-radius:0.45cqw;flex:none;box-sizing:border-box;' +
+    (done ? 'background:var(--success);border:1px solid var(--success);box-shadow:inset 0 0 0 0.35cqw var(--success)' : 'border:1.5px solid var(--border-accented, #c4c8cf)');
+}
+
+class Component extends DCLogic {
+  renderVals() {
+    const mode = this.props.mode || 'light';
+    const kind = KINDS[this.props.kind] ? this.props.kind : 'journey';
+    const bare = this.props.bare === 'yes';
+    const k = KINDS[kind];
+    const app = APPS[k.app];
+    const mat = MAT[app.mat];
+    const is = (x) => kind === x;
+    return {
+      yes: true, no: false,
+      frame: tokenVars(mode === 'dark' ? DARK : LIGHT) + ';container-type:inline-size;position:relative;width:100%;aspect-ratio:16/10;overflow:hidden;box-sizing:border-box;' +
+        "font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif;color:var(--text);background:" + (bare ? 'transparent' : POSTER[k.poster]),
+      hasCaption: !bare,
+      caption: k.caption, captionSub: k.sub,
+      win: 'position:absolute;inset-inline:' + (bare ? '0' : '6cqw') + ';top:' + (bare ? '0' : '17cqw') + ';bottom:-3cqw;display:flex;flex-direction:column;overflow:hidden;border-radius:1.4cqw;background:var(--bg);font-size:1.5cqw;line-height:1.45;' +
+        'box-shadow:0 2.4cqw 6cqw -2cqw rgba(6,8,32,0.6),0 0 0 1px rgba(255,255,255,' + (mode === 'dark' ? '0.08' : '0.18') + ')',
+      appIcon: 'width:2.6cqw;height:2.6cqw;border-radius:0.7cqw;background:' + mat.bg + ';display:flex;align-items:center;justify-content:center;flex:none;box-shadow:inset 0 0 0 1px rgba(17,24,39,0.08)',
+      appGlyph: 'width:1.6cqw;height:1.6cqw;stroke:' + mat.fg,
+      appPath: app.path, appName: app.name, shotLabel: 'لقطة من ' + app.name + ': ' + k.caption, crumb: k.crumb,
+
+      isJourney: is('journey'), isStages: is('stages'), isFunnel: is('funnel'), isSurveys: is('surveys'), isBuilder: is('builder'),
+      isTasks: is('tasks'), isTimer: is('timer'), isKanban: is('kanban'), isRecurring: is('recurring'),
+
+      metrics: [
+        { label: 'الرضا CSAT', value: '78%', trend: '+4', trendColor: 'var(--success)' },
+        { label: 'الولاء NPS', value: '+31', trend: '+6', trendColor: 'var(--success)' },
+        { label: 'الجهد CES', value: '2.4', trend: '-0.3', trendColor: 'var(--success)' }
+      ],
+      stageCols: ['الوصول', 'الانتظار', 'الخدمة', 'المغادرة'].map((n) => ({
+        name: n, style: 'flex:1;text-align:center;font-size:1.3cqw;font-weight:600;color:' + (n === 'الانتظار' ? 'var(--error)' : 'var(--text-toned)')
+      })),
+      dots: [[87.5, 18, false], [62.5, 82, true], [37.5, 28, false], [12.5, 14, false]].map((p) => ({
+        style: 'position:absolute;left:' + p[0] + '%;top:' + p[1] + '%;width:1.5cqw;height:1.5cqw;transform:translate(-50%,-50%) rotate(45deg);box-sizing:border-box;border:0.35cqw solid var(--bg);' +
+          'background:' + (p[2] ? 'var(--error)' : 'var(--primary)') + ';box-shadow:0 0 0 1px ' + (p[2] ? 'var(--error)' : 'var(--primary)')
+      })),
+
+      stageRows: [
+        ['الوصول', 86, '+42', '1.8', false], ['الانتظار', 54, '-12', '3.9', true], ['الخدمة', 81, '+35', '2.1', false], ['المغادرة', 88, '+47', '1.6', false]
+      ].map((r) => ({
+        name: r[0], csat: r[1] + '%', nps: r[2], ces: r[3],
+        rowStyle: 'display:grid;grid-template-columns:1.1fr 2fr 0.8fr 0.8fr;align-items:center;gap:1.2cqw;padding:1.1cqw 1.4cqw;font-size:1.35cqw;border-block-end:1px solid var(--border-muted);' + (r[4] ? 'background:var(--error-soft)' : ''),
+        bar: 'width:' + r[1] + '%;background:' + (r[4] ? 'var(--error)' : 'var(--success)') + ';border-radius:99px',
+        valStyle: 'font-weight:600;text-align:start;color:' + (r[4] ? 'var(--error)' : 'var(--text-hi)')
+      })),
+
+      funnel: [['بدأوا الحجز', '1,240', 100, ''], ['أكملوا الحجز', '980', 79, '−21%'], ['حضروا في الموعد', '812', 65, '−17%'], ['قيّموا الخدمة', '604', 49, '−26%']].map((f, i) => ({
+        label: f[0], count: f[1], drop: f[3],
+        dropStyle: f[3] ? 'margin-inline-start:auto;padding:0.15cqw 0.8cqw;border-radius:99px;font-size:1.15cqw;font-weight:600;' + (i === 3 ? 'background:var(--error-soft);color:var(--error)' : 'background:var(--warning-soft);color:var(--warning)') : 'display:none',
+        bar: 'display:block;height:2.6cqw;width:' + f[2] + '%;border-radius:0.6cqw;background:' + (i === 0 ? 'var(--primary)' : i === 3 ? 'var(--secondary)' : 'var(--primary)') + ';opacity:' + (1 - i * 0.16)
+      })),
+
+      surveys: [
+        ['رضا المراجعين — بلدية العزيزية', 'active', '1,284', 72], ['تقييم خدمة الحجز الإلكتروني', 'active', '642', 48],
+        ['جولات التفتيش الميداني — نوفمبر', 'draft', '0', 0], ['مقابلة الخروج — مركز الخدمة', 'closed', '2,310', 100], ['رصد أسعار السلع — الأسبوع 44', 'active', '318', 31]
+      ].map((s) => ({
+        name: s[0], count: s[2],
+        status: { active: 'نشط', draft: 'مسودة', closed: 'مغلق' }[s[1]],
+        chip: 'justify-self:start;padding:0.25cqw 0.9cqw;border-radius:99px;font-size:1.15cqw;font-weight:600;' +
+          { active: 'background:var(--success-soft);color:var(--success)', draft: 'background:var(--bg-elevated);color:var(--text-muted)', closed: 'background:var(--secondary-soft);color:var(--secondary)' }[s[1]],
+        bar: 'width:' + s[3] + '%;border-radius:99px;background:' + (s[1] === 'closed' ? 'var(--secondary)' : 'var(--primary)')
+      })),
+
+      qtypes: ['اختيار من متعدد', 'مقياس من 1 إلى 5', 'نص قصير', 'تاريخ هجري', 'موقع على الخريطة'],
+      scale: [1, 2, 3, 4, 5].map((n) => ({
+        n: n, style: 'width:3.6cqw;height:3.6cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4cqw;font-weight:600;box-sizing:border-box;' +
+          (n === 4 ? 'background:var(--primary-solid);color:#ffffff' : 'border:1px solid var(--border);color:var(--text-toned);background:var(--bg)')
+      })),
+
+      tasks: [
+        ['مراجعة ردود استبيان العزيزية', 'ن', 'اليوم', false, 'today'], ['تجهيز جولة تفتيش الشوقية', 'س', 'غدًا', false, ''],
+        ['إرسال تقرير الأسبوع إلى الإدارة', 'ب', 'أمس', true, ''], ['تحديث قائمة المراكز الصحية', 'ع', 'متأخرة يومين', false, 'late'], ['اعتماد أسئلة استبيان النقل', 'ب', 'الأحد', true, '']
+      ].map((t, i) => ({
+        title: t[0], who: t[1], due: t[2],
+        box: box(t[3]),
+        titleStyle: 'flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;' + (t[3] ? 'color:var(--text-muted);text-decoration:line-through' : 'color:var(--text-hi);font-weight:500'),
+        avatar: avatar(t[1], i, 2.4),
+        dueStyle: 'padding:0.25cqw 0.9cqw;border-radius:99px;font-size:1.15cqw;font-weight:600;' +
+          (t[4] === 'late' ? 'background:var(--error-soft);color:var(--error)' : t[4] === 'today' ? 'background:var(--primary-soft);color:var(--primary)' : 'background:var(--bg-elevated);color:var(--text-muted)')
+      })),
+
+      subtasks: [['حصر المحلات في الشارع العام', true], ['طباعة نماذج التفتيش', true], ['توزيع الفرق على المربّعات', false]].map((s) => ({ title: s[0], box: box(s[1]) })),
+      teamTime: [['نورة', '14:30', 82], ['سعد', '11:05', 63], ['عبدالله', '9:40', 55], ['البراء', '6:15', 36]].map((t, i) => ({
+        name: t[0], hours: t[1], bar: 'width:' + t[2] + '%;border-radius:99px;background:' + AV[i % AV.length]
+      })),
+
+      columns: [
+        { name: 'للتنفيذ', tone: 'var(--text-muted)', cards: [['تصميم استبيان النقل', 'عالية', 'err', 'ن'], ['حصر مواقع الحفريات', 'متوسطة', 'warn', 'س']] },
+        { name: 'قيد العمل', tone: 'var(--primary)', cards: [['جولة تفتيش الشوقية', 'عالية', 'err', 'ع'], ['تحديث مكتبة القوالب', 'منخفضة', 'ok', 'ب'], ['تدريب الجامعين الجدد', 'متوسطة', 'warn', 'ن']] },
+        { name: 'منجزة', tone: 'var(--success)', cards: [['تقرير الربع الثالث', 'عالية', 'ok', 'ب'], ['اعتماد الميزانية', 'متوسطة', 'ok', 'س']] }
+      ].map((c, ci) => ({
+        name: c.name, count: c.cards.length + (ci === 2 ? 4 : 0),
+        dot: 'width:0.9cqw;height:0.9cqw;transform:rotate(45deg);background:' + c.tone + ';flex:none',
+        cards: c.cards.map((cd, i) => ({
+          title: cd[0], prio: cd[1], who: cd[3],
+          flag: 'padding:0.15cqw 0.7cqw;border-radius:99px;font-weight:600;' +
+            (cd[2] === 'err' ? 'background:var(--error-soft);color:var(--error)' : cd[2] === 'warn' ? 'background:var(--warning-soft);color:var(--warning)' : 'background:var(--success-soft);color:var(--success)'),
+          avatar: avatar(cd[3], ci + i, 2)
+        }))
+      })),
+
+      week: [['أحد', 1, true], ['اثنين', 2, false], ['ثلاثاء', 3, false], ['أربعاء', 4, true], ['خميس', 5, true], ['جمعة', 6, false], ['سبت', 7, false]].map((d, i) => ({
+        name: d[0], n: d[1],
+        style: 'flex:1;display:flex;flex-direction:column;align-items:center;gap:0.2cqw;padding:0.8cqw 0;border-radius:1cqw;' +
+          (i === 1 ? 'background:var(--primary-solid);color:#ffffff' : d[2] ? 'background:var(--primary-soft);color:var(--primary)' : 'background:var(--bg);color:var(--text-muted);border:1px solid var(--border-muted)')
+      })),
+      recurring: [
+        ['جولة تفتيش أسبوعية', 'كل أحد · فريق الميدان', 'الأحد القادم'], ['تقرير الرضا الشهري', 'أول كل شهر هجري', '1 جمادى الآخرة'],
+        ['مراجعة أسعار السلع', 'كل خميس', 'الخميس'], ['نسخ احتياطي للتسليمات', 'يوميًا · 11 مساءً', 'الليلة']
+      ].map((r) => ({ title: r[0], when: r[1], next: r[2] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

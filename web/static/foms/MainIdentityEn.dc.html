@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Moasherat — Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+[style*="--hit"]::after{content:"";position:absolute;inset-block:min(0px,calc(50% - 22px));inset-inline:min(0px,calc(50% - 22px))}
+[data-theme="custom"] h1,[data-theme="custom"] h2,[data-theme="custom"] h3{font-family:'Reem Kufi','IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif !important;letter-spacing:0 !important}
+[data-theme="custom"] a,[data-theme="custom"] button,[data-theme="custom"] input,[data-theme="custom"] select,[data-theme="custom"] textarea{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .22s ease,transform .18s ease,filter .18s ease}
+[data-theme="custom"] button:not(:disabled):hover{filter:brightness(1.05)}
+[data-theme="custom"] button:not(:disabled):active{transform:translateY(1px)}
+[data-theme="custom"] a:focus-visible,[data-theme="custom"] button:focus-visible,[data-theme="custom"] [tabindex]:focus-visible{outline:2px solid #0697ab !important;outline-offset:2px}
+[data-theme="custom"] input:focus,[data-theme="custom"] textarea:focus,[data-theme="custom"] select:focus{outline:none;border-color:#0697ab !important;box-shadow:0 0 0 3px rgba(6,151,171,.18) !important}
+[data-theme="custom"] ::selection{background:rgba(6,151,171,.24)}
+[data-theme="custom"] [data-frame-nav] a:not([aria-current="page"]):hover{background:rgba(255,255,255,.07) !important;color:#ffffff !important}
+[data-theme="custom"] [data-frame-nav] button:hover{background:rgba(255,255,255,.08) !important;color:#ffffff !important}
+[data-theme="custom"] [data-lift]{transition:transform .22s ease,box-shadow .22s ease}
+[data-theme="custom"] [data-lift]:hover{transform:translateY(-3px)}
+[data-idc-main] > *{animation:idcSettle .6s cubic-bezier(.2,.7,.2,1) both}
+[data-idc-main] > *:nth-child(2){animation-delay:.04s}
+[data-idc-main] > *:nth-child(3){animation-delay:.08s}
+[data-idc-main] > *:nth-child(4){animation-delay:.12s}
+[data-idc-main] > *:nth-child(n+5){animation-delay:.16s}
+@keyframes idcSettle{from{transform:translateY(10px)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){[data-idc-main] > *{animation:none}[data-lift]:hover{transform:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;family=Reem+Kufi:wght@500;600;700&amp;display=swap" rel="stylesheet">
+</helmet>
+<div dir="ltr" lang="en" data-theme="custom" style="{{shell}}">
+
+  
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <pattern id="msBand" width="48" height="72" patternUnits="userSpaceOnUse">
+        <rect width="48" height="72" style="fill:var(--sadu-ground)"></rect>
+        <rect width="48" height="8" style="fill:var(--sadu-a)"></rect>
+        <rect y="8" width="48" height="2" style="fill:var(--sadu-motif)"></rect>
+        <path d="M0 22 6 10 12 22ZM12 22 18 10 24 22ZM24 22 30 10 36 22ZM36 22 42 10 48 22Z" style="fill:var(--sadu-motif)"></path>
+        <rect y="22" width="48" height="2" style="fill:var(--sadu-thread)"></rect>
+        <path d="M12 26 22 36 12 46 2 36ZM36 26 46 36 36 46 26 36Z" style="fill:var(--sadu-motif)"></path>
+        <path d="M12 30.5 17.5 36 12 41.5 6.5 36ZM36 30.5 41.5 36 36 41.5 30.5 36Z" style="fill:var(--sadu-b)"></path>
+        <path d="M12 34 14 36 12 38 10 36ZM36 34 38 36 36 38 34 36Z" style="fill:var(--sadu-thread)"></path>
+        <path d="M24 33 26 36 24 39 22 36ZM0 33 2 36 0 39ZM48 33 48 39 46 36Z" style="fill:var(--sadu-a)"></path>
+        <rect y="48" width="48" height="2" style="fill:var(--sadu-thread)"></rect>
+        <path d="M0 50 12 50 6 62ZM12 50 24 50 18 62ZM24 50 36 50 30 62ZM36 50 48 50 42 62Z" style="fill:var(--sadu-motif)"></path>
+        <rect y="62" width="48" height="2" style="fill:var(--sadu-motif)"></rect>
+        <rect y="64" width="48" height="8" style="fill:var(--sadu-b)"></rect>
+      </pattern>
+      <pattern id="msMini" width="24" height="20" patternUnits="userSpaceOnUse">
+        <rect width="24" height="20" style="fill:var(--sadu-ground)"></rect>
+        <rect width="24" height="3" style="fill:var(--sadu-a)"></rect>
+        <path d="M0 15 6 5 12 15ZM12 15 18 5 24 15Z" style="fill:var(--sadu-motif)"></path>
+        <rect y="15" width="24" height="2" style="fill:var(--sadu-thread)"></rect>
+        <rect y="17" width="24" height="3" style="fill:var(--sadu-b)"></rect>
+      </pattern>
+    </defs>
+  </svg>
+
+  
+  <section id="top" style="background-color:var(--hero-bg);background-image:linear-gradient(var(--hero-line) 1px,transparent 1px),linear-gradient(90deg,var(--hero-line) 1px,transparent 1px);background-size:32px 32px;color:var(--hero-text)">
+    <svg aria-hidden="true" width="100%" height="20" style="display:block"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+    <nav aria-label="Home" style="max-width:1240px;margin:0 auto;padding-inline:clamp(20px,4vw,40px);min-height:72px;display:flex;align-items:center;gap:8px 32px;flex-wrap:wrap">
+      <a href="#top" style="display:flex;align-items:center;padding-block:16px;color:inherit;text-decoration:none;position:relative;--hit:1;">
+        <img src="{{logoWhite}}" alt="Moasherat" style="height:34px;width:auto;display:block">
+      </a>
+      <div style="display:flex;gap:4px 26px;font-size:14px;line-height:22px;font-weight:500;flex-wrap:wrap">
+        <a href="#live" style="color:var(--hero-toned);text-decoration:none;position:relative;--hit:1;">Field now</a>
+        <a href="#relay" style="color:var(--hero-toned);text-decoration:none;position:relative;--hit:1;">Field chain</a>
+        <a href="#specs" style="color:var(--hero-toned);text-decoration:none;position:relative;--hit:1;">Specs</a>
+        <a href="#pricing" style="color:var(--hero-toned);text-decoration:none;position:relative;--hit:1;">Pricing</a>
+      </div>
+      <div style="margin-inline-start:auto;display:flex;align-items:center;gap:6px;padding-block:12px">
+        <a href="MainIdentity.dc.html" aria-label="Switch to Arabic" title="Switch to Arabic" style="display:inline-flex;align-items:center;gap:6px;height:44px;padding-inline:12px;border-radius:8px;border:none;background:transparent;font-family:inherit;font-size:13px;font-weight:500;color:var(--hero-toned);cursor:pointer;text-decoration:none;text-decoration:none">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"></path><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"></path></svg>
+          <span lang="ar" dir="rtl">ع</span>
+        </a>
+        <a href="AuthIdentityEn.dc.html" style="display:inline-flex;align-items:center;height:44px;padding-inline:14px;border-radius:8px;font-size:14px;font-weight:500;color:var(--hero-text);text-decoration:none">Sign in</a>
+        <a href="AuthIdentityEn.dc.html" style="display:inline-flex;align-items:center;height:44px;padding-inline:18px;border-radius:8px;background:var(--primary-solid);color:#fffdf8;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 0 0 1px var(--hero-ring)">Start free</a>
+      </div>
+    </nav>
+
+    <div style="max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,72px) clamp(20px,4vw,40px) 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:48px;align-items:center">
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:24px;min-width:0">
+        <a href="ChatStartIdentityEn.dc.html" style="display:inline-flex;align-items:center;gap:8px;min-height:36px;background:var(--hero-chip);border:1px solid var(--hero-border);color:var(--hero-text);font-size:13px;line-height:20px;font-weight:500;padding:4px 12px 4px 6px;border-radius:999px;text-decoration:none;position:relative;--hit:1;">
+          <span style="background:var(--primary-solid);color:#fffdf8;font-size:11px;line-height:16px;font-weight:600;padding:3px 9px;border-radius:999px">New</span>
+          Saud builds the survey from a photo of a paper form
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="stroke:var(--hero-accent)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <h1 style="margin:0;font-size:clamp(44px,6vw,80px);line-height:1.08;font-weight:700;color:var(--hero-text);text-wrap:balance">From the first question <span style="color:var(--hero-accent)">to the last indicator.</span></h1>
+        <p style="margin:0;max-width:520px;font-size:18px;line-height:1.75;color:var(--hero-toned)">Design the survey, send it to the field online or offline, and follow every submission to the dashboard the moment it arrives.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <a href="AuthIdentityEn.dc.html" style="display:inline-flex;align-items:center;gap:10px;height:50px;padding-inline:26px;border-radius:8px;background:var(--primary-solid);color:#fffdf8;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 0 0 1px var(--hero-ring)">Start free
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+          <a href="#relay" style="display:inline-flex;align-items:center;height:50px;padding-inline:22px;border-radius:8px;background:transparent;color:var(--hero-text);border:1px solid var(--hero-border);font-size:16px;font-weight:500;text-decoration:none">How it works in the field</a>
+        </div>
+        <dl style="margin:4px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));width:100%;max-width:560px;background:var(--hero-chip);border:1px solid var(--hero-border);border-radius:12px;overflow:hidden">
+          <div style="padding:12px 16px;display:flex;flex-direction:column;gap:2px;border-inline-end:1px solid var(--hero-border)">
+            <dt style="font-size:12px;line-height:16px;color:var(--hero-muted)">Connection</dt>
+            <dd style="margin:0;font-size:14px;line-height:22px;font-weight:600;color:var(--hero-text)">Online or offline</dd>
+          </div>
+          <div style="padding:12px 16px;display:flex;flex-direction:column;gap:2px;border-inline-end:1px solid var(--hero-border)">
+            <dt style="font-size:12px;line-height:16px;color:var(--hero-muted)">Language</dt>
+            <dd style="margin:0;font-size:14px;line-height:22px;font-weight:600;color:var(--hero-text)">Arabic first</dd>
+          </div>
+          <div style="padding:12px 16px;display:flex;flex-direction:column;gap:2px">
+            <dt style="font-size:12px;line-height:16px;color:var(--hero-muted)">Data location</dt>
+            <dd style="margin:0;font-size:14px;line-height:22px;font-weight:600;color:var(--hero-text)"><span dir="ltr">me-central2</span></dd>
+          </div>
+        </dl>
+        <p style="margin:0;font-size:13px;line-height:20px;color:var(--hero-muted)">The free plan is permanent · Paid plans scale with your organization</p>
+      </div>
+
+      
+      <div id="live" style="position:relative;z-index:2;margin-bottom:-168px;background:var(--bg);border:1px solid var(--window-border);border-radius:16px;box-shadow:var(--shadow-window);overflow:hidden;min-width:0;color:var(--text)">
+        <svg aria-hidden="true" width="100%" height="20" style="display:block"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+        <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;border-block-end:1px solid var(--border-muted);flex-wrap:wrap">
+          <span style="width:36px;height:36px;border-radius:8px;background:var(--secondary-soft);color:var(--secondary);display:flex;align-items:center;justify-content:center;flex:none">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2Z"></path><path d="M9 4v14M15 6v14"></path></svg>
+          </span>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:16px;line-height:24px;font-weight:600;color:var(--text-hi)">Field now</div>
+            <div style="font-size:13px;line-height:20px;color:var(--text-toned)">Today’s submissions by city · Demo view</div>
+          </div>
+          <div aria-hidden="true" style="display:flex;background:var(--bg-elevated);border-radius:8px;padding:3px;gap:2px;font-size:12px;line-height:16px;font-weight:500">
+            <span style="padding:6px 12px;border-radius:6px;background:var(--bg);color:var(--text-hi);box-shadow:var(--shadow-card)">Today</span>
+            <span style="padding:6px 12px;border-radius:6px;color:var(--text-muted)">Week</span>
+          </div>
+        </div>
+        <svg viewBox="0 0 560 440" role="img" aria-label="Dot map of the Kingdom’s cities showing today’s submissions: Riyadh, Jeddah, Madinah, Dammam, Al Ahsa, Tabuk, Hail, Buraidah, Abha, Najran, Sakaka and Al Baha" style="display:block;width:100%;height:auto;background:var(--bg)">
+          <g style="stroke:var(--border-muted)" stroke-width="1" stroke-dasharray="2 5">
+            <line x1="40" y1="0" x2="40" y2="440"></line><line x1="120" y1="0" x2="120" y2="440"></line><line x1="200" y1="0" x2="200" y2="440"></line><line x1="280" y1="0" x2="280" y2="440"></line><line x1="360" y1="0" x2="360" y2="440"></line><line x1="440" y1="0" x2="440" y2="440"></line><line x1="520" y1="0" x2="520" y2="440"></line>
+            <line x1="0" y1="40" x2="560" y2="40"></line><line x1="0" y1="120" x2="560" y2="120"></line><line x1="0" y1="200" x2="560" y2="200"></line><line x1="0" y1="280" x2="560" y2="280"></line><line x1="0" y1="360" x2="560" y2="360"></line>
+          </g>
+          <g fill="none" style="stroke:var(--contour)" stroke-width="1.2">
+            <path d="M318 318C350 282 420 270 470 288C520 306 540 350 520 386C500 420 430 428 380 414C330 400 296 356 318 318Z"></path>
+            <path d="M344 324C370 298 424 290 462 304C500 318 514 350 498 376C482 402 430 408 392 397C354 386 328 352 344 324Z"></path>
+            <path d="M370 330C390 312 428 306 456 318C484 330 492 352 480 370C468 388 432 392 404 384C376 376 358 350 370 330Z"></path>
+            <path d="M396 336C410 326 432 322 448 330C464 338 468 352 460 362C452 372 430 374 414 368C398 362 388 348 396 336Z"></path>
+            <path d="M128 92C150 62 210 58 248 76C280 92 276 126 246 138C214 150 160 146 136 128C118 114 116 104 128 92Z"></path>
+            <path d="M152 96C170 78 208 76 232 88C254 100 250 120 230 127C208 134 172 132 158 120C146 110 144 104 152 96Z"></path>
+            <path d="M176 100C188 92 208 92 220 98C232 104 230 114 218 118C204 122 186 120 178 113C170 107 170 104 176 100Z"></path>
+          </g>
+          <g fill="none" style="stroke:var(--primary)" stroke-width="1" stroke-dasharray="3 4" opacity="0.4">
+            <path d="M317 208Q229 218 141 289"></path>
+            <path d="M317 208Q233 180 150 214"></path>
+            <path d="M317 208Q357 160 398 165"></path>
+            <path d="M317 208Q292 296 219 372"></path>
+            <path d="M317 208Q198 128 79 116"></path>
+            <path d="M317 208Q258 150 200 138"></path>
+          </g>
+          <path d="M317 189 336 208 317 227 298 208Z" fill="none" style="stroke:var(--warning)" stroke-width="1.5" stroke-dasharray="4 3"></path>
+          <path d="M317 198 327 208 317 218 307 208Z" style="fill:var(--primary)"></path>
+          <path d="M141 280 150 289 141 298 132 289Z" style="fill:var(--primary)"></path>
+          <path d="M150 207 157 214 150 221 143 214Z" style="fill:var(--primary)"></path>
+          <path d="M398 157 406 165 398 173 390 165Z" style="fill:var(--primary)"></path>
+          <path d="M386 186 392 192 386 198 380 192Z" style="fill:var(--teal)"></path>
+          <path d="M79 110 85 116 79 122 73 116Z" style="fill:var(--teal)"></path>
+          <path d="M200 133 205 138 200 143 195 138Z" style="fill:var(--primary)"></path>
+          <path d="M253 162 259 168 253 174 247 168Z" style="fill:var(--primary)"></path>
+          <path d="M219 365 226 372 219 379 212 372Z" style="fill:var(--teal)"></path>
+          <path d="M257 385 262 390 257 395 252 390Z" style="fill:var(--bg);stroke:var(--text-muted)" stroke-width="1.5"></path>
+          <path d="M165 71 170 76 165 81 160 76Z" style="fill:var(--bg);stroke:var(--text-muted)" stroke-width="1.5"></path>
+          <path d="M194 322 199 327 194 332 189 327Z" style="fill:var(--primary)"></path>
+          <g text-anchor="middle" style="font-family:inherit;font-size:12px;fill:var(--text-toned);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round">
+            <text x="317" y="244" style="font-weight:600;fill:var(--text-hi)">Riyadh</text>
+            <text x="141" y="313">Jeddah</text>
+            <text x="150" y="236">Madinah</text>
+            <text x="398" y="150">Dammam</text>
+            <text x="386" y="212">Al Ahsa</text>
+            <text x="79" y="137">Tabuk</text>
+            <text x="200" y="157">Hail</text>
+            <text x="253" y="189">Buraidah</text>
+            <text x="219" y="394">Abha</text>
+            <text x="257" y="410">Najran</text>
+            <text x="165" y="96">Sakaka</text>
+            <text x="194" y="347">Al Baha</text>
+          </g>
+        </svg>
+        <div style="display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 18px;border-block:1px solid var(--border-muted);background:var(--bg-muted);font-size:12px;line-height:16px;color:var(--text-muted)">
+          <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:9px;height:9px;transform:rotate(45deg);background:var(--primary);display:inline-block"></span>Arrived live</span>
+          <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:9px;height:9px;transform:rotate(45deg);background:var(--teal);display:inline-block"></span>Arrived after reconnecting</span>
+          <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:9px;height:9px;transform:rotate(45deg);border:1.5px solid var(--text-muted);box-sizing:border-box;display:inline-block"></span>Not collected yet</span>
+          <span style="display:inline-flex;align-items:center;gap:6px"><span style="width:10px;height:10px;transform:rotate(45deg);border:1.5px dashed var(--warning);box-sizing:border-box;display:inline-block"></span>Decision pending</span>
+        </div>
+        <ul aria-label="Latest events" style="list-style:none;margin:0;padding:0">
+          <li style="display:flex;align-items:flex-start;gap:12px;padding:12px 18px">
+            <span style="width:8px;height:8px;transform:rotate(45deg);background:var(--teal);flex:none;margin-top:7px"></span>
+            <span style="flex:1;min-width:0;font-size:13px;line-height:21px;color:var(--text)"><strong style="font-weight:600;color:var(--text-hi)">Abha</strong> · Connection restored, and 12 submissions saved on devices arrived.</span>
+            <span dir="ltr" style="font-size:12px;line-height:21px;color:var(--text-muted);font-variant-numeric:tabular-nums">10:42</span>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:12px;padding:12px 18px;border-block-start:1px solid var(--border-muted)">
+            <span style="width:8px;height:8px;transform:rotate(45deg);background:var(--warning);flex:none;margin-top:7px"></span>
+            <span style="flex:1;min-width:0;font-size:13px;line-height:21px;color:var(--text)"><strong style="font-weight:600;color:var(--text-hi)">Riyadh</strong> · Request <span dir="ltr">BP-204</span> is waiting for the Group 10 leader.</span>
+            <span dir="ltr" style="font-size:12px;line-height:21px;color:var(--text-muted);font-variant-numeric:tabular-nums">10:38</span>
+          </li>
+          <li style="display:flex;align-items:flex-start;gap:12px;padding:12px 18px;border-block-start:1px solid var(--border-muted)">
+            <span style="width:8px;height:8px;transform:rotate(45deg);background:var(--primary);flex:none;margin-top:7px"></span>
+            <span style="flex:1;min-width:0;font-size:13px;line-height:21px;color:var(--text)"><strong style="font-weight:600;color:var(--text-hi)">Dammam</strong> · A new submission arrived from <span dir="ltr">B-11</span>.</span>
+            <span dir="ltr" style="font-size:12px;line-height:21px;color:var(--text-muted);font-variant-numeric:tabular-nums">10:36</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <svg aria-hidden="true" width="100%" height="72" style="display:block"><rect width="100%" height="72" fill="url(#msBand)"></rect></svg>
+
+  
+  <section id="relay" style="max-width:1240px;margin:0 auto;padding:clamp(120px,14vw,168px) clamp(20px,4vw,40px) 0;display:flex;flex-direction:column;gap:40px">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 48px">
+      <div style="display:flex;flex-direction:column;gap:12px;max-width:660px;min-width:0">
+        <span style="display:inline-flex;align-items:center;gap:10px;font-size:13px;line-height:20px;font-weight:600;color:var(--secondary)"><span style="font-size:15px;color:var(--text-muted)">02</span><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0 14 7 7 14 0 7ZM7 4 4 7 7 10 10 7Z" fill="currentColor" fill-rule="evenodd"></path></svg>Field chain</span>
+        <h2 style="margin:0;font-size:clamp(30px,3.8vw,48px);line-height:1.18;font-weight:700;color:var(--text-hi);text-wrap:balance">When you can’t get there, work doesn’t stop.</h2>
+      </div>
+      <p style="margin:0;max-width:440px;font-size:16px;line-height:1.8;color:var(--text-toned)">One case moves through the three roles in the mobile app, and every decision reaches its owner the moment it is made.</p>
+    </div>
+    <ol style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px">
+      <li style="background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-card);overflow:hidden;display:flex;flex-direction:column;min-width:0">
+        <svg aria-hidden="true" width="100%" height="20" style="display:block"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+        <div style="padding:20px 22px 22px;display:flex;flex-direction:column;gap:14px;flex:1">
+          <div style="display:flex;align-items:center;gap:14px">
+            <span aria-hidden="true" style="width:30px;height:30px;transform:rotate(45deg);background:var(--primary-solid);display:flex;align-items:center;justify-content:center;flex:none;margin:4px"><span style="transform:rotate(-45deg);color:#fffdf8;font-size:14px;font-weight:600">1</span></span>
+            <h3 style="margin:0;flex:1;font-size:18px;line-height:28px;font-weight:600;color:var(--text-hi)">Field officer</h3>
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:var(--warning);background:var(--warning-soft);padding:3px 10px;border-radius:999px">Can’t enter</span>
+          </div>
+          <p style="margin:0;font-size:14px;line-height:23px;color:var(--text-toned)"> <span dir="ltr">B-04</span> cannot enter Al Nour Hotel, so they choose an ordered alternative themselves if it fits.</p>
+          <a href="MobileOfficerIdentityEn.dc.html" style="margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;color:var(--primary);text-decoration:none">Officer screen
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+        </div>
+      </li>
+      <li style="background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-card);overflow:hidden;display:flex;flex-direction:column;min-width:0">
+        <svg aria-hidden="true" width="100%" height="20" style="display:block"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+        <div style="padding:20px 22px 22px;display:flex;flex-direction:column;gap:14px;flex:1">
+          <div style="display:flex;align-items:center;gap:14px">
+            <span aria-hidden="true" style="width:30px;height:30px;transform:rotate(45deg);background:var(--primary-solid);display:flex;align-items:center;justify-content:center;flex:none;margin:4px"><span style="transform:rotate(-45deg);color:#fffdf8;font-size:14px;font-weight:600">2</span></span>
+            <h3 style="margin:0;flex:1;font-size:18px;line-height:28px;font-weight:600;color:var(--text-hi)">Team leader</h3>
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:var(--info);background:var(--info-soft);padding:3px 10px;border-radius:999px">Awaiting decision</span>
+          </div>
+          <p style="margin:0;font-size:14px;line-height:23px;color:var(--text-toned)">If the alternative doesn’t fit, the request <span dir="ltr">BP-204</span> goes to the Group 10 leader, who approves, reassigns or escalates.</p>
+          <a href="MobileTeamLeaderIdentityEn.dc.html" style="margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;color:var(--primary);text-decoration:none">Leader screen
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+        </div>
+      </li>
+      <li style="background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-card);overflow:hidden;display:flex;flex-direction:column;min-width:0">
+        <svg aria-hidden="true" width="100%" height="20" style="display:block"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+        <div style="padding:20px 22px 22px;display:flex;flex-direction:column;gap:14px;flex:1">
+          <div style="display:flex;align-items:center;gap:14px">
+            <span aria-hidden="true" style="width:30px;height:30px;transform:rotate(45deg);background:var(--primary-solid);display:flex;align-items:center;justify-content:center;flex:none;margin:4px"><span style="transform:rotate(-45deg);color:#fffdf8;font-size:14px;font-weight:600">3</span></span>
+            <h3 style="margin:0;flex:1;font-size:18px;line-height:28px;font-weight:600;color:var(--text-hi)">Supervisor</h3>
+            <span style="font-size:12px;line-height:16px;font-weight:500;color:var(--success);background:var(--success-soft);padding:3px 10px;border-radius:999px">Decided</span>
+          </div>
+          <p style="margin:0;font-size:14px;line-height:23px;color:var(--text-toned)">Decides exceptions between teams from the decisions queue, and the plan returns to the field.</p>
+          <a href="MobileSupervisorIdentityEn.dc.html" style="margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:14px;font-weight:600;color:var(--primary);text-decoration:none">Supervisor screen
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  
+  <section id="specs" style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,112px) clamp(20px,4vw,40px) 0;display:flex;flex-direction:column;gap:40px">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 48px">
+      <div style="display:flex;flex-direction:column;gap:12px;max-width:660px;min-width:0">
+        <span style="display:inline-flex;align-items:center;gap:10px;font-size:13px;line-height:20px;font-weight:600;color:var(--secondary)"><span style="font-size:15px;color:var(--text-muted)">03</span><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0 14 7 7 14 0 7ZM7 4 4 7 7 10 10 7Z" fill="currentColor" fill-rule="evenodd"></path></svg>Specs</span>
+        <h2 style="margin:0;font-size:clamp(30px,3.8vw,48px);line-height:1.18;font-weight:700;color:var(--text-hi)">What you get, line by line.</h2>
+      </div>
+      <p style="margin:0;max-width:440px;font-size:16px;line-height:1.8;color:var(--text-toned)">The required plan is written next to every feature, so there are no surprises after you subscribe.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(500px,100%),1fr));gap:20px;align-items:start">
+      <sc-for list="{{specCards}}" as="card" hint-placeholder-count="2">
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-card);overflow:hidden;min-width:0">
+          <svg aria-hidden="true" width="100%" height="20" style="display:block"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+          <sc-for list="{{card.groups}}" as="g" hint-placeholder-count="2">
+            <div style="{{g.wrap}}">
+              <div style="display:flex;align-items:center;gap:8px;padding:12px 20px;background:var(--bg-muted);border-block-end:1px solid var(--border-muted);font-size:12px;line-height:16px;font-weight:600;color:var(--text-muted)">
+                <svg width="10" height="10" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0 14 7 7 14 0 7Z" style="fill:var(--sadu-b)"></path></svg>
+                {{g.title}}
+              </div>
+              <dl style="margin:0">
+                <sc-for list="{{g.rows}}" as="r" hint-placeholder-count="3">
+                  <div style="{{r.wrap}}">
+                    <dt style="flex:0 0 150px;font-size:13px;line-height:22px;font-weight:600;color:var(--text-hi)">{{r.k}}</dt>
+                    <dd style="margin:0;flex:1 1 220px;min-width:0;display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+                      <span style="font-size:13px;line-height:22px;color:var(--text-toned)">{{r.v}}</span>
+                      <sc-if value="{{r.hasTag}}" hint-placeholder-val="{{no}}">
+                        <span style="flex:none;font-size:11px;line-height:16px;font-weight:500;color:var(--secondary);background:var(--secondary-soft);padding:3px 8px;border-radius:999px;margin-top:2px;white-space:nowrap">{{r.tag}}</span>
+                      </sc-if>
+                    </dd>
+                  </div>
+                </sc-for>
+              </dl>
+            </div>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  
+  <section id="pricing" style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,112px) clamp(20px,4vw,40px) 0;display:flex;flex-direction:column;gap:40px">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 48px">
+      <div style="display:flex;flex-direction:column;gap:12px;max-width:660px;min-width:0">
+        <span style="display:inline-flex;align-items:center;gap:10px;font-size:13px;line-height:20px;font-weight:600;color:var(--secondary)"><span style="font-size:15px;color:var(--text-muted)">04</span><svg width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0 14 7 7 14 0 7ZM7 4 4 7 7 10 10 7Z" fill="currentColor" fill-rule="evenodd"></path></svg>Pricing</span>
+        <h2 style="margin:0;font-size:clamp(30px,3.8vw,48px);line-height:1.18;font-weight:700;color:var(--text-hi)">Compare plans before you choose.</h2>
+      </div>
+      <p style="margin:0;max-width:440px;font-size:16px;line-height:1.8;color:var(--text-toned)">A permanent free plan for public surveys, and paid plans that scale with your organization.</p>
+    </div>
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-card);overflow:hidden">
+      <svg aria-hidden="true" width="100%" height="20" style="display:block"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+      <div style="overflow-x:auto">
+        <table style="width:100%;min-width:860px;border-collapse:collapse;font-size:13px;line-height:20px">
+          <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Moasherat plan comparison</caption>
+          <thead>
+            <tr>
+              <th scope="col" style="text-align:start;vertical-align:bottom;padding:20px;width:30%;font-size:12px;line-height:16px;font-weight:600;color:var(--text-muted);border-block-end:1px solid var(--border)">Feature</th>
+              <sc-for list="{{planCols}}" as="pc" hint-placeholder-count="4">
+                <th scope="col" style="{{pc.th}}">
+                  <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:start">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                      <span style="{{pc.nameStyle}}">{{pc.name}}</span>
+                      <sc-if value="{{pc.recommended}}" hint-placeholder-val="{{no}}">
+                        <span style="background:var(--feature-chip);border:1px solid var(--feature-chip-border);color:var(--hero-accent);font-size:11px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:999px">Recommended</span>
+                      </sc-if>
+                    </div>
+                    <div style="display:flex;align-items:baseline;gap:6px;flex-wrap:wrap">
+                      <span style="{{pc.priceStyle}}">{{pc.price}}</span>
+                      <span style="{{pc.unitStyle}}">{{pc.unit}}</span>
+                    </div>
+                    <a href="{{pc.href}}" style="{{pc.cta}}">{{pc.ctaLabel}}</a>
+                  </div>
+                </th>
+              </sc-for>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{rows}}" as="row" hint-placeholder-count="16">
+              <tr>
+                <th scope="row" style="text-align:start;font-weight:500;padding:12px 20px;color:var(--text);border-block-start:1px solid var(--border-muted)">{{row.label}}</th>
+                <sc-for list="{{row.cells}}" as="c" hint-placeholder-count="4">
+                  <td style="{{c.td}}">
+                    <sc-if value="{{c.yes}}" hint-placeholder-val="{{no}}">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="stroke:var(--primary);display:block" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                      <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Available</span>
+                    </sc-if>
+                    <sc-if value="{{c.no}}" hint-placeholder-val="{{no}}">
+                      <span aria-hidden="true" style="color:var(--text-dimmed)">—</span>
+                      <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Not available</span>
+                    </sc-if>
+                    <sc-if value="{{c.isText}}" hint-placeholder-val="{{no}}">
+                      <span style="font-weight:500;color:var(--text-hi)">{{c.text}}</span>
+                    </sc-if>
+                  </td>
+                </sc-for>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p style="margin:-20px 0 0;font-size:13px;line-height:20px;color:var(--text-muted)">The free plan does not include the Saud assistant or collection by staff.</p>
+  </section>
+
+  
+  <section style="max-width:1240px;margin:0 auto;padding:clamp(72px,9vw,112px) clamp(20px,4vw,40px)">
+    <div style="border-radius:16px;overflow:hidden;background-color:var(--feature-bg);background-image:linear-gradient(var(--hero-line) 1px,transparent 1px),linear-gradient(90deg,var(--hero-line) 1px,transparent 1px);background-size:32px 32px;border:1px solid var(--feature-border);box-shadow:var(--shadow-window);color:var(--feature-text)">
+      <svg aria-hidden="true" width="100%" height="72" style="display:block"><rect width="100%" height="72" fill="url(#msBand)"></rect></svg>
+      <div style="padding:clamp(48px,6vw,80px) clamp(20px,5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:32px;align-items:center">
+        <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+          <h2 style="margin:0;font-size:clamp(32px,4.4vw,58px);line-height:1.12;font-weight:700;color:var(--feature-text);text-wrap:balance">Ask the first question <span style="color:var(--hero-accent)">today.</span></h2>
+          <p style="margin:0;max-width:520px;font-size:17px;line-height:1.8;color:var(--feature-toned)">The free plan is permanent. When your field grows, you move to the plan that fits it.</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end">
+          <a href="AuthIdentityEn.dc.html" style="display:inline-flex;align-items:center;gap:10px;height:52px;padding-inline:28px;border-radius:8px;background:var(--primary-solid);color:#fffdf8;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 0 0 1px var(--hero-ring)">Start free
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+          <a href="ContactSalesIdentityEn.dc.html" style="display:inline-flex;align-items:center;height:52px;padding-inline:24px;border-radius:8px;background:transparent;color:var(--feature-text);border:1px solid var(--feature-chip-border);font-size:16px;font-weight:500;text-decoration:none">Contact the sales team</a>
+        </div>
+      </div>
+      <svg aria-hidden="true" width="100%" height="72" style="display:block;transform:scaleY(-1)"><rect width="100%" height="72" fill="url(#msBand)"></rect></svg>
+    </div>
+  </section>
+
+  
+  <footer style="background:var(--art-sky);color:var(--hero-text)">
+    <svg aria-hidden="true" width="100%" height="20" style="display:block"><rect width="100%" height="20" fill="url(#msMini)"></rect></svg>
+    <div style="max-width:1240px;margin:0 auto;padding:56px clamp(20px,4vw,40px) 0;display:flex;flex-wrap:wrap;gap:40px 64px">
+      <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:14px;min-width:0">
+        <img src="{{logoWhite}}" alt="Moasherat" style="height:32px;width:auto;display:block;align-self:flex-start">
+        <p style="margin:0;font-size:14px;line-height:23px;color:var(--hero-toned);max-width:340px">A survey and field-work platform. A cloud edition and a standalone edition that works offline.</p>
+      </div>
+      <nav aria-label="Footer links" style="display:flex;gap:40px 64px;flex-wrap:wrap">
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:20px">
+          <span style="color:var(--hero-text);font-weight:600;font-size:12px;line-height:16px">Product</span>
+          <a href="#live" style="color:var(--hero-toned);text-decoration:none">Field now</a>
+          <a href="#specs" style="color:var(--hero-toned);text-decoration:none">Specs</a>
+          <a href="#pricing" style="color:var(--hero-toned);text-decoration:none">Pricing</a>
+          <a href="MarketplaceIdentityEn.dc.html" style="color:var(--hero-toned);text-decoration:none">Extension store</a>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:20px">
+          <span style="color:var(--hero-text);font-weight:600;font-size:12px;line-height:16px">Start now</span>
+          <a href="AuthIdentityEn.dc.html" style="color:var(--hero-toned);text-decoration:none">Create account</a>
+          <a href="AuthIdentityEn.dc.html" style="color:var(--hero-toned);text-decoration:none">Sign in</a>
+          <a href="ContactSalesIdentityEn.dc.html" style="color:var(--hero-toned);text-decoration:none">Sales team</a>
+          <a href="TokensIdentity.dc.html" style="color:var(--hero-toned);text-decoration:none">Design system</a>
+        </div>
+      </nav>
+    </div>
+    <svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A night scene inspired by the At-Turaif district in Diriyah: mud-brick houses with Najdi balconies, watchtowers, lit triangular openings and palms under the moon, above a Sadu weave border" style="display:block;width:100%;height:clamp(240px,33.34vw,480px)">
+      <path d="{{art.starsDim}}" style="fill:var(--art-star)" opacity="0.4"></path>
+      <path d="{{art.stars}}" style="fill:var(--art-star)" opacity="0.9"></path>
+      <path d="{{art.sparkles}}" style="fill:var(--art-star)"></path>
+      <circle cx="1180" cy="120" r="96" style="fill:var(--art-moon)" opacity="0.04"></circle>
+      <circle cx="1180" cy="120" r="56" style="fill:var(--art-moon)" opacity="0.08"></circle>
+      <circle cx="1180" cy="120" r="28" style="fill:var(--art-moon)"></circle>
+      <path d="M0 352C150 316 300 330 450 340C600 350 720 302 900 312C1080 322 1200 340 1320 326C1380 320 1420 324 1440 328L1440 408L0 408Z" style="fill:var(--art-dune)"></path>
+      <path d="{{art.back}}" style="fill:var(--art-back)"></path>
+      <path d="{{art.wall}}" style="fill:var(--art-wall)"></path>
+      <path d="{{art.trim}}" style="fill:var(--art-trim)"></path>
+      <path d="{{art.hole}}" style="fill:var(--art-hole)"></path>
+      <path d="{{art.lampDim}}" style="fill:var(--art-lamp)" opacity="0.45"></path>
+      <path d="{{art.lamp}}" style="fill:var(--art-lamp)" opacity="0.92"></path>
+      <path d="{{art.palm}}" fill="none" style="stroke:var(--art-ground)" stroke-width="5" stroke-linecap="round"></path>
+      <path d="{{art.fronds}}" fill="none" style="stroke:var(--art-ground)" stroke-width="3" stroke-linecap="round"></path>
+      <path d="M0 398C200 386 380 402 560 396C760 388 900 404 1100 396C1260 390 1380 398 1440 394L1440 410L0 410Z" style="fill:var(--art-ground)"></path>
+      <rect y="408" width="1440" height="72" fill="url(#msBand)"></rect>
+    </svg>
+    <div style="background:var(--art-ground)">
+      <div style="max-width:1240px;margin:0 auto;padding:16px clamp(20px,4vw,40px);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:12px;line-height:18px;color:var(--hero-muted)">
+        <span>Presented by Moasherat · All plans include unlimited viewers.</span>
+        <span>The scene is inspired by the At-Turaif district in Diriyah: mud-brick balconies, triangular openings and palms, on a Sadu border.</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["light","dark"],"default":"light","section":"Appearance"},"$preview":{"width":1280,"height":3840}}'>
+const LIGHT = {
+  canvas: '#f4efe5', bg: '#fffdf8', bgMuted: '#f8f4ec', bgElevated: '#f0eadf',
+  border: '#e6ddcc', borderMuted: '#f0eadf', borderAccented: '#d6cab4',
+  text: '#35324b', textHi: '#1b1931', textToned: '#4a4660', textMuted: '#5a556b', textDimmed: '#a1988a',
+  primary: '#4f46e5', primarySolid: '#4f46e5', primarySoft: '#eaeeff', selectedBg: '#f5f6ff', selectedBorder: '#b0bafb',
+  secondary: '#006270', secondarySoft: '#e9f1f3', teal: '#0697ab',
+  success: '#065f46', successSoft: '#e8f1ed', info: '#1d4ed8', infoSoft: '#e7f0ff',
+  warning: '#92400e', warningSoft: '#faede7',
+  heroBg: '#1e1b4b', heroText: '#fffdf8', heroToned: '#c7d2fe', heroMuted: '#a5b4fc',
+  heroBorder: 'rgba(255,255,255,0.18)', heroChip: 'rgba(255,255,255,0.07)', heroAccent: '#93dae7',
+  heroRing: 'rgba(255,255,255,0.22)', heroLine: 'rgba(255,255,255,0.045)',
+  saduGround: '#1e1b4b', saduMotif: '#fffdf8', saduA: '#4f46e5', saduB: '#0697ab', saduThread: '#c53630',
+  featureBg: '#1e1b4b', featureBorder: '#1e1b4b', featureText: '#fffdf8', featureToned: '#c7d2fe',
+  featureChip: 'rgba(255,255,255,0.08)', featureChipBorder: 'rgba(255,255,255,0.22)',
+  windowBorder: 'rgba(255,255,255,0.12)', contour: '#e6ddcc',
+  artSky: '#1e1b4b', artDune: '#23245e', artBack: '#312e81', artWall: '#3730a3', artTrim: '#4338ca',
+  artHole: '#1e1b4b', artLamp: '#fbbf24', artMoon: '#e0e7ff', artStar: '#fffdf8', artGround: '#14123a',
+  shadowCard: '0 1px 2px rgba(27,25,49,0.05), 0 14px 30px -20px rgba(27,25,49,0.28)',
+  shadowWindow: '0 40px 80px -24px rgba(27,25,49,0.45)'
+};
+const DARK = {
+  canvas: '#0d0c1b', bg: '#16142a', bgMuted: '#1a1830', bgElevated: '#211f3b',
+  border: '#2a2746', borderMuted: '#1d1b34', borderAccented: '#3d3a62',
+  text: '#e3ded1', textHi: '#f7f3ea', textToned: '#ccc6b8', textMuted: '#a8a2b7', textDimmed: '#635c91',
+  primary: '#818cf8', primarySolid: '#4f46e5', primarySoft: '#212330', selectedBg: '#1b1d25', selectedBorder: '#414673',
+  secondary: '#66c6d8', secondarySoft: '#1e292d', teal: '#66c6d8',
+  success: '#34d399', successSoft: '#142a26', info: '#60a5fa', infoSoft: '#1c2531',
+  warning: '#fbbf24', warningSoft: '#2d2717',
+  heroBg: '#0e0d1c', heroText: '#f7f3ea', heroToned: '#ccc6b8', heroMuted: '#a8a2b7',
+  heroBorder: '#3d3a62', heroChip: '#16142a', heroAccent: '#66c6d8',
+  heroRing: 'transparent', heroLine: 'rgba(255,255,255,0.035)',
+  saduGround: '#16142a', saduMotif: '#e0e7ff', saduA: '#6366f1', saduB: '#37b0c4', saduThread: '#ec5c51',
+  featureBg: '#1b1d25', featureBorder: '#414673', featureText: '#f7f3ea', featureToned: '#ccc6b8',
+  featureChip: '#211f3b', featureChipBorder: '#3d3a62',
+  windowBorder: '#2a2746', contour: '#312e52',
+  artSky: '#121320', artDune: '#181a2b', artBack: '#1f2135', artWall: '#292c48', artTrim: '#363a60',
+  artHole: '#121320', artLamp: '#e9a23b', artMoon: '#c7d2fe', artStar: '#e0e7ff', artGround: '#0a0b14',
+  shadowCard: '0 18px 36px -22px rgba(0,0,0,0.75)',
+  shadowWindow: '0 40px 80px -24px rgba(0,0,0,0.7)'
+};
+function tokenVars(mode) {
+  const t = mode === 'dark' ? DARK : LIGHT;
+  return Object.keys(t)
+    .map((k) => '--' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()) + ':' + t[k])
+    .join(';');
+}
+const SPEC_CARDS = [
+  [
+    { title: 'Collection', rows: [
+      { k: 'Sharing channels', v: 'Short link · WhatsApp · QR code' },
+      { k: 'Offline work', v: 'A field app that saves submissions and sends them when the connection returns', tag: 'Premium' },
+      { k: 'Collection by staff', v: 'With attachments and geographic questions', tag: 'Standard' }
+    ] },
+    { title: 'Build', rows: [
+      { k: 'Editor', v: 'SurveyJS with drag and drop, skip logic, translations and templates', tag: 'All plans' },
+      { k: 'Import', v: 'Existing XLSForm forms' },
+      { k: 'Assistant', v: 'Saud builds questions from a text description, an image or a voice recording', tag: 'Standard' }
+    ] }
+  ],
+  [
+    { title: 'Analysis', rows: [
+      { k: 'Dashboards', v: 'In-browser charts on every plan, and a full analytics platform on Premium and Enterprise' },
+      { k: 'Reports', v: 'Templates and PDF files with your own branding', tag: 'Premium' },
+      { k: 'Review', v: 'Submission review, A/B testing and survey sets', tag: 'Premium' }
+    ] },
+    { title: 'Infrastructure', rows: [
+      { k: 'Data location', v: 'me-central2 · Your Kubernetes cluster · Your servers', tag: 'Enterprise' },
+      { k: 'Identity and audit', v: 'Single sign-on (SSO) and audit log', tag: 'Enterprise' },
+      { k: 'Billing', v: 'In SAR, with ZATCA e-invoicing' },
+      { k: 'Languages', v: 'Arabic first, and English to the same standard' }
+    ] }
+  ]
+];
+const PLAN_COLS = [
+  { name: 'Free', price: 'Free', unit: 'Always', ctaLabel: 'Start free', href: 'AuthIdentityEn.dc.html' },
+  { name: 'Standard', price: 'On request', unit: 'Monthly', ctaLabel: 'Start trial', href: 'AuthIdentityEn.dc.html' },
+  { name: 'Premium', price: 'On request', unit: 'Monthly', ctaLabel: 'Start a 14-day trial', href: 'AuthIdentityEn.dc.html' },
+  { name: 'Enterprise', price: 'On request', unit: '', ctaLabel: 'Contact sales', href: 'ContactSalesIdentityEn.dc.html' }
+];
+const REC = 2;
+const ROWS = [
+  ['Public surveys', 'y', 'y', 'y', 'y'],
+  ['Full SurveyJS builder', 'y', 'y', 'y', 'y'],
+  ['Short link and QR code', 'y', 'y', 'y', 'y'],
+  ['Basic dashboard with ApexCharts charts', 'y', 'y', 'y', 'y'],
+  ['Viewers', 'Unlimited', 'Unlimited', 'Unlimited', 'Unlimited'],
+  ['Collection by staff and geographic questions', 'n', 'y', 'y', 'y'],
+  ['Saud assistant', 'n', 'y', 'y', 'y'],
+  ['Visit analytics for each link', 'n', 'y', 'y', 'y'],
+  ['Offline field collection', 'n', 'n', 'y', 'y'],
+  ['Reports and PDF files with your own branding', 'n', 'n', 'y', 'y'],
+  ['Survey sets, submission review and A/B testing', 'n', 'n', 'y', 'y'],
+  ['Machine translation and VPN access blocking', 'n', 'n', 'y', 'y'],
+  ['A standalone edition inside your infrastructure that works offline', 'n', 'n', 'n', 'y'],
+  ['Data location: me-central2 or your infrastructure', 'n', 'n', 'n', 'y'],
+  ['Single sign-on (SSO), audit log and ZATCA', 'n', 'n', 'n', 'y'],
+  ['Bulk report jobs and Cube and Metabase dashboards', 'n', 'n', 'n', 'y']
+];
+const ART = (function buildArt() {
+  const BASE = 408;
+  const r = (n) => Math.round(n * 10) / 10;
+  const rect = (x, y, w, h) => 'M' + r(x) + ' ' + r(y) + 'h' + r(w) + 'v' + r(h) + 'h' + r(-w) + 'Z';
+  const triUp = (x, b, w, h) => 'M' + r(x) + ' ' + r(b) + 'L' + r(x + w / 2) + ' ' + r(b - h) + 'L' + r(x + w) + ' ' + r(b) + 'Z';
+  const tris = (x0, x1, b, w, h, gap) => {
+    const out = [];
+    const n = Math.max(0, Math.floor((x1 - x0 + gap) / (w + gap)));
+    let x = x0 + (x1 - x0 - (n * w + (n - 1) * gap)) / 2;
+    for (let i = 0; i < n; i++) { out.push(triUp(x, b, w, h)); x += w + gap; }
+    return out;
+  };
+  const L = { back: '', wall: '', trim: '', hole: '', lamp: '', lampDim: '', palm: '', fronds: '' };
+  const vents = (list, litEvery) => list.forEach((t, i) => { if (i % litEvery === 1) L.lamp += t; else L.hole += t; });
+  function backHouse(x, w, top) {
+    L.back += rect(x, top, w, BASE - top) + tris(x + 2, x + w - 2, top, 10, 10, 4).join('');
+  }
+  function house(x, w, top, opt) {
+    L.wall += rect(x, top, w, BASE - top) + tris(x + 2, x + w - 2, top, 12, 12, 4).join('');
+    L.trim += rect(x, top, w, 3);
+    vents(tris(x + 14, x + w - 14, top + 24, 9, 9, 9), 3);
+    if (opt.extraRow) vents(tris(x + 22, x + w - 22, top + 42, 9, 9, 9), 4);
+    (opt.windows || []).forEach((wx, i) => {
+      const p = rect(x + wx, top + 50, 9, 13);
+      if (i % 2 === 0) L.lamp += p; else L.lampDim += p;
+    });
+    if (opt.door != null) {
+      L.hole += rect(x + opt.door, BASE - 38, 18, 38);
+      L.lampDim += triUp(x + opt.door + 3, BASE - 44, 12, 9);
+    }
+  }
+  function tower(x, wb, wt, top) {
+    const inset = (wb - wt) / 2;
+    L.wall += 'M' + r(x) + ' ' + BASE + 'L' + r(x + inset) + ' ' + r(top) + 'L' + r(x + wb - inset) + ' ' + r(top) + 'L' + r(x + wb) + ' ' + BASE + 'Z';
+    L.wall += tris(x + inset, x + wb - inset, top, 10, 12, 3).join('');
+    L.trim += rect(x + inset, top, wt, 3);
+    vents(tris(x + inset + 4, x + wb - inset - 4, top + 24, 8, 8, 6), 2);
+    const cx = x + wb / 2;
+    [0.32, 0.55, 0.76].forEach((f, i) => {
+      const p = rect(cx - 2.5, top + (BASE - top) * f, 5, 18);
+      if (i === 1) L.lamp += p; else L.hole += p;
+    });
+  }
+  function squareTower(x, w, top) {
+    L.wall += rect(x, top, w, BASE - top) + tris(x + 2, x + w - 2, top, 10, 12, 3).join('');
+    L.trim += rect(x, top, w, 3);
+    vents(tris(x + 6, x + w - 6, top + 24, 8, 8, 6), 2);
+    [0.35, 0.62].forEach((f, i) => {
+      const p = rect(x + w / 2 - 2.5, top + (BASE - top) * f, 5, 18);
+      if (i === 0) L.lamp += p; else L.hole += p;
+    });
+  }
+  function palm(x, h, lean) {
+    const b = BASE - 2;
+    const tx = x + lean, ty = b - h;
+    L.palm += 'M' + r(x) + ' ' + r(b) + 'Q' + r(x + lean * 0.2) + ' ' + r(b - h * 0.55) + ' ' + r(tx) + ' ' + r(ty);
+    [[-38, 14], [-30, -4], [-16, -16], [2, -20], [18, -14], [32, -2], [38, 16], [-22, 24], [24, 24]].forEach((f) => {
+      L.fronds += 'M' + r(tx) + ' ' + r(ty) + 'q' + r(f[0] * 0.5) + ' ' + r(Math.min(f[1], 0) - 12) + ' ' + f[0] + ' ' + f[1];
+    });
+  }
+  backHouse(20, 90, 312); backHouse(230, 120, 290); backHouse(570, 130, 276);
+  backHouse(975, 140, 268); backHouse(1205, 100, 296);
+  house(120, 200, 300, { windows: [30, 90, 152], door: 92 });
+  tower(334, 72, 50, 196);
+  house(430, 170, 318, { windows: [24, 128], door: 70 });
+  house(520, 74, 286, { windows: [32] });
+  house(760, 280, 262, { windows: [28, 70, 112, 160, 202, 244], door: 124, extraRow: true });
+  squareTower(1040, 56, 214);
+  house(1150, 150, 312, { windows: [26, 110], door: 66 });
+  tower(1312, 58, 40, 232);
+  palm(60, 112, 6); palm(640, 100, -8); palm(692, 124, 7); palm(1124, 108, 5); palm(1402, 116, -6);
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  let stars = '', starsDim = '';
+  for (let i = 0; i < 90; i++) {
+    const sx = rnd() * 1440, sy = 8 + rnd() * 240, rr = 0.6 + rnd() * 1.1, bright = rnd() > 0.62;
+    if (Math.hypot(sx - 1180, sy - 120) < 72) continue;
+    const c = 'M' + r(sx - rr) + ' ' + r(sy) + 'a' + r(rr) + ' ' + r(rr) + ' 0 1 0 ' + r(2 * rr) + ' 0a' + r(rr) + ' ' + r(rr) + ' 0 1 0 ' + r(-2 * rr) + ' 0Z';
+    if (bright) stars += c; else starsDim += c;
+  }
+  let sparkles = '';
+  [[210, 64], [520, 38], [760, 92], [930, 30], [1360, 58], [80, 150]].forEach((p) => {
+    const x = p[0], y = p[1];
+    sparkles += 'M' + x + ' ' + (y - 5) + 'L' + (x + 1.2) + ' ' + (y - 1.2) + 'L' + (x + 5) + ' ' + y + 'L' + (x + 1.2) + ' ' + (y + 1.2) +
+      'L' + x + ' ' + (y + 5) + 'L' + (x - 1.2) + ' ' + (y + 1.2) + 'L' + (x - 5) + ' ' + y + 'L' + (x - 1.2) + ' ' + (y - 1.2) + 'Z';
+  });
+  return Object.assign(L, { stars: stars, starsDim: starsDim, sparkles: sparkles });
+})();
+const LOGO_BLACK = 'assets/4e623b9718c7a74868b4879d43d1a7f8.svg';
+const LOGO_WHITE = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+class Component extends DCLogic {
+  renderVals() {
+    return __idcLayer(this.__baseVals(), this);
+  }
+  __baseVals() {
+    const mode = this.props.mode === 'dark' ? 'dark' : 'light';
+    return {
+      logoSrc: mode === 'dark' ? LOGO_WHITE : LOGO_BLACK,
+      logoWhite: LOGO_WHITE,
+      art: ART,
+      no: false,
+      specCards: SPEC_CARDS.map((groups) => ({
+        groups: groups.map((g, gi) => ({
+          title: g.title,
+          wrap: gi > 0 ? 'border-block-start:1px solid var(--border)' : '',
+          rows: g.rows.map((r, ri) => ({
+            k: r.k, v: r.v, tag: r.tag || '', hasTag: !!r.tag,
+            wrap: 'display:flex;flex-wrap:wrap;gap:4px 16px;padding:14px 20px;' + (ri > 0 ? 'border-block-start:1px solid var(--border-muted);' : '')
+          }))
+        }))
+      })),
+      planCols: PLAN_COLS.map((p, i) => {
+        const rec = i === REC;
+        return {
+          name: p.name, price: p.price, unit: p.unit, ctaLabel: p.ctaLabel, href: p.href,
+          recommended: rec,
+          th: 'text-align:start;vertical-align:bottom;padding:20px 16px;border-block-end:1px solid var(--border);' +
+            (rec ? 'background:var(--feature-bg);' : ''),
+          nameStyle: 'font-size:16px;line-height:24px;font-weight:600;color:' + (rec ? 'var(--feature-text)' : 'var(--text-hi)'),
+          priceStyle: 'font-weight:700;font-variant-numeric:tabular-nums;color:' + (rec ? 'var(--feature-text)' : 'var(--text-hi)') + ';' +
+            (/^[0-9]+$/.test(p.price) ? 'font-size:30px;line-height:36px;' : 'font-size:20px;line-height:36px;'),
+          unitStyle: 'font-size:12px;line-height:16px;font-weight:400;color:' + (rec ? 'var(--feature-toned)' : 'var(--text-muted)'),
+          cta: 'margin-top:6px;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:6px 12px;border-radius:8px;font-size:12.5px;line-height:18px;font-weight:600;text-decoration:none;white-space:nowrap;' +
+            (rec
+              ? 'background:var(--primary-solid);color:#fffdf8;box-shadow:0 0 0 1px var(--hero-ring);'
+              : 'background:var(--bg);color:var(--text-hi);border:1px solid var(--border-accented);')
+        };
+      }),
+      rows: ROWS.map((r) => ({
+        label: r[0],
+        cells: r.slice(1).map((v, i) => ({
+          yes: v === 'y', no: v === 'n', isText: v !== 'y' && v !== 'n', text: v,
+          td: 'position:relative;padding:12px 16px;vertical-align:middle;border-block-start:1px solid var(--border-muted);' +
+            (i === REC ? 'background:var(--selected-bg);' : '')
+        }))
+      })),
+      shell: tokenVars(mode) +
+        ";background:var(--canvas);color:var(--text);font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:22px;min-height:5300px;position:relative"
+    };
+  }
+}
+
+/* ---- custom theme: night sidebar, parchment surfaces, Kufi display, one lamp ---- */
+const __IDC_KUFI = "'Reem Kufi','IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif";
+const __IDC = {
+  light: {
+    card: '0 1px 0 rgba(255,255,255,0.9) inset, 0 1px 2px rgba(27,25,49,0.05), 0 14px 30px -20px rgba(27,25,49,0.28)',
+    btn: 'linear-gradient(180deg,#5b52f0 0%,#4338ca 100%)',
+    btnShadow: 'inset 0 1px 0 rgba(255,255,255,0.22), 0 8px 18px -10px rgba(67,56,202,0.75)',
+    texture: "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20d%3D%22M18%204%2032%2018%2018%2032%204%2018Z%22%20fill%3D%22none%22%20stroke%3D%22%231b1931%22%20stroke-opacity%3D%220.035%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M18%2015%2021%2018%2018%2021%2015%2018Z%22%20fill%3D%22%231b1931%22%20fill-opacity%3D%220.04%22%2F%3E%3C%2Fsvg%3E')",
+    nav: 'linear-gradient(180deg,#24215c 0%,#1b1947 46%,#141238 100%)',
+    bar: 'rgba(244,239,229,0.86)', ink: '#1b1931', muted: '#5a556b', line: '#e6ddcc', chip: '#fffdf8'
+  },
+  dark: {
+    card: '0 1px 0 rgba(255,255,255,0.04) inset, 0 18px 36px -22px rgba(0,0,0,0.75)',
+    btn: 'linear-gradient(180deg,#625af2 0%,#4338ca 100%)',
+    btnShadow: 'inset 0 1px 0 rgba(255,255,255,0.18), 0 8px 20px -10px rgba(0,0,0,0.8)',
+    texture: "url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20d%3D%22M18%204%2032%2018%2018%2032%204%2018Z%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.035%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M18%2015%2021%2018%2018%2021%2015%2018Z%22%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.04%22%2F%3E%3C%2Fsvg%3E')",
+    nav: 'linear-gradient(180deg,#15132f 0%,#100f26 50%,#0b0a1c 100%)',
+    bar: 'rgba(13,12,27,0.86)', ink: '#f7f3ea', muted: '#a8a2b7', line: '#2a2746', chip: '#16142a'
+  }
+};
+function __idcHijri() {
+  try {
+    return new Intl.DateTimeFormat('en-US-u-ca-islamic-umalqura', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  } catch (e) {
+    return '';
+  }
+}
+function __idcStyle(s, T) {
+  if (typeof s !== 'string' || s.length < 8 || s.indexOf(':') < 0 || !/(^|;)\s*[a-z-]+\s*:/.test(s)) return s;
+  let o = s;
+  if (/background:\s*#4f46e5/i.test(o) && /(^|;)\s*color:\s*#fff/i.test(o)) {
+    o = o.replace(/background:\s*#4f46e5/i, 'background:' + T.btn);
+    if (!/box-shadow/.test(o)) o = o.replace(/;?\s*$/, ';box-shadow:' + T.btnShadow);
+    o = o.replace(/border-radius:\s*8px/, 'border-radius:10px');
+  }
+  if (/border-radius:\s*1[24]px/.test(o) && /border:\s*1px solid/.test(o) && /background:\s*(#fffdf8|#16142a|var\(--bg\))/i.test(o) && !/(^|;)\s*height:/.test(o)) {
+    o = o.replace(/border-radius:\s*12px/, 'border-radius:16px');
+    if (!/box-shadow:\s*(?!none)/.test(o)) o = o.replace(/;?\s*box-shadow:\s*none/, '').replace(/;?\s*$/, ';box-shadow:' + T.card);
+  }
+  const fs = /font-size:\s*(\d+(?:\.\d+)?)px/.exec(o);
+  if (fs && +fs[1] >= 22 && !/font-family/.test(o)) o = o.replace(/;?\s*$/, ';font-family:' + __IDC_KUFI);
+  return o;
+}
+function __idcWalk(v, T, d) {
+  if (d > 7 || v == null) return v;
+  if (typeof v === 'string') return __idcStyle(v, T);
+  if (Array.isArray(v)) return v.map((x) => __idcWalk(x, T, d + 1));
+  if (typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = typeof v[k] === 'function' ? v[k] : __idcWalk(v[k], T, d + 1);
+    return o;
+  }
+  return v;
+}
+function __idcLayer(v, self) {
+  const __st = (self && self.state) || {};
+  const m = [__st.theme, __st.mode, __st.colorMode].find((x) => x === 'dark' || x === 'light') || ((self && self.props && self.props.mode) || 'light');
+  const dark = v.isDark !== undefined ? !!v.isDark : m === 'dark';
+  const T = dark ? __IDC.dark : __IDC.light;
+  const out = __idcWalk(v, T, 0);
+  out.isDark = dark; out.isLight = !dark; out.idcYes = true; out.idcNo = false;
+  if (typeof out.toggleMode !== 'function') out.toggleMode = () => self.setState({ mode: dark ? 'light' : 'dark' });
+  if (!out.themeLabel) out.themeLabel = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  const vars = '--idc-card-shadow:' + T.card + ';--idc-btn:' + T.btn + ';--idc-btn-shadow:' + T.btnShadow + ';--idc-kufi:' + __IDC_KUFI;
+  if (typeof out.shell === 'string') out.shell = out.shell.replace(/;?\s*$/, ';') + vars + ';background-image:' + T.texture + ';background-size:36px 36px';
+  const W = 'rgba(255,255,255,';
+  const kufi = 'font-family:' + __IDC_KUFI + ';';
+  if (typeof __IDC_NIGHTBAR !== 'undefined' && __IDC_NIGHTBAR) out.logoSrc = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+  out.idcEd = {
+    bar: 'position:relative;padding:10px 24px 14px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;color:#ffffff;background:' + T.nav.replace('180deg', '170deg') +
+      ';--text-hi:#ffffff;--text:#e9e6f5;--text-toned:rgba(255,255,255,0.8);--text-muted:rgba(255,255,255,0.64)',
+    weave: 'position:absolute;inset-inline:0;bottom:0;height:4px;pointer-events:none;background:repeating-linear-gradient(90deg,#4f46e5 0 12px,#100e2c 12px 14px,#0697ab 14px 22px,#100e2c 22px 24px,#c53630 24px 26px,#100e2c 26px 28px,#f2b33d 28px 30px,#100e2c 30px 32px)'
+  };
+  return out;
+}
+</script>
+</body>
+</html>

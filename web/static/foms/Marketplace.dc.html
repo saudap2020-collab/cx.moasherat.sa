@@ -1,0 +1,1415 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>مؤشرات — متجر الإضافات</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+@media (min-width:860px){[data-frame-nav]{position:sticky !important;top:0;align-self:flex-start !important;height:100vh;box-sizing:border-box;overflow-y:auto;scrollbar-width:thin}}
+[data-shell="app"] h1{font-size:28px !important;line-height:36px !important;font-weight:600 !important}
+[data-theme="base"] a,[data-theme="base"] button,[data-theme="base"] input,[data-theme="base"] select,[data-theme="base"] textarea{transition:background-color .15s ease,color .15s ease,border-color .15s ease,box-shadow .2s ease,transform .15s ease,filter .15s ease}
+[data-theme="base"] button:not(:disabled):hover{filter:brightness(0.96)}
+[data-theme="base"] button:not(:disabled):active{transform:translateY(1px)}
+[data-theme="base"] a:focus-visible,[data-theme="base"] button:focus-visible,[data-theme="base"] [tabindex]:focus-visible{outline:2px solid #4f46e5 !important;outline-offset:2px}
+[data-theme="base"] input:focus,[data-theme="base"] textarea:focus,[data-theme="base"] select:focus{outline:none;border-color:#4f46e5 !important;box-shadow:0 0 0 3px rgba(79,70,229,.15) !important}
+[data-theme="base"] ::selection{background:rgba(79,70,229,.18)}
+[data-theme="base"] [data-frame-nav] a:not([aria-current="page"]):hover{background:var(--frame-hover) !important;color:var(--frame-hover-ink) !important}
+[data-theme="base"] [data-frame-nav] button:hover{background:var(--frame-hover) !important;filter:none}
+[data-theme="base"] [data-lift]{transition:transform .2s ease,box-shadow .2s ease}
+[data-theme="base"] [data-lift]:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(17,24,39,.35)}
+[data-stretch]::after{content:"";position:absolute;inset:0}
+[data-theme="base"] li:has([data-stretch]):hover{background:var(--frame-hover)}
+[data-theme="custom"] li:has([data-stretch]):hover{background:rgba(124,116,255,0.06)}
+[style*="--hit"]::after{content:"";position:absolute;inset-block:min(0px,calc(50% - 22px));inset-inline:min(0px,calc(50% - 22px))}
+@media (prefers-reduced-motion:reduce){[data-theme="base"] [data-lift]:hover{transform:none}[data-theme="base"] button:not(:disabled):active{transform:none}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+</helmet>
+<div dir="rtl" lang="ar" data-theme="base" data-shell="app" style="{{shell}}">
+
+  <div style="display:flex;flex-wrap:wrap;min-height:inherit">
+
+    <nav aria-label="التنقل الرئيسي" data-frame-nav style="{{fn.style}}">
+      <!-- frame:ornament -->
+      <sc-if value="{{fn.full}}" hint-placeholder-val="{{fYes}}">
+        <div style="display:flex;align-items:center;gap:8px;padding:2px 4px">
+          <img src="{{fn.logo}}" alt="مؤشرات" style="height:26px;width:auto;display:block">
+          <button type="button" onClick="{{fn.toggleNav}}" aria-expanded="true" aria-label="{{fn.navLabel}}" title="{{fn.navLabel}}" style="{{fn.collapseBtn}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+          </button>
+        </div>
+
+        <button type="button" aria-label="تبديل الجهة، الحالية: أمانة العاصمة المقدسة" style="{{fn.org}}">
+          <span aria-hidden="true" style="{{fn.orgMark}}">أ</span>
+          <span style="display:flex;flex-direction:column;min-width:0;flex:1;text-align:start">
+            <span style="{{fn.orgName}}">أمانة العاصمة المقدسة</span>
+            <span style="{{fn.orgMeta}}">مساحة العمل · 24 عضوًا</span>
+          </span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;opacity:0.6"><path d="m7 15 5 5 5-5M7 9l5-5 5 5"></path></svg>
+        </button>
+
+        <a href="AppLauncher.dc.html" style="{{fn.search}}">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span style="flex:1;min-width:0">{{fn.searchLabel}}</span>
+          <kbd dir="ltr" style="{{fn.kbd}}">⌘K</kbd>
+        </a>
+
+        <div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+          <sc-for list="{{fn.groups}}" as="fg" hint-placeholder-count="2">
+            <span style="{{fg.labelStyle}}">{{fg.title}}</span>
+            <sc-for list="{{fg.items}}" as="fi" hint-placeholder-count="6">
+              <a href="{{fi.href}}" aria-current="{{fi.current}}" style="{{fi.style}}">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{fi.iconStyle}}"><path d="{{fi.icon}}"></path></svg>
+                <span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{fi.label}}</span>
+                <span aria-hidden="true" style="{{fi.mark}}"></span>
+              </a>
+            </sc-for>
+          </sc-for>
+        </div>
+
+        <div style="{{fn.plan}}">
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="{{fn.planName}}">الخطة القياسية</span>
+            <span style="{{fn.planChip}}">تجربة · 11 يومًا</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;justify-content:space-between;gap:8px;font-size:12px;line-height:18px">
+              <span style="{{fn.planLabel}}">{{fn.creditLabel}}</span>
+              <span style="{{fn.planValue}}">62%</span>
+            </div>
+            <span role="meter" aria-label="{{fn.creditLabel}}" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" style="{{fn.meter}}"><span style="{{fn.meterFill}}"></span></span>
+          </div>
+          <a href="Billing.dc.html" style="{{fn.planLink}}">ترقية الخطة</a>
+        </div>
+
+        <div style="{{fn.userRow}}">
+          <a href="Settings.dc.html" style="{{fn.user}}">
+            <span aria-hidden="true" style="{{fn.avatar}}">ب</span>
+            <span style="display:flex;flex-direction:column;min-width:0">
+              <span style="{{fn.userName}}">البراء حبيب الله</span>
+              <span style="{{fn.userRole}}">مالك المساحة</span>
+            </span>
+          </a>
+          <button type="button" onClick="{{toggleMode}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" style="{{fn.iconBtn}}">
+            <sc-if value="{{isDark}}" hint-placeholder-val="{{fNo}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"></path></svg>
+            </sc-if>
+            <sc-if value="{{isLight}}" hint-placeholder-val="{{fYes}}">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"></path></svg>
+            </sc-if>
+          </button>
+          <a href="MarketplaceEn.dc.html" aria-label="التبديل إلى الإنجليزية" title="التبديل إلى الإنجليزية" style="{{fn.iconBtn}};display:inline-flex;align-items:center;justify-content:center;text-decoration:none"><span dir="ltr">En</span></a>
+        </div>
+      </sc-if>
+      <sc-if value="{{fn.mini}}" hint-placeholder-val="{{fNo}}">
+        <button type="button" onClick="{{fn.toggleNav}}" aria-expanded="false" aria-label="{{fn.navLabel}}" title="{{fn.navLabel}}" style="{{fn.railBtn}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <button type="button" aria-label="تبديل الجهة، الحالية: أمانة العاصمة المقدسة" title="أمانة العاصمة المقدسة" style="{{fn.railOrg}}">
+          <span aria-hidden="true" style="{{fn.orgMark}}">أ</span>
+        </button>
+        <a href="AppLauncher.dc.html" aria-label="{{fn.searchLabel}} (⌘K)" title="{{fn.searchLabel}} ⌘K" style="{{fn.railSearch}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        </a>
+        <sc-for list="{{fn.groups}}" as="fg" hint-placeholder-count="2">
+          <span aria-hidden="true" style="{{fg.miniSep}}"></span>
+          <sc-for list="{{fg.items}}" as="fi" hint-placeholder-count="6">
+            <a href="{{fi.href}}" aria-current="{{fi.current}}" aria-label="{{fi.label}}" title="{{fi.label}}" style="{{fi.miniStyle}}">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{fi.iconStyle}}"><path d="{{fi.icon}}"></path></svg>
+              <span aria-hidden="true" style="{{fi.miniMark}}"></span>
+            </a>
+          </sc-for>
+        </sc-for>
+        <a href="Billing.dc.html" aria-label="{{fn.creditLabel}}: 62%، ترقية الخطة" title="{{fn.creditLabel}}: 62%" style="{{fn.railCredit}}">
+          <svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="14" fill="none" stroke-width="3.5" style="{{fn.ringTrack}}"></circle><circle cx="18" cy="18" r="14" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="54.5 88" transform="rotate(-90 18 18)" style="{{fn.ringFill}}"></circle></svg>
+        </a>
+        <a href="Settings.dc.html" aria-label="البراء حبيب الله، مالك المساحة" title="البراء حبيب الله" style="{{fn.railUser}}">
+          <span aria-hidden="true" style="{{fn.avatar}}">ب</span>
+        </a>
+        <button type="button" onClick="{{toggleMode}}" aria-label="{{themeLabel}}" title="{{themeLabel}}" style="{{fn.iconBtn}}">
+          <sc-if value="{{isDark}}" hint-placeholder-val="{{fNo}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"></path></svg>
+          </sc-if>
+          <sc-if value="{{isLight}}" hint-placeholder-val="{{fYes}}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z"></path></svg>
+          </sc-if>
+        </button>
+      </sc-if>
+    </nav>
+
+    <main style="flex:999 1 560px;min-width:0;max-width:1240px;padding:28px clamp(16px,3vw,40px) 64px;box-sizing:border-box;display:flex;flex-direction:column;gap:44px">
+      <header style="{{fb.style}}">
+        <nav aria-label="مسار الصفحة" style="display:flex;align-items:center;gap:10px;min-width:0;flex:1">
+          <a href="{{fb.rootHref}}" style="{{fb.crumbLink}}">{{fb.root}}</a>
+          <span aria-hidden="true" style="{{fb.sep}}"></span>
+          <span aria-current="page" style="{{fb.crumbCur}}">{{fb.current}}</span>
+        </nav>
+        <span style="{{fb.date}}">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="{{fb.dateIcon}}"></path></svg>
+          <span>{{fb.dateText}}</span>
+        </span>
+        <button type="button" aria-label="الإشعارات، 3 جديدة" title="الإشعارات" style="{{fb.iconBtn}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"></path></svg>
+          <span aria-hidden="true" style="{{fb.dot}}"></span>
+        </button>
+        <!-- frame:weave -->
+      </header>
+
+
+      <!-- Store header -->
+      <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:-16px">
+        <div style="display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap">
+          <h1 style="flex:1 1 240px;margin:0;font-size:28px;line-height:36px;font-weight:600;color:var(--text-hi)">متجر الإضافات</h1>
+          <label style="flex:1 1 260px;max-width:340px;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--border-accented);border-radius:12px;padding-inline:14px;min-height:44px;box-sizing:border-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="stroke:var(--text-muted);flex:none"><circle cx="11" cy="11" r="7"></circle><path d="m21 21-4.3-4.3"></path></svg>
+            <input type="search" value="{{query}}" onChange="{{onQuery}}" placeholder="ابحث عن إضافة" aria-label="ابحث عن إضافة" style="flex:1;min-width:0;border:none;background:transparent;color:var(--text-hi);font-family:inherit;font-size:15px;line-height:22px">
+          </label>
+        </div>
+        <nav aria-label="أقسام المتجر" style="display:flex;gap:4px 8px;border-block-end:1px solid var(--border)">
+          <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="3">
+            <button type="button" onClick="{{tb.go}}" aria-current="{{tb.current}}" style="{{tb.style}}">{{tb.label}}<span style="{{tb.badge}}">{{tb.count}}</span></button>
+          </sc-for>
+        </nav>
+      </div>
+
+      <!-- ===== Discover ===== -->
+      <sc-if value="{{isDiscover}}" hint-placeholder-val="{{yes}}">
+
+        <!-- Featured story -->
+        <section aria-labelledby="ft-title" style="{{heroStyle}}">
+          <div style="flex:1 1 360px;min-width:0;padding:40px 44px 52px;display:flex;flex-direction:column;justify-content:center;gap:16px;position:relative;z-index:1">
+            <span style="display:inline-flex;align-items:center;gap:8px;font-size:13px;line-height:20px;font-weight:600;color:var(--hero-accent)"><svg width="10" height="10" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 0 14 7 7 14 0 7Z" fill="currentColor"></path></svg>قصة الأسبوع</span>
+            <h2 id="ft-title" style="margin:0;font-size:36px;line-height:1.25;font-weight:700;color:var(--hero-text)">اعرف أين يتعثّر مراجعوك</h2>
+            <p style="margin:0;font-size:16px;line-height:1.75;color:var(--hero-toned);max-width:44ch">رحلة المتعامل ترسم كل مرحلة يمرّ بها المراجع، من الوصول إلى المغادرة، وتريك أين ينتظر طويلًا وأين ينسحب.</p>
+            <div style="display:flex;align-items:center;gap:14px;margin-top:10px;flex-wrap:wrap">
+              <button type="button" onClick="{{hero.open}}" aria-label="رحلة المتعامل: عرض التفاصيل" style="display:flex;align-items:center;gap:14px;padding:0;border:none;background:transparent;cursor:pointer;text-align:start;font-family:inherit;color:inherit;position:relative;--hit:1;">
+                <span style="{{hero.icon}}"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="{{hero.glyph}}"><path d="{{hero.path}}"></path></svg></span>
+                <span style="display:flex;flex-direction:column">
+                  <span style="font-size:16px;line-height:24px;font-weight:600;color:var(--hero-text)">رحلة المتعامل</span>
+                  <span style="font-size:13px;line-height:20px;color:var(--hero-muted)">{{hero.meta}}</span>
+                </span>
+              </button>
+              <span style="margin-inline-start:12px;display:inline-flex;flex-direction:column;align-items:center">
+                <sc-if value="{{hero.act.isLink}}" hint-placeholder-val="{{no}}"><a href="{{hero.act.href}}" aria-label="{{hero.act.aria}}" style="{{hero.act.btn}}"><span style="{{hero.act.pill}}">{{hero.act.label}}</span></a></sc-if>
+                <sc-if value="{{hero.act.isButton}}" hint-placeholder-val="{{yes}}"><button type="button" onClick="{{hero.act.run}}" aria-pressed="{{hero.act.pressed}}" aria-label="{{hero.act.aria}}" style="{{hero.act.btn}}"><span style="{{hero.act.pill}}">{{hero.act.label}}</span></button></sc-if>
+                <sc-if value="{{hero.act.isBusy}}" hint-placeholder-val="{{no}}"><span role="status" aria-label="{{hero.act.aria}}" style="{{hero.act.btn}}"><span style="{{hero.act.ring}}"></span></span></sc-if>
+              </span>
+            </div>
+          </div>
+          <div style="flex:1.25 1 420px;min-width:0;position:relative;display:flex;align-items:flex-end;padding-top:44px">
+            <div style="width:calc(100% + 24px);margin-inline-end:-24px;border-start-start-radius:16px;overflow:hidden;box-shadow:0 24px 60px -20px rgba(4,6,30,0.7)">
+              <dc-import name="ExtensionShot" kind="journey" bare="yes" mode="{{modeName}}" hint-size="100%,300px"></dc-import>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ready now: screenshot-led -->
+        <section aria-labelledby="rd-title" style="display:flex;flex-direction:column;gap:20px">
+          <div>
+            <h2 id="rd-title" style="margin:0;font-size:22px;line-height:30px;font-weight:700;color:var(--text-hi)">جاهزة لجهتك</h2>
+            <p style="margin:2px 0 0;font-size:14px;line-height:22px;color:var(--text-toned)">تعمل داخل مساحة عملك، وتظهر في قائمة التطبيقات بعد تفعيلها.</p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:28px 24px">
+            <sc-for list="{{readyTiles}}" as="t" hint-placeholder-count="3">
+              <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+                <button type="button" onClick="{{t.open}}" aria-label="{{t.aria}}" style="display:block;width:100%;padding:0;border:none;background:transparent;cursor:pointer;border-radius:16px;overflow:hidden;box-shadow:var(--shadow-shot)">
+                  <dc-import name="ExtensionShot" kind="{{t.shot}}" mode="{{modeName}}" hint-size="100%,190px"></dc-import>
+                </button>
+                <div style="display:flex;align-items:center;gap:12px;min-width:0">
+                  <button type="button" onClick="{{t.open}}" style="flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:0;border:none;background:transparent;cursor:pointer;text-align:start;font-family:inherit;color:inherit;position:relative;--hit:1;">
+                    <span style="{{t.icon}}"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="{{t.glyph}}"><path d="{{t.path}}"></path></svg></span>
+                    <span style="min-width:0;display:flex;flex-direction:column">
+                      <span style="font-size:15px;line-height:22px;font-weight:600;color:var(--text-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><bdi>{{t.title}}</bdi></span>
+                      <span style="font-size:13px;line-height:20px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{t.sub}}</span>
+                    </span>
+                  </button>
+                  <span style="display:inline-flex;flex-direction:column;align-items:center;flex:none">
+                    <sc-if value="{{t.act.isLink}}" hint-placeholder-val="{{no}}"><a href="{{t.act.href}}" aria-label="{{t.act.aria}}" style="{{t.act.btn}}"><span style="{{t.act.pill}}">{{t.act.label}}</span></a></sc-if>
+                    <sc-if value="{{t.act.isButton}}" hint-placeholder-val="{{yes}}"><button type="button" onClick="{{t.act.run}}" aria-pressed="{{t.act.pressed}}" aria-label="{{t.act.aria}}" style="{{t.act.btn}}"><span style="{{t.act.pill}}">{{t.act.label}}</span></button></sc-if>
+                    <sc-if value="{{t.act.isBusy}}" hint-placeholder-val="{{no}}"><span role="status" aria-label="{{t.act.aria}}" style="{{t.act.btn}}"><span style="{{t.act.ring}}"></span></span></sc-if>
+                    <span style="{{t.act.captionStyle}}">{{t.act.caption}}</span>
+                  </span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+      </sc-if>
+
+      <!-- ===== Product page ===== -->
+      <sc-if value="{{isDetail}}" hint-placeholder-val="{{no}}">
+        <div style="display:flex;flex-direction:column;gap:32px">
+          <button type="button" onClick="{{goBack}}" style="align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-inline:4px 10px;margin-bottom:-12px;border:none;background:transparent;color:var(--primary);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>{{backLabel}}
+          </button>
+
+          <header style="display:flex;flex-wrap:wrap;align-items:center;gap:24px 32px">
+            <span style="{{p.icon}}"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="{{p.glyph}}"><path d="{{p.path}}"></path></svg></span>
+            <div style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:4px">
+              <h2 style="margin:0;font-size:34px;line-height:1.25;font-weight:700;color:var(--text-hi)"><bdi>{{p.title}}</bdi></h2>
+              <p style="margin:0;font-size:18px;line-height:28px;color:var(--text-toned)">{{p.sub}}</p>
+              <span style="font-size:14px;line-height:22px;color:var(--text-muted)">من مؤشرات · <button type="button" onClick="{{p.openCat}}" style="padding:0;border:none;background:transparent;color:var(--primary);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;position:relative;--hit:1;">{{p.cat}}</button></span>
+            </div>
+            <div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:6px">
+              <sc-if value="{{p.act.isLink}}" hint-placeholder-val="{{no}}"><a href="{{p.act.href}}" aria-label="{{p.act.aria}}" style="{{p.act.btn}}"><span style="{{p.act.pill}}">{{p.act.label}}</span></a></sc-if>
+              <sc-if value="{{p.act.isButton}}" hint-placeholder-val="{{yes}}"><button type="button" onClick="{{p.act.run}}" aria-pressed="{{p.act.pressed}}" aria-expanded="{{p.act.expanded}}" aria-label="{{p.act.aria}}" style="{{p.act.btn}}"><span style="{{p.act.pill}}">{{p.act.label}}</span></button></sc-if>
+              <sc-if value="{{p.act.isBusy}}" hint-placeholder-val="{{no}}"><span role="status" aria-label="{{p.act.aria}}" style="{{p.act.btn}}"><span style="{{p.act.ring}}"></span></span></sc-if>
+              <span style="font-size:12px;line-height:18px;color:var(--text-muted)">{{p.priceNote}}</span>
+
+              <sc-if value="{{confirmOpen}}" hint-placeholder-val="{{no}}">
+                <div role="dialog" aria-labelledby="cf-title" style="position:absolute;top:calc(100% + 10px);inset-inline-end:0;z-index:30;width:340px;max-width:calc(100vw - 48px);box-sizing:border-box;background:var(--bg);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow-pop);padding:20px;display:flex;flex-direction:column;gap:14px;text-align:start">
+                  <h3 id="cf-title" style="margin:0;font-size:16px;line-height:24px;font-weight:700;color:var(--text-hi)">{{cf.title}}</h3>
+                  <dl style="margin:0;display:flex;flex-direction:column;gap:8px">
+                    <sc-for list="{{cf.rows}}" as="cr" hint-placeholder-count="3">
+                      <div style="display:flex;justify-content:space-between;gap:12px;font-size:13px;line-height:20px"><dt style="color:var(--text-muted)">{{cr.k}}</dt><dd style="margin:0;color:var(--text-hi);font-weight:600;text-align:end">{{cr.v}}</dd></div>
+                    </sc-for>
+                  </dl>
+                  <sc-if value="{{cf.needsKey}}" hint-placeholder-val="{{no}}">
+                    <div style="display:flex;flex-direction:column;gap:6px">
+                      <label for="st-key" style="font-size:13px;line-height:20px;font-weight:600;color:var(--text-hi)">مفتاح الترخيص</label>
+                      <input id="st-key" type="text" dir="ltr" autocomplete="off" spellcheck="false" value="{{key}}" onChange="{{onKey}}" aria-invalid="{{keyInvalid}}" style="{{keyStyle}}">
+                      <sc-if value="{{keyBad}}" hint-placeholder-val="{{no}}">
+                        <span role="alert" style="font-size:13px;line-height:20px;font-weight:600;color:var(--error)">لم يُقبل المفتاح، ولم يُثبَّت شيء.</span>
+                      </sc-if>
+                      <a href="ContactSales.dc.html" style="font-size:12px;line-height:18px;color:var(--primary);font-weight:600;text-decoration:none">ليس لديك مفتاح؟ شراء ترخيص</a>
+                    </div>
+                  </sc-if>
+                  <p style="margin:0;font-size:13px;line-height:21px;color:var(--text-toned)">تعمل داخل جهتك وحدها، ولا تصل إلى بيانات جهة أخرى. تبقى غير مفعّلة حتى تفعّلها.</p>
+                  <div style="display:flex;gap:8px">
+                    <button type="button" onClick="{{cf.confirm}}" style="flex:1;min-height:44px;border:none;border-radius:12px;background:var(--primary-solid);color:#ffffff;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">{{cf.confirmLabel}}</button>
+                    <button type="button" onClick="{{cf.cancel}}" style="min-height:44px;padding-inline:16px;border:none;border-radius:12px;background:var(--bg-elevated);color:var(--text-hi);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">إلغاء</button>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+          </header>
+
+          <dl style="margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));padding-block:14px;border-block:1px solid var(--border)">
+            <sc-for list="{{p.stats}}" as="st" hint-placeholder-count="6">
+              <div style="{{st.cell}}">
+                <dt style="font-size:12px;line-height:18px;color:var(--text-muted)">{{st.label}}</dt>
+                <dd style="margin:0;font-size:20px;line-height:28px;font-weight:700;color:var(--text-hi)"><bdi dir="{{st.dir}}">{{st.value}}</bdi></dd>
+                <span style="font-size:12px;line-height:18px;color:var(--text-muted)">{{st.note}}</span>
+              </div>
+            </sc-for>
+          </dl>
+
+          <sc-if value="{{p.hasShots}}" hint-placeholder-val="{{yes}}">
+            <section aria-label="لقطات من الإضافة" style="display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:-6px">
+              <sc-for list="{{p.shots}}" as="sh" hint-placeholder-count="3">
+                <div style="flex:0 0 min(540px,86%);scroll-snap-align:start;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-shot)">
+                  <dc-import name="ExtensionShot" kind="{{sh}}" mode="{{modeName}}" hint-size="100%,338px"></dc-import>
+                </div>
+              </sc-for>
+            </section>
+          </sc-if>
+          <sc-if value="{{p.isSoon}}" hint-placeholder-val="{{no}}">
+            <div style="display:flex;align-items:center;gap:16px;padding:22px 24px;border-radius:16px;background:var(--secondary-soft);border:1px solid var(--secondary-border)">
+              <span aria-hidden="true" style="width:12px;height:12px;transform:rotate(45deg);border:2px dashed var(--secondary);flex:none"></span>
+              <p style="margin:0;font-size:15px;line-height:1.7;color:var(--text)">نعمل على هذه الإضافة الآن، ولم تُطلق بعد. اطلب إشعارًا، ونبلغك حين تصبح جاهزة للتثبيت في جهتك.</p>
+            </div>
+          </sc-if>
+
+          <div style="display:flex;flex-wrap:wrap;gap:32px 56px;align-items:flex-start">
+            <section aria-labelledby="ds-title" style="flex:999 1 420px;min-width:0;display:flex;flex-direction:column;gap:12px">
+              <h3 id="ds-title" style="margin:0;font-size:20px;line-height:28px;font-weight:700;color:var(--text-hi)">عن الإضافة</h3>
+              <p style="margin:0;font-size:16px;line-height:1.85;color:var(--text);max-width:68ch">{{p.desc}}</p>
+              <ul style="list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px">
+                <sc-for list="{{p.features}}" as="ftr" hint-placeholder-count="3">
+                  <li style="display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.7;color:var(--text)"><span aria-hidden="true" style="width:7px;height:7px;transform:rotate(45deg);background:var(--secondary);flex:none;margin-top:10px"></span>{{ftr}}</li>
+                </sc-for>
+              </ul>
+            </section>
+            <sc-if value="{{p.hasNews}}" hint-placeholder-val="{{yes}}">
+              <section aria-labelledby="nw-title" style="flex:1 1 280px;min-width:0;display:flex;flex-direction:column;gap:10px">
+                <h3 id="nw-title" style="margin:0;font-size:20px;line-height:28px;font-weight:700;color:var(--text-hi)">ما الجديد</h3>
+                <span style="display:flex;justify-content:space-between;gap:12px;font-size:13px;line-height:20px;color:var(--text-muted)"><span>الإصدار <bdi dir="ltr">{{p.ver}}</bdi></span><span>{{p.newsWhen}}</span></span>
+                <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+                  <sc-for list="{{p.news}}" as="nw" hint-placeholder-count="2">
+                    <li style="font-size:14px;line-height:1.75;color:var(--text)">{{nw}}</li>
+                  </sc-for>
+                </ul>
+              </section>
+            </sc-if>
+          </div>
+
+          <section aria-labelledby="ac-title" style="display:flex;flex-direction:column;gap:14px">
+            <div>
+              <h3 id="ac-title" style="margin:0;font-size:20px;line-height:28px;font-weight:700;color:var(--text-hi)">{{p.accessTitle}}</h3>
+              <p style="margin:2px 0 0;font-size:14px;line-height:22px;color:var(--text-toned)">تعمل داخل {{org}} وحدها، ولا تصل إلى بيانات أي جهة أخرى.</p>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px">
+              <sc-for list="{{p.access}}" as="ac" hint-placeholder-count="3">
+                <div style="display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:16px;background:var(--bg);border:1px solid var(--border)">
+                  <span style="{{ac.tile}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ac.stroke}}"><path d="{{ac.icon}}"></path></svg></span>
+                  <span style="font-size:15px;line-height:22px;font-weight:600;color:var(--text-hi)">{{ac.title}}</span>
+                  <ul style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px">
+                    <sc-for list="{{ac.items}}" as="ai" hint-placeholder-count="2">
+                      <li style="font-size:14px;line-height:22px;color:var(--text-toned)">{{ai}}</li>
+                    </sc-for>
+                  </ul>
+                </div>
+              </sc-for>
+            </div>
+          </section>
+
+          <section aria-labelledby="in-title" style="display:flex;flex-direction:column;gap:6px">
+            <h3 id="in-title" style="margin:0 0 6px;font-size:20px;line-height:28px;font-weight:700;color:var(--text-hi)">معلومات</h3>
+            <dl style="margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));column-gap:48px">
+              <sc-for list="{{p.info}}" as="inf" hint-placeholder-count="8">
+                <div style="display:flex;justify-content:space-between;gap:16px;padding-block:12px;border-block-start:1px solid var(--border-muted);font-size:14px;line-height:22px">
+                  <dt style="color:var(--text-muted)">{{inf.k}}</dt>
+                  <dd style="margin:0;color:var(--text-hi);text-align:end"><bdi dir="{{inf.dir}}">{{inf.v}}</bdi></dd>
+                </div>
+              </sc-for>
+            </dl>
+          </section>
+        </div>
+      </sc-if>
+
+      <!-- ===== List views: heading ===== -->
+      <sc-if value="{{showListHead}}" hint-placeholder-val="{{no}}">
+        <sc-if value="{{listHead.hasArt}}" hint-placeholder-val="{{no}}">
+          <span aria-hidden="true" style="{{listHead.art}}">
+            <sc-for list="{{listHead.icons}}" as="hi" hint-placeholder-count="6">
+              <span style="{{hi.style}}"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="{{hi.glyph}}"><path d="{{hi.path}}"></path></svg></span>
+            </sc-for>
+          </span>
+        </sc-if>
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:-24px">
+          <sc-if value="{{listHead.hasIcon}}" hint-placeholder-val="{{no}}">
+            <span style="{{listHead.tile}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{listHead.stroke}}"><path d="{{listHead.icon}}"></path></svg></span>
+          </sc-if>
+          <div style="min-width:0">
+            <h2 style="margin:0;font-size:26px;line-height:34px;font-weight:700;color:var(--text-hi)">{{listHead.title}}</h2>
+            <p style="margin:2px 0 0;font-size:14px;line-height:22px;color:var(--text-toned)">{{listHead.sub}}</p>
+          </div>
+        </div>
+      </sc-if>
+
+      <!-- ===== Lockup lists (shared) ===== -->
+      <sc-for list="{{sections}}" as="sec" hint-placeholder-count="1">
+        <section aria-label="{{sec.title}}" style="display:flex;flex-direction:column;gap:12px">
+          <sc-if value="{{sec.hasHead}}" hint-placeholder-val="{{yes}}">
+            <div style="display:flex;align-items:flex-end;gap:16px">
+              <div style="flex:1;min-width:0">
+                <h2 style="margin:0;font-size:22px;line-height:30px;font-weight:700;color:var(--text-hi)">{{sec.title}}</h2>
+                <p style="margin:2px 0 0;font-size:14px;line-height:22px;color:var(--text-toned)">{{sec.sub}}</p>
+              </div>
+              <sc-if value="{{sec.hasMore}}" hint-placeholder-val="{{yes}}">
+                <button type="button" onClick="{{sec.more}}" style="min-height:44px;padding-inline:8px;border:none;background:transparent;color:var(--primary);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer">{{sec.moreLabel}}</button>
+              </sc-if>
+            </div>
+          </sc-if>
+          <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));column-gap:32px">
+            <sc-for list="{{sec.items}}" as="l" hint-placeholder-count="9">
+              <li style="display:flex;align-items:center;gap:12px;min-width:0;border-block-start:1px solid var(--border)">
+                <button type="button" onClick="{{l.open}}" style="flex:1;min-width:0;display:flex;align-items:center;gap:14px;padding:14px 0;border:none;background:transparent;cursor:pointer;text-align:start;font-family:inherit;color:inherit">
+                  <span style="{{l.icon}}"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{l.glyph}}"><path d="{{l.path}}"></path></svg></span>
+                  <span style="min-width:0;display:flex;flex-direction:column">
+                    <span style="font-size:15px;line-height:22px;font-weight:600;color:var(--text-hi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><bdi>{{l.title}}</bdi></span>
+                    <span style="font-size:13px;line-height:20px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{l.sub}}</span>
+                    <span style="{{l.metaStyle}}">{{l.meta}}</span>
+                  </span>
+                </button>
+                <span style="display:inline-flex;flex-direction:column;align-items:center;flex:none">
+                  <sc-if value="{{l.act.isLink}}" hint-placeholder-val="{{no}}"><a href="{{l.act.href}}" aria-label="{{l.act.aria}}" style="{{l.act.btn}}"><span style="{{l.act.pill}}">{{l.act.label}}</span></a></sc-if>
+                  <sc-if value="{{l.act.isButton}}" hint-placeholder-val="{{yes}}"><button type="button" onClick="{{l.act.run}}" aria-pressed="{{l.act.pressed}}" aria-label="{{l.act.aria}}" style="{{l.act.btn}}"><span style="{{l.act.pill}}">{{l.act.label}}</span></button></sc-if>
+                  <sc-if value="{{l.act.isBusy}}" hint-placeholder-val="{{no}}"><span role="status" aria-label="{{l.act.aria}}" style="{{l.act.btn}}"><span style="{{l.act.ring}}"></span></span></sc-if>
+                  <span style="{{l.act.captionStyle}}">{{l.act.caption}}</span>
+                </span>
+              </li>
+            </sc-for>
+          </ul>
+          <sc-if value="{{sec.isEmpty}}" hint-placeholder-val="{{no}}">
+            <p style="margin:0;padding:28px 0;font-size:15px;line-height:24px;color:var(--text-toned);border-block-start:1px solid var(--border)">{{sec.emptyText}}</p>
+          </sc-if>
+        </section>
+      </sc-for>
+
+      <!-- ===== Collections (discover) ===== -->
+      <sc-if value="{{isDiscover}}" hint-placeholder-val="{{yes}}">
+        <section aria-labelledby="cl-title" style="display:flex;flex-direction:column;gap:20px">
+          <h2 id="cl-title" style="margin:0;font-size:22px;line-height:30px;font-weight:700;color:var(--text-hi)">مجموعات مختارة</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:24px">
+            <sc-for list="{{collections}}" as="co" hint-placeholder-count="3">
+              <button type="button" onClick="{{co.open}}" style="display:flex;flex-direction:column;padding:0;border:1px solid var(--border);border-radius:20px;overflow:hidden;background:var(--bg);cursor:pointer;text-align:start;font-family:inherit;color:inherit;box-shadow:var(--shadow-card)">
+                <span aria-hidden="true" style="{{co.art}}">
+                  <sc-for list="{{co.icons}}" as="ic" hint-placeholder-count="5">
+                    <span style="{{ic.style}}"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="{{ic.glyph}}"><path d="{{ic.path}}"></path></svg></span>
+                  </sc-for>
+                </span>
+                <span style="padding:18px 22px 22px;display:flex;flex-direction:column;gap:6px">
+                  <span style="font-size:12px;line-height:18px;font-weight:600;color:var(--secondary)">{{co.eyebrow}}</span>
+                  <span style="font-size:19px;line-height:28px;font-weight:700;color:var(--text-hi)">{{co.title}}</span>
+                  <span style="font-size:14px;line-height:22px;color:var(--text-toned)">{{co.desc}}</span>
+                </span>
+              </button>
+            </sc-for>
+          </div>
+        </section>
+      </sc-if>
+
+      <!-- ===== Categories ===== -->
+      <sc-if value="{{showCategories}}" hint-placeholder-val="{{yes}}">
+        <section aria-labelledby="ct-title" style="display:flex;flex-direction:column;gap:12px">
+          <sc-if value="{{isDiscover}}" hint-placeholder-val="{{yes}}">
+            <h2 id="ct-title" style="margin:0;font-size:22px;line-height:30px;font-weight:700;color:var(--text-hi)">تصفّح حسب الفئة</h2>
+          </sc-if>
+          <ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(196px,100%),1fr));column-gap:28px">
+            <sc-for list="{{categories}}" as="ct" hint-placeholder-count="8">
+              <li style="border-block-start:1px solid var(--border)">
+                <button type="button" onClick="{{ct.open}}" style="width:100%;display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 0;border:none;background:transparent;cursor:pointer;text-align:start;font-family:inherit;color:inherit">
+                  <span style="{{ct.tile}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="{{ct.glyph}}"><path d="{{ct.icon}}"></path></svg></span>
+                  <span style="flex:1;min-width:0;display:flex;flex-direction:column">
+                    <span style="font-size:15px;line-height:22px;font-weight:600;color:var(--text-hi)">{{ct.title}}</span>
+                    <span style="font-size:12px;line-height:18px;color:var(--text-muted)">{{ct.count}}</span>
+                  </span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke:var(--text-muted);flex:none"><path d="m15 18-6-6 6-6"></path></svg>
+                </button>
+              </li>
+            </sc-for>
+          </ul>
+        </section>
+      </sc-if>
+
+      <span aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">{{announce}}</span>
+    </main>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["light","dark"],"default":"light","section":"المظهر"},"view":{"editor":"enum","options":["discover","detail"],"default":"discover","section":"الصفحة"},"ext":{"editor":"enum","options":["customer-journey","survey-manager","task-manager","advanced-todo"],"default":"customer-journey","section":"الصفحة"},"$preview":{"width":1280,"height":2080}}'>
+const LOGO_BLACK = 'assets/4e623b9718c7a74868b4879d43d1a7f8.svg';
+const LOGO_WHITE = 'assets/d1f6c5227d268f83dab621e98cb5f539.svg';
+const LIGHT = {
+  canvas: '#f9fafb', bg: '#ffffff', bgMuted: '#f9fafb', bgElevated: '#f3f4f6',
+  border: '#e5e7eb', borderMuted: '#f3f4f6', borderAccented: '#d1d5db',
+  text: '#374151', textHi: '#111827', textToned: '#4b5563', textMuted: '#58606e',
+  primary: '#4f46e5', primarySolid: '#4f46e5', primarySoft: '#eaeeff', selectedBg: '#f5f6ff', selectedBorder: '#b0bafb',
+  secondary: '#006270', secondarySoft: '#e9f1f3', secondaryBorder: '#b8d6dc',
+  success: '#065f46', warning: '#92400e', error: '#a52421',
+  heroBg: '#1e1b4b', heroText: '#ffffff', heroToned: '#c7d2fe', heroMuted: '#a5b4fc',
+  heroBorder: 'rgba(255,255,255,0.18)', heroChip: 'rgba(255,255,255,0.07)', heroAccent: '#93dae7',
+  saduGround: '#1e1b4b', saduMotif: '#ffffff', saduA: '#4f46e5', saduB: '#0697ab', saduThread: '#c53630',
+  shadowCard: '0 1px 2px 0 rgba(17,24,39,0.04)', shadowPop: '0 16px 32px -12px rgba(17,24,39,0.45)'
+};
+const DARK = {
+  canvas: '#0f0f12', bg: '#16171a', bgMuted: '#1b1c1f', bgElevated: '#222326',
+  border: '#27272b', borderMuted: '#1e1f22', borderAccented: '#393a3f',
+  text: '#dddee1', textHi: '#f4f5f7', textToned: '#c3c4c8', textMuted: '#a0a1a7',
+  primary: '#818cf8', primarySolid: '#4f46e5', primarySoft: '#212330', selectedBg: '#1b1d25', selectedBorder: '#414673',
+  secondary: '#66c6d8', secondarySoft: '#1e292d', secondaryBorder: '#2c4a52',
+  success: '#34d399', warning: '#fbbf24', error: '#ff8b7e',
+  heroBg: '#121320', heroText: '#f4f5f7', heroToned: '#c3c4c8', heroMuted: '#a0a1a7',
+  heroBorder: '#393a3f', heroChip: 'rgba(255,255,255,0.05)', heroAccent: '#66c6d8',
+  saduGround: '#16171a', saduMotif: '#e0e7ff', saduA: '#6366f1', saduB: '#37b0c4', saduThread: '#ec5c51',
+  shadowCard: 'none', shadowPop: '0 16px 32px -12px rgba(0,0,0,0.6)'
+};
+function tokenVars(t) {
+  return Object.keys(t).map((k) => '--' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()) + ':' + t[k]).join(';');
+}
+
+const ORG = 'أمانة العاصمة المقدسة';
+const NAV_GROUPS = [
+  { title: 'عام', items: [
+    { label: 'التطبيقات', href: 'Apps.dc.html', icon: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' },
+    { label: 'لوحة التحكم', href: 'Home.dc.html', icon: 'M3 3v18h18M7 15v3M12 10v8M17 6v12' },
+    { label: 'اسأل مؤشرات', href: 'ChatStart.dc.html', icon: 'M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 0 1 3.6 11.5 8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z' },
+    { label: 'الاستبيانات', href: 'SurveyCreate.dc.html', icon: 'M9 3h6v3H9zM6 5h2v2h8V5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z' },
+    { label: 'التحليلات', href: 'DashboardFree.dc.html', icon: 'M21 12a9 9 0 1 1-9-9v9h9Z' },
+    { label: 'منشئ اللوحات', href: 'DashboardBuilder.dc.html', icon: 'M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z' },
+    { label: 'التقارير', href: 'ReportBuilder.dc.html', icon: 'M4 3h11l5 5v13H4zM15 3v5h5M8 13h8M8 17h5' },
+    { label: 'التخطيط الميداني', href: 'TeamPlanning.dc.html', icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9' }
+  ]},
+  { title: 'الصلاحيات', items: [
+    { label: 'إدارة المنصّة', href: 'EnterpriseAdmin.dc.html', icon: 'M12 3 4 7v6c0 4.4 3.4 7.6 8 8 4.6-.4 8-3.6 8-8V7l-8-4ZM9.5 12l1.8 1.8 3.5-3.5' },
+    { label: 'متجر الإضافات', href: 'Marketplace.dc.html', icon: 'M20.5 7.3 12 12l-8.5-4.7M12 22V12M20.5 16.7v-9.4a1 1 0 0 0-.5-.87l-7.5-4.16a1 1 0 0 0-1 0L4 6.43a1 1 0 0 0-.5.87v9.4a1 1 0 0 0 .5.87l7.5 4.16a1 1 0 0 0 1 0l7.5-4.16a1 1 0 0 0 .5-.87Z' },
+    { label: 'الاشتراك والفوترة', href: 'Billing.dc.html', icon: 'M3 10h18M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7 15h4' },
+    { label: 'الإعدادات', href: 'Settings.dc.html', icon: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19.4 15a1.7 1.7 0 0 0 .34 1.87a2 2 0 1 1-2.83 2.83a1.7 1.7 0 0 0-2.87 1.22V21a2 2 0 1 1-4 0a1.7 1.7 0 0 0-2.87-1.22a2 2 0 1 1-2.83-2.83A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4a1.7 1.7 0 0 0 1.22-2.87a2 2 0 1 1 2.83-2.83A1.7 1.7 0 0 0 10 3a2 2 0 1 1 4 0a1.7 1.7 0 0 0 2.87 1.22a2 2 0 1 1 2.83 2.83A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z' }
+  ]}
+];
+const MAIN_LIGHT = {
+  canvas: '#f9fafb', bg: '#ffffff', bgMuted: '#f9fafb', bgElevated: '#f3f4f6', bgAccented: '#e5e7eb',
+  border: '#e5e7eb', borderMuted: '#f3f4f6', borderAccented: '#d1d5db',
+  text: '#374151', textHi: '#111827', textToned: '#4b5563', textMuted: '#58606e',
+  primary: '#4f46e5', primaryFill: '#4f46e5', primarySoft: 'rgba(79,70,229,0.10)',
+  primaryTint: 'rgba(79,70,229,0.05)', neutralSoft: '#f3f4f6',
+  success: '#065f46', successSoft: 'rgba(6,95,70,0.10)',
+  warning: '#92400e', warningSoft: 'rgba(146,64,14,0.10)', warningRing: 'rgba(146,64,14,0.25)',
+  error: '#a52421', errorSoft: 'rgba(165,36,33,0.10)', errorRing: 'rgba(165,36,33,0.30)',
+  info: '#1d4ed8', infoSoft: 'rgba(29,78,216,0.10)',
+  scrim: 'rgba(17,24,39,0.45)',
+  shadowCard: '0 1px 2px 0 rgba(17,24,39,0.04)',
+  shadowPop: '0 12px 32px -8px rgba(17,24,39,0.22), 0 2px 8px -2px rgba(17,24,39,0.10)'
+};
+const MAIN_DARK = {
+  canvas: '#0f0f12', bg: '#16171a', bgMuted: '#1b1c1f', bgElevated: '#222326', bgAccented: '#2f3034',
+  border: '#27272b', borderMuted: '#1e1f22', borderAccented: '#393a3f',
+  text: '#dddee1', textHi: '#f4f5f7', textToned: '#c3c4c8', textMuted: '#a0a1a7',
+  primary: '#818cf8', primaryFill: '#4f46e5', primarySoft: 'rgba(129,140,248,0.14)',
+  primaryTint: 'rgba(129,140,248,0.07)', neutralSoft: '#222326',
+  success: '#34d399', successSoft: 'rgba(52,211,153,0.14)',
+  warning: '#fbbf24', warningSoft: 'rgba(251,191,36,0.14)', warningRing: 'rgba(251,191,36,0.30)',
+  error: '#ff8b7e', errorSoft: 'rgba(255,139,126,0.14)', errorRing: 'rgba(255,139,126,0.30)',
+  info: '#60a5fa', infoSoft: 'rgba(96,165,250,0.14)',
+  scrim: 'rgba(0,0,0,0.60)',
+  shadowCard: 'none',
+  shadowPop: '0 12px 32px -8px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.05)'
+};
+
+const I = {
+  check: 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9',
+  doc: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M9 13h6M9 17h6',
+  journey: 'M3 17c4 0 5-10 9-10s5 6 9 6M3 21h18M5 5h.01',
+  kanban: 'M4 6h16M4 12h10M4 18h7M18 15l2 2 4-4',
+  chart: 'M3 3v18h18M7 15v3M12 10v8M17 6v12',
+  pie: 'M12 3a9 9 0 1 0 9 9h-9V3Z',
+  spark: 'M12 3v3M18.4 5.6l-2.1 2.1M21 12h-3M12 18v3M6 12H3M5.6 5.6l2.1 2.1',
+  shield: 'M12 3 4 7v6c0 4.4 3.4 7.6 8 8 4.6-.4 8-3.6 8-8V7l-8-4Z',
+  plug: 'M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4',
+  link: 'M21 12.5 12.5 21a5 5 0 0 1-7-7l8.5-8.5a3.5 3.5 0 0 1 5 5L10.5 19a2 2 0 0 1-3-3l8-8',
+  chat: 'M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 0 1 3.6 11.5 8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z',
+  mail: 'M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l9 6 9-6',
+  bell: 'M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M13.7 21a2 2 0 0 1-3.4 0',
+  phone: 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.3-1.4a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z',
+  map: 'M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2ZM9 4v14M15 6v14',
+  scan: 'M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10',
+  pen: 'M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z',
+  copy: 'M8 8h11a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1ZM4 16V4a1 1 0 0 1 1-1h11',
+  archive: 'M21 8v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8M2 3h20v5H2zM10 12h4',
+  globe: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM3 12h18M12 3c2.5 2.5 3.5 5.6 3.5 9S14.5 18.5 12 21c-2.5-2.5-3.5-5.6-3.5-9S9.5 5.5 12 3Z',
+  calendar: 'M8 2v4M16 2v4M3 9h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z',
+  access: 'M12 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM4 9h16M12 9v6M8 21l4-6 4 6',
+  coins: 'M12 2c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3ZM4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',
+  receipt: 'M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6',
+  wallet: 'M3 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4H16a2 2 0 0 1 0-4h5',
+  tag: 'M20.6 13.4 12 22l-9-9V3h10l7.6 7.6a2 2 0 0 1 0 2.8ZM7.5 7.5h.01',
+  filter: 'M3 4h18l-7 8v7l-4 2v-9L3 4Z',
+  mic: 'M9 2h6v11a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v4',
+  db: 'M3 5c0-1.7 4-3 9-3s9 1.3 9 3-4 3-9 3-9-1.3-9-3ZM3 5v14c0 1.7 4 3 9 3s9-1.3 9-3V5',
+  flow: 'M4 4h6v6H4zM14 14h6v6h-6zM10 7h4a2 2 0 0 1 2 2v5',
+  star: 'm12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1L12 2Z',
+  split: 'M7 4 3 8l4 4M3 8h13a4 4 0 0 1 0 8M17 20l4-4-4-4',
+  lang: 'M4 5h10M9 3v2c0 5-2.5 8-6 9M7 11c1.5 3 4 5 7 6M13 21l5-11 5 11M15.5 17h6',
+  zaki: 'M12 3l9 9-9 9-9-9ZM9.5 11v2M14.5 11v2'
+};
+const EXT = [
+  { title: 'مدير الاستبيانات', slug: 'survey-manager', cat: 'التحليلات', plan: 'مجاني', pro: false, real: true, ver: '2.1.0', size: '3.4 م.ب', page: 'SurveyCreate.dc.html', icon: I.doc,
+    desc: 'يدير استبيانات جهتك وتسليماتها في مكان واحد، ويُثبَّت تلقائيًا عند التهيئة.' },
+  { title: 'تحليل المشاعر', slug: 'arabic-sentiment', cat: 'التحليلات', plan: 'اشتراك شهري', pro: true, real: false, icon: I.spark,
+    desc: 'يصنّف الإجابات المفتوحة إلى إيجابي وسلبي ومحايد، ويفهم اللهجات الخليجية والحجازية.' },
+  { title: 'جودة الردود', slug: 'response-quality', cat: 'التحليلات', plan: 'مجاني', pro: false, real: false, icon: I.shield,
+    desc: 'يرصد الردود السريعة وخطوط الاستقامة والتكرار، ويرفع علمًا على التسليمات المشبوهة.' },
+  { title: 'كاشف تحيّز العيّنة', slug: 'sample-bias', cat: 'التحليلات', plan: 'اشتراك شهري', pro: true, real: false, icon: I.pie,
+    desc: 'يقارن توزيع العيّنة بإحصاءات السكان الرسمية ويقترح أوزان ترجيح لكل شريحة.' },
+  { title: 'طبقة Cube الدلالية', slug: 'cube-semantic', cat: 'التحليلات', plan: 'حسب العقد', pro: true, real: false, icon: I.db,
+    desc: 'مقاييس وأبعاد موحّدة فوق مستودع البيانات، تقرأ منها اللوحات والتقارير معًا.' },
+  { title: 'مدير المهام', slug: 'task-manager', cat: 'الإنتاجية', plan: 'مجاني', pro: false, real: true, ver: '1.7.3', size: '2.9 م.ب', page: 'PageTasks.dc.html', icon: I.check,
+    desc: 'مهام ومهام فرعية وتتبّع للوقت، مع تحديث لحظي يراه الفريق كله.' },
+  { title: 'المهام المتقدّمة برو', slug: 'advanced-todo', cat: 'الإنتاجية', plan: 'اشتراك شهري', pro: true, real: true, ver: '3.0.1', size: '5.6 م.ب', page: 'PageTodoPro.dc.html', icon: I.kanban,
+    desc: 'أولويات ومهام متكرّرة ولوحة كانبان وتعاون الفريق.' },
+  { title: 'مكتبة القوالب', slug: 'template-library', cat: 'الإنتاجية', plan: 'مجاني', pro: false, real: false, icon: I.copy,
+    desc: 'استبيانات جاهزة بالعربية: رضا المستفيدين، ومقابلة الخروج، وتقييم الخدمة، والتفتيش الميداني.' },
+  { title: 'التقويم الميداني', slug: 'field-calendar', cat: 'الإنتاجية', plan: 'مجاني', pro: false, real: false, icon: I.calendar,
+    desc: 'جدولة زيارات الفرق على تقويم هجري وميلادي، مع تنبيهات قبل الزيارة.' },
+  { title: 'سير الاعتماد', slug: 'approval-flow', cat: 'الإنتاجية', plan: 'اشتراك شهري', pro: true, real: false, icon: I.flow,
+    desc: 'مراحل اعتماد متعددة للاستبيان قبل النشر، بتوقيع وتعليق لكل مرحلة.' },
+  { title: 'رحلة المتعامل', slug: 'customer-journey', cat: 'التسويق', plan: 'مجاني', pro: false, real: true, ver: '1.3.0', size: '4.2 م.ب', page: 'PageJourney.dc.html', icon: I.journey,
+    desc: 'مراحل ونقاط تماس لكل قناة، مع CSAT وNPS وCES ونقاط التسرّب لكل مرحلة.' },
+  { title: 'حملات NPS الدورية', slug: 'nps-campaigns', cat: 'التسويق', plan: 'اشتراك شهري', pro: true, real: false, icon: I.star,
+    desc: 'إطلاق NPS كل ربع تلقائيًا، وتتبّع المروّجين والمنتقدين، وإغلاق الحلقة مع المنتقدين.' },
+  { title: 'شرائح الجمهور', slug: 'audience-segments', cat: 'التسويق', plan: 'اشتراك شهري', pro: true, real: false, icon: I.filter,
+    desc: 'بناء شرائح من خصائص المستجيبين وسلوكهم، واستهدافها باستبيان مختلف.' },
+  { title: 'صفحة هبوط للاستبيان', slug: 'survey-landing', cat: 'التسويق', plan: 'مجاني', pro: false, real: false, icon: I.tag,
+    desc: 'صفحة عامة بهوية الجهة ورمز QR ورابط قصير، مع عدّاد للمشاركات.' },
+  { title: 'النفاذ الوطني الموحّد', slug: 'nafath-verify', cat: 'التكامل', plan: 'حسب العقد', pro: true, real: false, icon: I.shield,
+    desc: 'توثيق هوية المستجيب قبل التعبئة للاستبيانات التي تتطلّب هوية مؤكّدة.' },
+  { title: 'مزامنة Directus', slug: 'directus-sync', cat: 'التكامل', plan: 'مجاني', pro: false, real: false, icon: I.plug,
+    desc: 'مزامنة المجموعات والحقول بين Directus الجهة ومجموعات الاستبيانات.' },
+  { title: 'خطّافات الويب والأحداث', slug: 'event-hooks', cat: 'التكامل', plan: 'مجاني', pro: false, real: false, icon: I.link,
+    desc: 'إرسال كل تسليم جديد إلى نظامك فور وصوله، مع إعادة محاولة وسجل تسليم.' },
+  { title: 'موصّل Power BI', slug: 'powerbi-connector', cat: 'التكامل', plan: 'اشتراك شهري', pro: true, real: false, icon: I.chart,
+    desc: 'مصدر بيانات مباشر للوحات Power BI القائمة لدى الجهة، دون تصدير يدوي.' },
+  { title: 'جسر الأنظمة المؤسسية', slug: 'erp-bridge', cat: 'التكامل', plan: 'حسب العقد', pro: true, real: false, icon: I.flow,
+    desc: 'ربط أوامر العمل والبدلات بأنظمة الموارد المؤسسية عبر واجهة REST موقّعة.' },
+  { title: 'واتساب للأعمال', slug: 'whatsapp-business', cat: 'التواصل', plan: 'اشتراك شهري', pro: true, real: false, icon: I.chat,
+    desc: 'إرسال رابط الاستبيان وتذكيراته عبر واتساب، وقراءة الردود داخل المحادثة نفسها.' },
+  { title: 'بوابة الرسائل النصية', slug: 'sms-gateway', cat: 'التواصل', plan: 'اشتراك شهري', pro: true, real: false, icon: I.phone,
+    desc: 'رسائل قصيرة عبر مزوّد محلي معتمد، مع اسم مُرسِل الجهة وتتبّع التسليم.' },
+  { title: 'البريد الجماعي', slug: 'email-campaigns', cat: 'التواصل', plan: 'مجاني', pro: false, real: false, icon: I.mail,
+    desc: 'دعوات وتذكيرات بالبريد بقوالب عربية، مع معدّلات الفتح والنقر.' },
+  { title: 'الإشعارات الفورية', slug: 'push-notify', cat: 'التواصل', plan: 'مجاني', pro: false, real: false, icon: I.bell,
+    desc: 'تنبيه الجامعين الميدانيين بأمر عمل جديد أو تسليم مرفوض يحتاج إعادة.' },
+  { title: 'الاستبيان الهاتفي', slug: 'call-center', cat: 'التواصل', plan: 'حسب العقد', pro: true, real: false, icon: I.mic,
+    desc: 'تعبئة الاستبيان أثناء المكالمة مع سكربت للموظف وتسجيل مرفق بالتسليم.' },
+  { title: 'ماسح بطاقة نسك', slug: 'nusuk-card-scan', cat: 'الأدوات', plan: 'اشتراك شهري', pro: true, real: false, icon: I.scan,
+    desc: 'قراءة بطاقة نسك بالكاميرا وتعبئة بيانات ضيف الرحمن تلقائيًا في الاستمارة.' },
+  { title: 'حدود الأحياء GIS', slug: 'gis-boundaries', cat: 'الأدوات', plan: 'مجاني', pro: false, real: false, icon: I.map,
+    desc: 'طبقة حدود أحياء الأمانة فوق خدمة الخرائط، لإسناد كل تسليم إلى حيّه.' },
+  { title: 'التوقيع الرقمي', slug: 'e-signature', cat: 'الأدوات', plan: 'اشتراك شهري', pro: true, real: false, icon: I.pen,
+    desc: 'توقيع المستجيب أو المفتّش على الاستمارة، مع بصمة زمنية وتحقّق لاحق.' },
+  { title: 'مزيل التكرار', slug: 'dedupe', cat: 'الأدوات', plan: 'مجاني', pro: false, real: false, icon: I.split,
+    desc: 'يكشف التسليمات المكرّرة بمطابقة الجوال والاسم والموقع، ويدمجها بقرارك.' },
+  { title: 'الأرشفة والتصدير', slug: 'archive-export', cat: 'الأدوات', plan: 'مجاني', pro: false, real: false, icon: I.archive,
+    desc: 'تصدير مجدول إلى تخزين الجهة، وأرشفة الاستبيانات المغلقة مع مرفقاتها.' },
+  { title: 'الترجمة الآلية', slug: 'ai-translate', cat: 'التعريب', plan: 'اشتراك شهري', pro: true, real: false, icon: I.lang,
+    desc: 'يملأ ترجمات الاستبيان إلى الإنجليزية والأردية والإندونيسية، وتبقى المراجعة بيدك.' },
+  { title: 'اللهجات المحلية', slug: 'gulf-dialects', cat: 'التعريب', plan: 'مجاني', pro: false, real: false, icon: I.chat,
+    desc: 'يقترح صياغة السؤال بلهجة مفهومة للمستجيب المحلي بدل العربية الفصحى الجامدة.' },
+  { title: 'التقويم الهجري والأرقام', slug: 'hijri-calendar', cat: 'التعريب', plan: 'مجاني', pro: false, real: false, icon: I.globe,
+    desc: 'حقول تاريخ بتقويم أم القرى، وضبط الأرقام العربية والهندية في العرض والتصدير.' },
+  { title: 'حزمة الوصول الشامل', slug: 'a11y-pack', cat: 'التعريب', plan: 'مجاني', pro: false, real: false, icon: I.access,
+    desc: 'قارئ شاشة عربي، ووضع تباين عالٍ، وخط أكبر، وتنقّل كامل بلوحة المفاتيح.' },
+  { title: 'مكافآت المستجيبين', slug: 'respondent-rewards', cat: 'المالية', plan: 'اشتراك شهري', pro: true, real: false, icon: I.coins,
+    desc: 'صرف مكافأة أو قسيمة عند إكمال الاستبيان، مع سقف للميزانية وكشف صرف.' },
+  { title: 'بدلات الجامعين', slug: 'field-allowances', cat: 'المالية', plan: 'اشتراك شهري', pro: true, real: false, icon: I.wallet,
+    desc: 'احتساب بدل الجامع من أوامر العمل المنجزة والمسافة، وتصدير مسيّر الصرف.' },
+  { title: 'الفوترة الضريبية', slug: 'zatca-invoicing', cat: 'المالية', plan: 'حسب العقد', pro: true, real: false, icon: I.receipt,
+    desc: 'فواتير متوافقة مع «فاتورة» للخدمات التي تبيعها الجهة عبر استبياناتها.' },
+  { title: 'مراقبة أسعار السوق', slug: 'price-monitor', cat: 'المالية', plan: 'مجاني', pro: false, real: false, icon: I.chart,
+    desc: 'نموذج رصد أسعار جاهز بسلة سلع، ومؤشر تغيّر أسبوعي لكل سوق.' }
+];
+const CATEGORIES = ['التحليلات', 'الإنتاجية', 'التسويق', 'التكامل', 'التواصل', 'الأدوات', 'التعريب', 'المالية'];
+const INDIGO_CATS = ['التحليلات', 'التسويق', 'التواصل', 'التعريب'];
+const BASE_PERMS = [
+  { label: 'قراءة استبيانات جهتك وتسليماتها', icon: I.doc },
+  { label: 'إضافة صفحتها إلى قائمة التطبيقات', icon: I.flow },
+  { label: 'إضافة أدواتها إلى «اسأل مؤشرات»', icon: I.chat }
+];
+const CAT_PERM = {
+  'التحليلات': { label: 'قراءة مستودع البيانات، للقراءة فقط', icon: I.db },
+  'الإنتاجية': { label: 'إنشاء مهام وتعديلها باسم المستخدم', icon: I.check },
+  'التسويق': { label: 'إرسال دعوات إلى جهات الاتصال', icon: I.mail }
+};
+const AR = '٠١٢٣٤٥٦٧٨٩';
+const GOOD_KEY = 'EXTM-7K2P-9XQV-7F21';
+function validKey(k) {
+  const v = String(k || '').trim().toUpperCase();
+  return /^[A-Z0-9]{4}(-[A-Z0-9]{4}){3}$/.test(v) && v.indexOf('BAD') < 0;
+}
+function extWord(n) {
+  if (n === 0) return 'لا شيء';
+  if (n === 1) return 'إضافة واحدة';
+  if (n === 2) return 'إضافتان';
+  if (n <= 10) return n + ' إضافات';
+  return n + ' إضافة';
+}
+const DIA = 'transform:rotate(45deg);flex:none;box-sizing:border-box;';
+const TONE = { active: 'var(--success)', installed: 'var(--warning)', ready: 'var(--primary)', soon: 'var(--text-muted)' };
+
+const STORE_LIGHT = {
+  pillBg: '#eaeeff', pillText: '#4338ca', scrim: 'rgba(17,24,39,0.45)', secondarySoft: '#e9f1f3', secondaryBorder: '#b8d6dc',
+  shadowShot: '0 1px 2px rgba(17,24,39,0.06), 0 14px 32px -18px rgba(17,24,39,0.45)',
+  heroBg: '#1e1b4b', heroText: '#ffffff', heroToned: '#c7d2fe', heroMuted: '#a5b4fc', heroAccent: '#93dae7',
+  collTealA: '#e6f4f6', collTealB: '#c6e5eb', collIndA: '#eef0ff', collIndB: '#d7dcff', collSandA: '#f8f2e9', collSandB: '#ebdfca'
+};
+const STORE_DARK = {
+  pillBg: '#262947', pillText: '#a5b4fc', scrim: 'rgba(0,0,0,0.6)', secondarySoft: '#1e292d', secondaryBorder: '#2c4a52',
+  shadowShot: '0 14px 32px -18px rgba(0,0,0,0.8)',
+  heroBg: '#121320', heroText: '#f4f5f7', heroToned: '#c3c4c8', heroMuted: '#a0a1a7', heroAccent: '#66c6d8',
+  collTealA: '#15272b', collTealB: '#123a41', collIndA: '#1c1e33', collIndB: '#272a5c', collSandA: '#24211c', collSandB: '#352d21'
+};
+const HERO_BG = {
+  light: 'radial-gradient(70% 95% at 8% 100%, rgba(6,151,171,0.55) 0%, rgba(6,151,171,0) 70%), radial-gradient(55% 80% at 100% 0%, rgba(99,102,241,0.38) 0%, rgba(99,102,241,0) 70%), linear-gradient(160deg, #221f55 0%, #15123d 100%)',
+  dark: 'radial-gradient(70% 95% at 8% 100%, rgba(6,151,171,0.32) 0%, rgba(6,151,171,0) 70%), radial-gradient(55% 80% at 100% 0%, rgba(99,102,241,0.22) 0%, rgba(99,102,241,0) 70%), linear-gradient(160deg, #171833 0%, #0d0e1a 100%)'
+};
+const MAT = {
+  indigo: { bg: 'linear-gradient(145deg,#6d6af8 0%,#4f46e5 45%,#3730a3 100%)', fg: '#ffffff', ring: 'rgba(255,255,255,0.16)' },
+  teal: { bg: 'linear-gradient(145deg,#19b5c8 0%,#0697ab 40%,#006270 100%)', fg: '#ffffff', ring: 'rgba(255,255,255,0.16)' },
+  navy: { bg: 'linear-gradient(145deg,#3b3790 0%,#1e1b4b 100%)', fg: '#93dae7', ring: 'rgba(255,255,255,0.14)' },
+  white: { bg: 'linear-gradient(145deg,#ffffff 0%,#e9ecff 100%)', fg: '#4f46e5', ring: 'rgba(17,24,39,0.10)' },
+  mint: { bg: 'linear-gradient(145deg,#f2fbf9 0%,#cdeae5 100%)', fg: '#006270', ring: 'rgba(0,98,112,0.16)' },
+  sand: { bg: 'linear-gradient(145deg,#fcf7ef 0%,#eadbc1 100%)', fg: '#1e1b4b', ring: 'rgba(30,27,75,0.12)' },
+  lilac: { bg: 'linear-gradient(145deg,#f1f2ff 0%,#d3d8ff 100%)', fg: '#3730a3', ring: 'rgba(55,48,163,0.14)' },
+  ink: { bg: 'linear-gradient(145deg,#12707d 0%,#0a3940 100%)', fg: '#b9eef4', ring: 'rgba(255,255,255,0.14)' }
+};
+const CAT_MAT = { 'التحليلات': 'indigo', 'الإنتاجية': 'teal', 'التسويق': 'navy', 'التكامل': 'white', 'التواصل': 'mint', 'الأدوات': 'sand', 'التعريب': 'lilac', 'المالية': 'ink' };
+const EXT_MAT = { 'advanced-todo': 'navy', 'customer-journey': 'white', 'nps-campaigns': 'indigo', 'whatsapp-business': 'teal', 'dedupe': 'ink', 'gis-boundaries': 'teal' };
+const CAT_ICON = {
+  'التحليلات': 'M3 3v18h18M7 15v3M12 10v8M17 6v12', 'الإنتاجية': 'M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9',
+  'التسويق': 'm12 2 3.1 6.3 7 1-5 4.9 1.2 6.9L12 17.8 5.7 21l1.2-6.9-5-4.9 7-1L12 2Z', 'التكامل': 'M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4',
+  'التواصل': 'M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 0 1 3.6 11.5 8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z',
+  'الأدوات': 'M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4Z',
+  'التعريب': 'M4 5h10M9 3v2c0 5-2.5 8-6 9M7 11c1.5 3 4 5 7 6M13 21l5-11 5 11M15.5 17h6',
+  'المالية': 'M12 2c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3ZM4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6'
+};
+const SUB = {
+  'survey-manager': 'استبياناتك وتسليماتها في مكان واحد', 'arabic-sentiment': 'افهم ما يكتبه المستجيبون', 'response-quality': 'ردود موثوقة قبل التحليل',
+  'sample-bias': 'عيّنة تمثّل الناس فعلًا', 'cube-semantic': 'مقاييس واحدة لكل اللوحات', 'task-manager': 'مهام الفريق في مكان واحد',
+  'advanced-todo': 'كانبان وأولويات ومهام متكرّرة', 'template-library': 'استبيانات جاهزة بالعربية', 'field-calendar': 'زيارات الفرق على تقويم واحد',
+  'approval-flow': 'اعتماد الاستبيان قبل نشره', 'customer-journey': 'اعرف أين يتعثّر مراجعوك', 'nps-campaigns': 'قِس الولاء كل ربع تلقائيًا',
+  'audience-segments': 'استبيان مختلف لكل شريحة', 'survey-landing': 'صفحة ورمز QR لكل استبيان', 'nafath-verify': 'تحقّق من هوية المستجيب',
+  'directus-sync': 'مزامنة مستمرة مع Directus', 'event-hooks': 'كل تسليم يصل إلى نظامك', 'powerbi-connector': 'بياناتك في Power BI مباشرة',
+  'erp-bridge': 'اربط أوامر العمل بأنظمتك', 'whatsapp-business': 'استبيانك داخل المحادثة', 'sms-gateway': 'رسائل قصيرة باسم جهتك',
+  'email-campaigns': 'دعوات وتذكيرات بالبريد', 'push-notify': 'نبّه فرقك الميدانية فورًا', 'call-center': 'استبيان أثناء المكالمة',
+  'nusuk-card-scan': 'امسح بطاقة نسك بالكاميرا', 'gis-boundaries': 'كل تسليم في حيّه', 'e-signature': 'توقيع موثّق على الاستمارة',
+  'dedupe': 'لا تسليمات مكرّرة بعد اليوم', 'archive-export': 'أرشفة وتصدير مجدول', 'ai-translate': 'استبيانك بأربع لغات',
+  'gulf-dialects': 'أسئلة بلهجة يفهمها الناس', 'hijri-calendar': 'تقويم أم القرى والأرقام', 'a11y-pack': 'استبيان يصل إلى الجميع',
+  'respondent-rewards': 'كافئ من يكمل الاستبيان', 'field-allowances': 'بدلات الجامعين دون جداول', 'zatca-invoicing': 'فواتير متوافقة مع «فاتورة»',
+  'price-monitor': 'رصد أسعار السلع أسبوعيًا'
+};
+const SHOTS = {
+  'customer-journey': ['journey', 'stages', 'funnel'], 'survey-manager': ['surveys', 'builder'],
+  'task-manager': ['tasks', 'timer'], 'advanced-todo': ['kanban', 'recurring']
+};
+const TILE_SHOT = { 'survey-manager': 'surveys', 'task-manager': 'tasks', 'advanced-todo': 'kanban' };
+const LONG = {
+  'customer-journey': 'ترسم رحلة المتعامل كل مرحلة يمرّ بها المراجع، من لحظة وصوله إلى مغادرته، وتربط كل مرحلة بما قاله في استبياناتك. ترى في شاشة واحدة أين يرضى، وأين ينتظر طويلًا، وأين ينسحب قبل أن يُخدم.',
+  'survey-manager': 'المكان الذي تدير منه كل استبيانات جهتك: تنشئها، وتتابع حالتها، وتقرأ تسليماتها. تُثبَّت تلقائيًا عند تهيئة الجهة، وعليها تبني بقية الإضافات.',
+  'task-manager': 'حوّل ما تكشفه الاستبيانات إلى عمل يُنجز: مهام ومهام فرعية، لكل منها مسؤول وموعد، مع تتبّع للوقت وتحديث لحظي يراه الفريق كله.',
+  'advanced-todo': 'لمن يدير فرقًا أكبر: لوحة كانبان بأعمدة تخصّصها، وأولويات واضحة، ومهام تتكرّر وحدها، وتعليقات ومرفقات على كل مهمة.'
+};
+const FEATURES = {
+  'customer-journey': ['مراحل ونقاط تماس لكل قناة: الحضور، والهاتف، والتطبيق.', 'الرضا والولاء والجهد لكل مرحلة، مع اتجاهها عبر الأشهر.', 'نقاط الانسحاب: أين ينسحب المراجعون، وبأي نسبة.'],
+  'survey-manager': ['كل الاستبيانات وحالاتها وردودها في قائمة واحدة.', 'بناء الأسئلة بالسحب والإفلات، بأنواع جاهزة بالعربية.', 'منطق تخطٍّ وتفرّع للاستبيانات الطويلة.'],
+  'task-manager': ['مهام ومهام فرعية، لكل منها مسؤول وموعد.', 'مؤقّت لكل مهمة، وتقرير أسبوعي لوقت الفريق.', 'تحديث لحظي يراه كل من في الفريق.'],
+  'advanced-todo': ['لوحة كانبان بأعمدة تخصّصها لكل فريق.', 'أولويات واضحة، ومهام تتكرّر بالتقويم الهجري أو الميلادي.', 'تعليقات ومرفقات وتعاون على كل مهمة.']
+};
+const NEWS = {
+  'customer-journey': { when: 'قبل 6 أيام', items: ['مقياس الجهد CES لكل مرحلة، إلى جانب الرضا والولاء.', 'تنبيه حين ترتفع نسبة الانسحاب في أي مرحلة.'] },
+  'survey-manager': { when: 'قبل أسبوعين', items: ['تصدير الردود إلى Excel مع الحفاظ على اتجاه النص.', 'منطق التخطّي صار أسرع في الاستبيانات الطويلة.'] },
+  'task-manager': { when: 'قبل 3 أيام', items: ['المؤقّت يستمر بعد إغلاق الصفحة.', 'إصلاح ترتيب المهام الفرعية بعد السحب.'] },
+  'advanced-todo': { when: 'قبل شهر', items: ['أعمدة كانبان قابلة للتخصيص لكل فريق.', 'المهام المتكرّرة تدعم التقويم الهجري.'] }
+};
+const SOON_PICKS = ['whatsapp-business', 'arabic-sentiment', 'nps-campaigns', 'template-library', 'field-calendar', 'gis-boundaries', 'nafath-verify', 'powerbi-connector', 'ai-translate'];
+const COLLECTIONS = [
+  { id: 'field', eyebrow: 'مجموعة · 6 إضافات', title: 'لفرق الميدان', desc: 'لمن يجمع البيانات خارج المكتب: الجدولة، والخرائط، والمسح، والتوقيع.', tone: 'Teal',
+    items: ['field-calendar', 'gis-boundaries', 'nusuk-card-scan', 'push-notify', 'e-signature', 'field-allowances'] },
+  { id: 'visitors', eyebrow: 'مجموعة · 4 إضافات', title: 'لقياس رضا المراجعين', desc: 'من رحلة المراجع، إلى ولائه، إلى ما يكتبه بكلماته.', tone: 'Ind',
+    items: ['customer-journey', 'nps-campaigns', 'arabic-sentiment', 'response-quality'] },
+  { id: 'connect', eyebrow: 'مجموعة · 5 إضافات', title: 'لربط مؤشرات بأنظمتكم', desc: 'كل تسليم يصل إلى حيث تعملون: لوحاتكم، وأنظمتكم، والنفاذ الوطني.', tone: 'Sand',
+    items: ['event-hooks', 'powerbi-connector', 'directus-sync', 'erp-bridge', 'nafath-verify'] }
+];
+const WIDE_SLOTS = [[8, 22, 76, -8], [24, 50, 64, 6], [41, 16, 88, 4], [58, 52, 70, -5], [73, 18, 78, 7], [87, 54, 60, -6]];
+const ART_SLOTS = [[8, 18, 64, -8], [34, 8, 76, 4], [64, 20, 60, -5], [18, 58, 58, 6], [48, 54, 70, -4], [76, 58, 54, 8]];
+const STATE_LONG = { active: 'نشطة في جهتك', installed: 'مثبّتة، غير مفعّلة', ready: 'جاهزة للتثبيت', soon: 'قريبًا' };
+function bySlug(slug) { return EXT.find((e) => e.slug === slug); }
+function matOf(e) { return MAT[EXT_MAT[e.slug] || CAT_MAT[e.cat] || 'indigo']; }
+function iconStyle(e, size) {
+  const m = matOf(e);
+  return 'width:' + size + 'px;height:' + size + 'px;border-radius:' + Math.round(size * 0.235) + 'px;background:' + m.bg +
+    ';display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;box-shadow:inset 0 0 0 1px ' + m.ring + ',0 1px 2px rgba(17,24,39,0.10)';
+}
+function glyphStyle(e, size) { const m = matOf(e); const g = Math.round(size * 0.5); return 'width:' + g + 'px;height:' + g + 'px;stroke:' + m.fg; }
+function priceOf(e) { return e.plan === 'مجاني' ? 'مجانية' : e.plan; }
+function monthlyShort(e) { return e.plan === 'اشتراك شهري' ? 'حسب الطلب' : e.plan; }
+function countWord(n) { return n === 1 ? 'إضافة واحدة' : n === 2 ? 'إضافتان' : n <= 10 ? n + ' إضافات' : n + ' إضافة'; }
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const real = ['customer-journey', 'survey-manager', 'task-manager', 'advanced-todo'];
+    this.state = {
+      mode: null, view: props.view === 'detail' ? 'detail' : 'discover',
+      ext: real.indexOf(props.ext) >= 0 ? props.ext : 'customer-journey',
+      cat: null, coll: null, from: null, query: '',
+      installed: { 'survey-manager': true, 'task-manager': true }, active: { 'survey-manager': true }, notify: {}, busy: {},
+      confirm: null, key: GOOD_KEY, keyBad: false, announce: ''
+    };
+    this.timers = {};
+  }
+  componentWillUnmount() { Object.keys(this.timers).forEach((k) => clearTimeout(this.timers[k])); }
+  here() { return { view: this.state.query ? 'search' : this.state.view, cat: this.state.cat, coll: this.state.coll, query: this.state.query }; }
+  openDetail(slug, confirm) {
+    const s = this.state;
+    const from = s.view === 'detail' && !s.query ? s.from : this.here();
+    this.setState({ view: 'detail', ext: slug, from: from, query: '', confirm: confirm ? slug : null, key: GOOD_KEY, keyBad: false });
+  }
+  go(view, extra) { this.setState(Object.assign({ view: view, query: '', confirm: null, keyBad: false }, extra || {})); }
+  goBack() {
+    const f = this.state.from;
+    if (!f) { this.go('discover'); return; }
+    this.setState({ view: f.view === 'search' ? 'discover' : f.view, cat: f.cat, coll: f.coll, query: f.view === 'search' ? f.query : '', confirm: null, keyBad: false });
+  }
+  toggleNotify(slug) {
+    const m = Object.assign({}, this.state.notify);
+    m[slug] = !m[slug];
+    const e = bySlug(slug);
+    this.setState({ notify: m, announce: m[slug] ? 'سنبلغك حين تتوفّر ' + e.title + '.' : 'ألغينا الإشعار عن ' + e.title + '.' });
+  }
+  activate(slug) {
+    const act = Object.assign({}, this.state.active);
+    act[slug] = true;
+    this.setState({ active: act, announce: 'فُعّلت ' + bySlug(slug).title + '، وتظهر الآن في قائمة التطبيقات.' });
+  }
+  confirmInstall() {
+    const s = this.state;
+    const e = bySlug(s.confirm);
+    if (!e) return;
+    if (e.pro && !validKey(s.key)) { this.setState({ keyBad: true }); return; }
+    const busy = Object.assign({}, s.busy);
+    busy[e.slug] = 0;
+    this.setState({ busy: busy, confirm: null, keyBad: false, announce: 'جارٍ تثبيت ' + e.title + '…' });
+    const step = () => {
+      const b = Object.assign({}, this.state.busy);
+      const next = (b[e.slug] || 0) + 25;
+      if (next >= 100) {
+        delete b[e.slug];
+        const inst = Object.assign({}, this.state.installed);
+        inst[e.slug] = true;
+        this.setState({ busy: b, installed: inst, announce: 'ثُبّتت ' + e.title + ' في جهتك. فعّلها لتظهر لفريقك.' });
+        return;
+      }
+      b[e.slug] = next;
+      this.setState({ busy: b });
+      this.timers[e.slug] = setTimeout(step, 280);
+    };
+    this.timers[e.slug] = setTimeout(step, 280);
+  }
+  renderVals() {
+    return __frameLayer(this.__frameVals(), this);
+  }
+  __frameVals() {
+    const mode = this.state.mode ?? this.props.mode ?? 'light';
+    const mt = mode === 'dark' ? MAIN_DARK : MAIN_LIGHT;
+    const s = this.state;
+    const q = String(s.query || '').trim();
+    const v = q ? 'search' : s.view;
+    const stateOf = (e) => (!e.real ? 'soon' : s.active[e.slug] ? 'active' : s.installed[e.slug] ? 'installed' : 'ready');
+    const ring = (pct, size, inner) => 'display:block;width:' + size + 'px;height:' + size + 'px;border-radius:50%;background:radial-gradient(closest-side, ' + inner + ' 72%, transparent 74%), conic-gradient(var(--primary) ' + pct + '%, var(--pill-bg) 0)';
+
+    const actFor = (e, size) => {
+      const st = stateOf(e), notified = !!s.notify[e.slug], big = size === 'big', onHero = size === 'hero';
+      const btn = 'display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:' + (big ? 132 : 72) + 'px;padding:0;border:none;background:transparent;cursor:pointer;text-decoration:none;font-family:inherit';
+      const pillBase = 'display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:' + (big ? 46 : 32) + 'px;padding-inline:' + (big ? 30 : 16) + 'px;border-radius:999px;font-size:' + (big ? 16 : 14) + 'px;line-height:1;font-weight:700;white-space:nowrap;box-sizing:border-box;';
+      const tone = big ? 'background:var(--primary-solid);color:#ffffff' : onHero ? 'background:#ffffff;color:#1e1b4b' : 'background:var(--pill-bg);color:var(--pill-text)';
+      const o = { isLink: false, isButton: false, isBusy: false, label: '', href: '#', run: null, pressed: 'false', expanded: 'false', aria: '', btn: btn, pill: pillBase + tone, ring: '', caption: '', captionStyle: 'display:none' };
+      if (s.busy[e.slug] != null) {
+        o.isBusy = true; o.aria = 'جارٍ تثبيت ' + e.title;
+        o.ring = ring(s.busy[e.slug], big ? 34 : 26, onHero ? '#1b1846' : 'var(--canvas)');
+        return o;
+      }
+      if (st === 'active') { o.isLink = true; o.label = 'فتح'; o.href = e.page || '#'; o.aria = 'فتح ' + e.title; return o; }
+      if (st === 'installed') { o.isButton = true; o.label = 'تفعيل'; o.run = () => this.activate(e.slug); o.aria = 'تفعيل ' + e.title + ' في جهتك'; return o; }
+      if (st === 'ready') {
+        o.isButton = true; o.label = e.pro ? 'اشتراك' : 'تثبيت';
+        o.run = () => (s.view === 'detail' && s.ext === e.slug && !q ? this.setState({ confirm: s.confirm === e.slug ? null : e.slug, key: GOOD_KEY, keyBad: false }) : this.openDetail(e.slug, true));
+        o.aria = (e.pro ? 'شراء ترخيص وتثبيت ' : 'تثبيت ') + e.title;
+        o.expanded = s.confirm === e.slug ? 'true' : 'false';
+        if (e.pro && !big) { o.caption = 'شهريًا'; o.captionStyle = 'font-size:11px;line-height:14px;margin-top:-4px;color:' + (onHero ? 'var(--hero-muted)' : 'var(--text-muted)'); }
+        return o;
+      }
+      if (e.plan === 'حسب العقد') { o.isLink = true; o.label = 'تواصل'; o.href = 'ContactSales.dc.html'; o.aria = 'تواصل مع المبيعات بشأن ' + e.title; return o; }
+      o.isButton = true; o.label = notified ? 'سنبلغك' : 'أبلغني'; o.pressed = notified ? 'true' : 'false';
+      o.run = () => this.toggleNotify(e.slug);
+      o.aria = notified ? 'إلغاء الإشعار عن ' + e.title : 'أبلغني حين تتوفّر ' + e.title;
+      if (notified) o.pill = pillBase + 'background:var(--secondary-soft);color:var(--secondary)';
+      return o;
+    };
+    const lockup = (e, opts) => {
+      const st = stateOf(e);
+      const tone = { active: 'var(--success)', installed: 'var(--warning)', ready: 'var(--primary)', soon: 'var(--text-muted)' }[st];
+      const meta = st === 'ready' ? priceOf(e) : st === 'soon' ? (s.notify[e.slug] ? 'قريبًا · سنبلغك' : 'قريبًا') + ((opts && opts.cat) ? ' · ' + e.cat : '') : STATE_LONG[st];
+      return {
+        title: e.title, sub: SUB[e.slug] || e.desc, path: e.icon, icon: iconStyle(e, 56), glyph: glyphStyle(e, 56),
+        open: () => this.openDetail(e.slug, false),
+        meta: meta, metaStyle: 'font-size:12px;line-height:18px;font-weight:600;color:' + (st === 'soon' && s.notify[e.slug] ? 'var(--secondary)' : tone),
+        act: actFor(e, 'list')
+      };
+    };
+    const realFirst = (a, b) => (a.real === b.real ? 0 : a.real ? -1 : 1);
+
+    // detail
+    const pe = bySlug(s.ext) || EXT[0];
+    const pst = stateOf(pe);
+    const writeCard = {
+      'الإنتاجية': { title: 'تنشئ وتعدّل', icon: I.check, items: ['مهامّ باسم المستخدم الذي يطلبها'] },
+      'التسويق': { title: 'ترسل', icon: I.mail, items: ['دعوات إلى جهات الاتصال التي تختارها'] },
+      'التواصل': { title: 'ترسل', icon: I.chat, items: ['رسائل باسم جهتك، لمن تختارهم'] },
+      'المالية': { title: 'تصرف', icon: I.coins, items: ['مبالغ ضمن سقف تحدّده أنت'] },
+      'التكامل': { title: 'ترسل', icon: I.link, items: ['بيانات إلى الأنظمة التي تربطها بنفسك'] }
+    }[pe.cat] || { title: 'لا تعدّل', icon: I.shield, items: ['بيانات جهتك تبقى كما هي'] };
+    const p = {
+      title: pe.title, sub: SUB[pe.slug] || '', cat: pe.cat, path: pe.icon,
+      icon: iconStyle(pe, 128), glyph: glyphStyle(pe, 128),
+      openCat: () => this.go('category', { cat: pe.cat }),
+      act: actFor(pe, 'big'),
+      priceNote: pe.real ? (pe.pro ? 'شهريًا · بمفتاح ترخيص' : 'مجانية · دون ترخيص') : (pe.plan === 'حسب العقد' ? 'تُسعَّر ضمن عقد المؤسسة' : 'قريبًا · ' + priceOf(pe)),
+      stats: [
+        { label: 'السعر', value: pe.plan === 'مجاني' ? 'مجانية' : pe.plan === 'حسب العقد' ? 'بعقد' : monthlyShort(pe), note: pe.plan === 'مجاني' ? 'دون ترخيص' : pe.plan === 'حسب العقد' ? 'للمؤسسة' : 'شهريًا', dir: 'rtl' },
+        { label: 'الإصدار', value: pe.ver || '—', note: pe.real ? 'محدّثة' : 'لم تُطلق', dir: 'ltr' },
+        { label: 'الحجم', value: pe.size ? pe.size.replace(' م.ب', '') : '—', note: pe.size ? 'ميغابايت' : '', dir: 'ltr' },
+        { label: 'الفئة', value: pe.cat, note: countWord(EXT.filter((x) => x.cat === pe.cat).length), dir: 'rtl' },
+        { label: 'اللغة', value: 'العربية', note: 'والإنجليزية', dir: 'rtl' },
+        { label: 'الناشر', value: 'مؤشرات', note: 'ناشر موثّق', dir: 'rtl' }
+      ].map((st, i) => Object.assign(st, {
+        cell: 'display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 12px;text-align:center;min-width:0;' + (i ? 'border-inline-start:1px solid var(--border-muted)' : '')
+      })),
+      hasShots: !!SHOTS[pe.slug], shots: SHOTS[pe.slug] || [], isSoon: !pe.real,
+      desc: LONG[pe.slug] || pe.desc,
+      features: FEATURES[pe.slug] || [],
+      hasNews: !!NEWS[pe.slug], ver: pe.ver || '', newsWhen: NEWS[pe.slug] ? NEWS[pe.slug].when : '', news: NEWS[pe.slug] ? NEWS[pe.slug].items : [],
+      accessTitle: pe.real ? 'ما الذي تصل إليه' : 'ما الذي ستصل إليه',
+      access: [
+        { title: 'تقرأ', icon: I.doc, items: ['استبيانات جهتك وتسليماتها'].concat(pe.cat === 'التحليلات' ? ['مستودع البيانات، للقراءة فقط'] : []) },
+        { title: 'تضيف', icon: I.flow, items: ['صفحتها إلى قائمة التطبيقات', 'أدواتها إلى «اسأل مؤشرات»'] },
+        writeCard
+      ].map((ac) => Object.assign(ac, {
+        tile: 'width:40px;height:40px;border-radius:12px;background:var(--secondary-soft);display:flex;align-items:center;justify-content:center',
+        stroke: 'stroke:var(--secondary)'
+      })),
+      info: [
+        { k: 'الناشر', v: 'مؤشرات' }, { k: 'الفئة', v: pe.cat }, { k: 'الحجم', v: pe.size || '—' }, { k: 'الإصدار', v: pe.ver || 'لم تُطلق بعد', dir: pe.ver ? 'ltr' : 'rtl' },
+        { k: 'التوافق', v: 'مساحة العمل، و«اسأل مؤشرات»، وتطبيق الجوال' }, { k: 'اللغات', v: 'العربية والإنجليزية' },
+        { k: 'السعر', v: priceOf(pe) }, { k: 'الترخيص', v: pe.pro ? (pe.plan === 'حسب العقد' ? 'ضمن عقد المؤسسة' : 'مفتاح لكل جهة') : 'لا يحتاج ترخيصًا' }
+      ].map((r) => Object.assign({ dir: 'rtl' }, r))
+    };
+    const ce = s.confirm ? bySlug(s.confirm) : null;
+
+    // sections
+    let sections = [], listHead = null;
+    if (v === 'discover') {
+      sections = [{ title: 'قريبًا في المتجر', sub: 'اطلب إشعارًا بما يهمّك، ونبلغك حين يصبح جاهزًا للتثبيت.', hasMore: true, moreLabel: 'عرض الكل', more: () => this.go('soon'),
+        items: SOON_PICKS.map((sl) => lockup(bySlug(sl), { cat: true })) }];
+    } else if (v === 'detail') {
+      const rel = EXT.filter((x) => x.cat === pe.cat && x.slug !== pe.slug).sort(realFirst).slice(0, 3);
+      sections = [{ title: 'قد تفيدك أيضًا', sub: 'من فئة ' + pe.cat, hasMore: true, moreLabel: 'كل ' + pe.cat, more: () => this.go('category', { cat: pe.cat }), items: rel.map((x) => lockup(x)) }];
+    } else if (v === 'category') {
+      const list = EXT.filter((x) => x.cat === s.cat).sort(realFirst);
+      const rd = list.filter((x) => x.real).length;
+      listHead = { title: s.cat, sub: countWord(list.length) + (rd ? '، ' + (rd === 1 ? 'واحدة منها جاهزة الآن' : rd + ' منها جاهزة الآن') : '، كلها قادمة قريبًا'), hasIcon: true,
+        icon: CAT_ICON[s.cat], tile: 'width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none;background:' + MAT[CAT_MAT[s.cat]].bg + ';box-shadow:inset 0 0 0 1px ' + MAT[CAT_MAT[s.cat]].ring,
+        stroke: 'stroke:' + MAT[CAT_MAT[s.cat]].fg };
+      sections = [{ items: list.map((x) => lockup(x)) }];
+    } else if (v === 'collection') {
+      const co = COLLECTIONS.find((c) => c.id === s.coll) || COLLECTIONS[0];
+      const tone = co.tone.toLowerCase();
+      listHead = { title: co.title, sub: co.desc, hasIcon: false, hasArt: true,
+        art: 'position:relative;display:block;height:220px;margin-bottom:-12px;border-radius:24px;overflow:hidden;background:linear-gradient(160deg, var(--coll-' + tone + '-a), var(--coll-' + tone + '-b))',
+        icons: co.items.slice(0, 6).map((sl, i) => {
+          const e = bySlug(sl), slot = WIDE_SLOTS[i];
+          return { path: e.icon, glyph: glyphStyle(e, slot[2]), style: 'position:absolute;left:' + slot[0] + '%;top:' + slot[1] + '%;' + iconStyle(e, slot[2]) + ';transform:rotate(' + slot[3] + 'deg)' };
+        }) };
+      sections = [{ items: co.items.map((sl) => lockup(bySlug(sl), { cat: true })) }];
+    } else if (v === 'soon') {
+      const list = EXT.filter((x) => !x.real);
+      listHead = { title: 'قريبًا في المتجر', sub: list.length + ' إضافة نعمل عليها. اطلب إشعارًا بما يهمّك، ونبلغك حين يصبح جاهزًا.', hasIcon: false };
+      sections = [{ items: list.map((x) => lockup(x, { cat: true })) }];
+    } else if (v === 'mine') {
+      const mine = EXT.filter((x) => s.installed[x.slug] || s.busy[x.slug] != null);
+      const notified = EXT.filter((x) => s.notify[x.slug]);
+      listHead = { title: 'في جهتك', sub: 'ما ثبّتّه في ' + ORG + '، وما طلبت إشعارًا به.', hasIcon: false };
+      sections = [
+        { title: 'مثبّتة', sub: countWord(mine.length) + '، ' + (mine.filter((x) => s.active[x.slug]).length) + ' منها نشطة', items: mine.map((x) => lockup(x)) },
+        { title: 'طلبت إشعارًا بها', sub: 'نبلغك حين تصبح جاهزة.', items: notified.map((x) => lockup(x, { cat: true })), emptyText: 'لم تطلب إشعارًا بأي إضافة بعد. اضغط «أبلغني» بجانب أي إضافة قادمة.' }
+      ];
+    } else if (v === 'search') {
+      const list = EXT.filter((x) => x.title.indexOf(q) >= 0 || x.desc.indexOf(q) >= 0 || x.cat.indexOf(q) >= 0 || (SUB[x.slug] || '').indexOf(q) >= 0).sort(realFirst);
+      listHead = { title: 'نتائج «' + q + '»', sub: list.length ? countWord(list.length) : 'لا نتائج', hasIcon: false };
+      sections = [{ items: list.map((x) => lockup(x, { cat: true })), emptyText: 'لا إضافة تطابق «' + q + '». جرّب كلمة أخرى، أو تصفّح الفئات.' }];
+    } else if (v === 'categories') {
+      listHead = { title: 'الفئات', sub: 'ثماني فئات، من التحليلات إلى المالية.', hasIcon: false };
+    }
+    sections = sections.map((sec) => Object.assign({ title: '', sub: '', hasMore: false, moreLabel: '', more: null, emptyText: '' }, sec, {
+      hasHead: !!sec.title, isEmpty: sec.items.length === 0 && !!sec.emptyText
+    }));
+
+    const tabOf = (view) => (view === 'categories' || view === 'category' ? 'categories' : view === 'mine' ? 'mine' : 'discover');
+    const curTab = v === 'detail' ? tabOf(s.from ? s.from.view : 'discover') : tabOf(v);
+    const mineCount = EXT.filter((x) => s.installed[x.slug]).length;
+    const cj = bySlug('customer-journey');
+    const backTo = s.from ? s.from.view : 'discover';
+
+    return {
+      shell: tokenVars(Object.assign({}, mode === 'dark' ? DARK : LIGHT, mode === 'dark' ? STORE_DARK : STORE_LIGHT)) +
+        ";background:var(--canvas);color:var(--text);font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:22px;min-height:" + (s.view === 'detail' ? 1920 : 2040) + 'px',
+      logoSrc: mode === 'dark' ? LOGO_WHITE : LOGO_BLACK,
+      modeName: mode,
+      yes: true, no: false, org: ORG,
+      isDark: mode === 'dark', isLight: mode !== 'dark',
+      themeLabel: mode === 'dark' ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن',
+      toggleMode: () => this.setState({ mode: mode === 'dark' ? 'light' : 'dark' }),
+      planCard: 'margin-top:12px;background:' + mt.bgMuted + ';border:1px solid ' + mt.border +
+        ';border-radius:10px;padding:11px 12px;display:flex;flex-direction:column;gap:4px;',
+      sidebar: 'flex:1 1 240px;max-width:240px;background:' + mt.bg + ';border-inline-end:1px solid ' + mt.border +
+        ';padding:14px 10px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;',
+      brandRow: 'display:flex;align-items:center;gap:8px;padding:2px 6px 4px;',
+      hamburger: 'width:30px;height:30px;border-radius:8px;border:1px solid ' + mt.border + ';background:' + mt.bg +
+        ';color:' + mt.textToned + ';cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;margin-inline-start:auto;',
+      groupLabel: 'font-size:11px;line-height:16px;font-weight:600;letter-spacing:0.04em;color:' + mt.textMuted +
+        ';padding:10px 10px 4px;',
+      navGroups: NAV_GROUPS.map((g) => ({
+        title: g.title,
+        items: g.items.map((n) => {
+          const on = n.href === 'Marketplace.dc.html';
+          return {
+            label: n.label, href: n.href, icon: n.icon, current: on ? 'page' : 'false',
+            style: 'display:flex;align-items:center;gap:10px;height:38px;padding-inline:10px;border-radius:8px;font-size:13.5px;text-decoration:none;' +
+              (on ? 'background:' + mt.primarySoft + ';color:' + mt.primary + ';font-weight:500;box-shadow:inset 0 0 0 1px ' + mt.primary + ';'
+                : 'color:' + mt.text + ';')
+          };
+        })
+      })),
+      bottomBar: 'margin-top:4px;padding-top:10px;border-block-start:1px solid ' + mt.borderMuted +
+        ';display:flex;align-items:center;gap:6px;',
+      userBtn: 'flex:1;min-width:0;display:flex;align-items:center;gap:7px;height:34px;padding-inline:8px;border-radius:8px;font-size:12.5px;color:' +
+        mt.text + ';text-decoration:none;',
+      bottomIcon: 'width:34px;height:34px;border-radius:8px;border:none;background:transparent;color:' + mt.textToned +
+        ';cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;',
+      langBtn: 'height:34px;min-width:34px;padding-inline:8px;border-radius:8px;border:none;background:transparent;color:' +
+        mt.textToned + ";cursor:pointer;font-size:12.5px;font-weight:500;flex:none;font-family:'IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif",
+      planName: 'الخطة القياسية · تجربة',
+      planNote: 'إضافات الخطة المميّزة تعمل في وضع التجربة',
+
+      query: s.query,
+      onQuery: (ev) => this.setState({ query: (ev && ev.target && ev.target.value) || '', confirm: null }),
+      tabs: [{ id: 'discover', label: 'اكتشف' }, { id: 'categories', label: 'الفئات' }, { id: 'mine', label: 'في جهتك', count: mineCount }].map((tb) => {
+        const on = curTab === tb.id;
+        return {
+          label: tb.label, count: tb.count || '', current: on ? 'page' : 'false',
+          go: () => this.go(tb.id),
+          style: 'display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:10px;margin-block-end:-1px;border:none;border-block-end:2px solid ' + (on ? 'var(--text-hi)' : 'transparent') +
+            ';background:transparent;font-family:inherit;font-size:15px;cursor:pointer;' + (on ? 'color:var(--text-hi);font-weight:700' : 'color:var(--text-toned);font-weight:500'),
+          badge: tb.count ? 'font-size:12px;line-height:16px;font-weight:600;padding:1px 7px;border-radius:999px;background:var(--bg-elevated);color:var(--text-muted)' : 'display:none'
+        };
+      }),
+
+      isDiscover: v === 'discover',
+      heroStyle: 'position:relative;display:flex;flex-wrap:wrap;align-items:stretch;border-radius:24px;overflow:hidden;min-height:420px;background:' + HERO_BG[mode === 'dark' ? 'dark' : 'light'] + ';color:var(--hero-text)',
+      hero: { open: () => this.openDetail('customer-journey', false), icon: iconStyle(cj, 60), glyph: glyphStyle(cj, 60), path: cj.icon, meta: 'مجانية · التسويق', act: actFor(cj, 'hero') },
+      readyTiles: ['survey-manager', 'task-manager', 'advanced-todo'].map((sl) => {
+        const e = bySlug(sl);
+        return {
+          title: e.title, sub: SUB[sl], shot: TILE_SHOT[sl], path: e.icon, icon: iconStyle(e, 48), glyph: glyphStyle(e, 48),
+          aria: e.title + ': عرض التفاصيل', open: () => this.openDetail(sl, false), act: actFor(e, 'list')
+        };
+      }),
+
+      frameCrumb: v === 'detail' ? { root: 'متجر الإضافات', href: 'Marketplace.dc.html', current: pe.title } : null,
+      isDetail: v === 'detail',
+      backLabel: { discover: 'المتجر', category: s.from && s.from.cat ? s.from.cat : 'الفئة', collection: 'المجموعة', soon: 'قريبًا في المتجر', mine: 'في جهتك', search: 'نتائج البحث', categories: 'الفئات' }[backTo] || 'المتجر',
+      goBack: () => this.goBack(),
+      p: p,
+      confirmOpen: v === 'detail' && !!ce && ce.slug === pe.slug && pst === 'ready',
+      cf: ce ? {
+        title: (ce.pro ? 'شراء ترخيص وتثبيت ' : 'تثبيت ') + ce.title,
+        rows: [{ k: 'تُثبَّت في', v: ORG }, { k: 'السعر', v: priceOf(ce) }],
+        needsKey: !!ce.pro, confirmLabel: ce.pro ? 'تحقّق وثبّت' : 'تثبيت',
+        confirm: () => this.confirmInstall(), cancel: () => this.setState({ confirm: null, keyBad: false })
+      } : { title: '', rows: [], needsKey: false, confirmLabel: '', confirm: null, cancel: null },
+      key: s.key,
+      onKey: (ev) => this.setState({ key: (ev && ev.target && ev.target.value) || '', keyBad: false }),
+      keyBad: s.keyBad === true,
+      keyInvalid: s.keyBad ? 'true' : 'false',
+      keyStyle: 'width:100%;box-sizing:border-box;height:46px;padding-inline:12px;border-radius:10px;background:var(--bg-muted);color:var(--text-hi);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;letter-spacing:0.04em;border:1px solid ' +
+        (s.keyBad ? 'var(--error)' : 'var(--border-accented)'),
+
+      showListHead: !!listHead,
+      listHead: Object.assign({ title: '', sub: '', hasIcon: false, icon: '', tile: '', stroke: '', hasArt: false, art: '', icons: [] }, listHead || {}),
+      sections: sections,
+
+      collections: COLLECTIONS.map((co) => ({
+        eyebrow: co.eyebrow, title: co.title, desc: co.desc,
+        open: () => this.go('collection', { coll: co.id }),
+        art: 'position:relative;display:block;height:176px;overflow:hidden;background:linear-gradient(160deg, var(--coll-' + co.tone.toLowerCase() + '-a), var(--coll-' + co.tone.toLowerCase() + '-b))',
+        icons: co.items.slice(0, 6).map((sl, i) => {
+          const e = bySlug(sl), slot = ART_SLOTS[i];
+          return { path: e.icon, glyph: glyphStyle(e, slot[2]), style: 'position:absolute;left:' + slot[0] + '%;top:' + slot[1] + '%;' + iconStyle(e, slot[2]) + ';transform:rotate(' + slot[3] + 'deg)' };
+        })
+      })),
+
+      showCategories: v === 'discover' || v === 'categories',
+      categories: CATEGORIES.map((c) => {
+        const list = EXT.filter((x) => x.cat === c);
+        const rd = list.filter((x) => x.real).length;
+        return {
+          title: c, count: countWord(list.length) + (rd ? ' · ' + rd + ' جاهزة' : ''), icon: CAT_ICON[c],
+          tile: 'width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none;background:' + MAT[CAT_MAT[c]].bg + ';box-shadow:inset 0 0 0 1px ' + MAT[CAT_MAT[c]].ring,
+          glyph: 'stroke:' + MAT[CAT_MAT[c]].fg,
+          open: () => this.go('category', { cat: c })
+        };
+      }),
+      announce: s.announce
+    };
+  }
+}
+
+/* ---- app frame: the same sidebar and top bar in every theme ---- */
+const __FRAME_THEME = 'base';
+const __FRAME_CUR = "store";
+const __FRAME_CRUMB = {"root": "مساحة العمل", "href": "Home.dc.html", "current": "متجر الإضافات"};
+const __FRAME_MINI = false;
+const __FRAME_EDGE = false;
+const __FRAME_NAV = [
+ {
+  "title": "عام",
+  "items": [
+   {
+    "id": "apps",
+    "label": "التطبيقات",
+    "href": "Apps.dc.html",
+    "icon": "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"
+   },
+   {
+    "id": "home",
+    "label": "لوحة التحكم",
+    "href": "Home.dc.html",
+    "icon": "M3 3v18h18M7 15v3M12 10v8M17 6v12"
+   },
+   {
+    "id": "ask",
+    "label": "اسأل مؤشرات",
+    "href": "ChatStart.dc.html",
+    "icon": "M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 0 1 3.6 11.5 8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4Z",
+    "customLabel": "سعود",
+    "customIcon": "M12 3l9 9-9 9-9-9ZM9.5 11v2M14.5 11v2"
+   },
+   {
+    "id": "surveys",
+    "label": "الاستبيانات",
+    "href": "SurveyCreate.dc.html",
+    "icon": "M9 3h6v3H9zM6 5h2v2h8V5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z"
+   },
+   {
+    "id": "groups",
+    "label": "مجموعات الاستبيانات",
+    "href": "SurveyGroups.dc.html",
+    "icon": "M12 3 3 7.5 12 12l9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"
+   },
+   {
+    "id": "journeys",
+    "label": "رحلات المستخدمين",
+    "href": "Journeys.dc.html",
+    "icon": "M6 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"
+   },
+   {
+    "id": "analytics",
+    "label": "التحليلات",
+    "href": "DashboardFree.dc.html",
+    "icon": "M21 12a9 9 0 1 1-9-9v9h9Z"
+   },
+   {
+    "id": "builder",
+    "label": "منشئ اللوحات",
+    "href": "DashboardBuilder.dc.html",
+    "icon": "M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"
+   },
+   {
+    "id": "reports",
+    "label": "التقارير",
+    "href": "ReportBuilder.dc.html",
+    "icon": "M4 3h11l5 5v13H4zM15 3v5h5M8 13h8M8 17h5"
+   },
+   {
+    "id": "field",
+    "label": "التخطيط الميداني",
+    "href": "TeamPlanning.dc.html",
+    "icon": "M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.9"
+   }
+  ]
+ },
+ {
+  "title": "الصلاحيات",
+  "items": [
+   {
+    "id": "admin",
+    "label": "إدارة المنصّة",
+    "href": "EnterpriseAdmin.dc.html",
+    "icon": "M12 3 4 7v6c0 4.4 3.4 7.6 8 8 4.6-.4 8-3.6 8-8V7l-8-4ZM9.5 12l1.8 1.8 3.5-3.5"
+   },
+   {
+    "id": "store",
+    "label": "متجر الإضافات",
+    "href": "Marketplace.dc.html",
+    "icon": "M20.5 7.3 12 12l-8.5-4.7M12 22V12M20.5 16.7v-9.4a1 1 0 0 0-.5-.87l-7.5-4.16a1 1 0 0 0-1 0L4 6.43a1 1 0 0 0-.5.87v9.4a1 1 0 0 0 .5.87l7.5 4.16a1 1 0 0 0 1 0l7.5-4.16a1 1 0 0 0 .5-.87Z"
+   },
+   {
+    "id": "billing",
+    "label": "الاشتراك والفوترة",
+    "href": "Billing.dc.html",
+    "icon": "M3 10h18M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM7 15h4"
+   },
+   {
+    "id": "settings",
+    "label": "الإعدادات",
+    "href": "Settings.dc.html",
+    "icon": "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19.4 15a1.7 1.7 0 0 0 .34 1.87a2 2 0 1 1-2.83 2.83a1.7 1.7 0 0 0-2.87 1.22V21a2 2 0 1 1-4 0a1.7 1.7 0 0 0-2.87-1.22a2 2 0 1 1-2.83-2.83A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4a1.7 1.7 0 0 0 1.22-2.87a2 2 0 1 1 2.83-2.83A1.7 1.7 0 0 0 10 3a2 2 0 1 1 4 0a1.7 1.7 0 0 0 2.87 1.22a2 2 0 1 1 2.83 2.83A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4Z"
+   }
+  ]
+ }
+];
+const __FRAME_P = {
+  base: {
+    light: { nav: '#ffffff', navLine: '#e5e7eb', text: '#374151', hi: '#111827', muted: '#58606e', icon: '#6b7280', curBg: 'rgba(79,70,229,0.08)', curInk: '#4338ca', curIcon: '#4f46e5', curRing: 'rgba(79,70,229,0.16)',
+      hover: 'rgba(17,24,39,0.045)', field: '#f9fafb', fieldLine: '#e5e7eb', kbd: '#d1d5db', plan: '#f9fafb', planLine: '#e5e7eb', chip: 'rgba(79,70,229,0.10)', chipInk: '#4338ca',
+      track: '#e5e7eb', fill: '#4f46e5', cta: '#4f46e5', ctaInk: '#ffffff', avatar: '#eef2ff', avatarInk: '#4338ca', barLine: '#e5e7eb', barChip: '#ffffff', barInk: '#111827', barMuted: '#58606e', dot: '#4f46e5' },
+    dark: { nav: '#16171a', navLine: '#27272b', text: '#dddee1', hi: '#f4f5f7', muted: '#a0a1a7', icon: '#a0a1a7', curBg: 'rgba(129,140,248,0.14)', curInk: '#c7d2fe', curIcon: '#a5b4fc', curRing: 'rgba(129,140,248,0.24)',
+      hover: 'rgba(255,255,255,0.05)', field: '#1b1c1f', fieldLine: '#27272b', kbd: '#393a3f', plan: '#1b1c1f', planLine: '#27272b', chip: 'rgba(129,140,248,0.16)', chipInk: '#c7d2fe',
+      track: '#2f3034', fill: '#818cf8', cta: '#4f46e5', ctaInk: '#ffffff', avatar: 'rgba(129,140,248,0.18)', avatarInk: '#c7d2fe', barLine: '#27272b', barChip: '#16171a', barInk: '#f4f5f7', barMuted: '#a0a1a7', dot: '#818cf8' }
+  },
+  custom: {
+    light: { nav: 'linear-gradient(180deg,#24215c 0%,#1b1947 46%,#141238 100%)', barLine: '#e6ddcc', barChip: '#fffdf8', barInk: '#1b1931', barMuted: '#5a556b', dot: '#e9a23b' },
+    dark: { nav: 'linear-gradient(180deg,#15132f 0%,#100f26 50%,#0b0a1c 100%)', barLine: '#2a2746', barChip: '#16142a', barInk: '#f7f3ea', barMuted: '#a8a2b7', dot: '#e9a23b' }
+  }
+};
+const __FRAME_KUFI = "'Reem Kufi','IBM Plex Sans Arabic',ui-sans-serif,system-ui,sans-serif";
+function __frameDate(custom) {
+  try {
+    return new Intl.DateTimeFormat(custom ? 'ar-SA-u-ca-islamic-umalqura-nu-arab' : 'ar-SA-u-ca-gregory-nu-latn', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  } catch (e) {
+    return '';
+  }
+}
+/* controls keep one size across screens: 44px targets, 10px corners */
+function __frameNorm(s) {
+  /* One sizing rule for every control: buttons, tabs and fields 44px; chips and segments keep a compact 36px look
+     but get a full 44px target through --hit (see the frame CSS). */
+  if (typeof s !== 'string' || s.length < 12 || s.indexOf(':') < 0 || !/(^|;)\s*[a-z-]+\s*:/.test(s)) return s;
+  let o = s;
+  const linkBtn = /text-decoration:\s*none/.test(o) && /display:\s*(inline-)?flex/.test(o) && (/background(-color)?:\s*(?!transparent|none)/.test(o) || /border:\s*1(\.5)?px\s+(solid|dashed)/.test(o) || /(^|;)\s*min-height:/.test(o));
+  const pointer = /cursor:\s*pointer/.test(o) || linkBtn;
+  const hm = /(^|;)\s*(min-)?height:\s*(\d+(?:\.\d+)?)px/.exec(o);
+  const hit = () => { if (o.indexOf('--hit') >= 0) return true; if (/overflow:\s*hidden/.test(o)) return false; if (!/(^|;)\s*position:/.test(o)) o += ';position:relative'; o += ';--hit:1;'; return true; };
+  if (!hm) {
+    if (pointer && /(^|;)\s*padding:\s*0(px)?\s*(;|$)/.test(o) && /background:\s*transparent/.test(o)) hit();
+    else if (pointer && /(^|;)\s*width:\s*100%/.test(o) && /display:\s*flex/.test(o)) o += ';min-height:44px;';
+    return o;
+  }
+  const hv = +hm[3];
+  if (pointer && hv < 44 && /(^|;)\s*position:\s*absolute/.test(o)) { hit(); return o; }
+  const wm = /(^|;)\s*width:\s*(\d+)px/.exec(o);
+  const rm = /border-radius:\s*(\d+)(px|%)/.exec(o);
+  const rad = rm ? (rm[2] === '%' ? 999 : +rm[1]) : 0;
+  const filled = /background(-color)?:\s*(?!transparent|none)/.test(o);
+  const bordered = /border:\s*1(\.5)?px\s+(solid|dashed)/.test(o);
+  const setH = (v, min) => o.replace(/(^|;)(\s*)(min-)?height:\s*[\d.]+px/, '$1$2' + (min ? 'min-height:' : 'height:') + v + 'px');
+  if (hv >= 28 && hv < 44 && wm && Math.abs(+wm[2] - hv) < 6 && pointer) {
+    return o.replace(/(^|;)(\s*)(min-)?height:\s*[\d.]+px/, '$1$2height:44px').replace(/(^|;)(\s*)width:\s*\d+px/, '$1$2width:44px');
+  }
+  if (!pointer) {
+    if (hv >= 34 && hv < 44 && bordered && rad > 0 && rad < 999) o = setH(44, false).replace(/border-radius:\s*[6-9]px/, 'border-radius:10px');
+    return o;
+  }
+  if (hv < 24 || hv >= 44) return o;
+  if (wm && +wm[2] <= hv * 2.2 && hv <= 28) { hit(); return o; }
+  if (rad >= hv / 2 || (hv < 32 && (rad > 0 || filled))) {
+    if (hv < 36) o = setH(36, true);
+    if (!hit()) o = setH(44, true);
+    return o;
+  }
+  if (hv >= 32) return setH(44, true).replace(/border-radius:\s*[6-9]px/, 'border-radius:10px');
+  return o;
+}
+function __frameWalk(v, d) {
+  if (d > 7 || v == null) return v;
+  if (typeof v === 'string') return __frameNorm(v);
+  if (Array.isArray(v)) return v.map((x) => __frameWalk(x, d + 1));
+  if (typeof v === 'object') {
+    const o = {};
+    for (const k in v) o[k] = typeof v[k] === 'function' ? v[k] : __frameWalk(v[k], d + 1);
+    return o;
+  }
+  return v;
+}
+function __frameLayer(v, self) {
+  const __st = (self && self.state) || {};
+  const m = [__st.theme, __st.mode, __st.colorMode].find((x) => x === 'dark' || x === 'light') || ((self && self.props && self.props.mode) || 'light');
+  const dark = v.isDark !== undefined ? !!v.isDark : m === 'dark';
+  const custom = __FRAME_THEME === 'custom';
+  const out = __frameWalk(v, 0);
+  out.isDark = dark; out.isLight = !dark; out.fYes = true; out.fNo = false;
+  if (typeof out.toggleMode !== 'function') out.toggleMode = () => self.setState({ mode: dark ? 'light' : 'dark' });
+  if (!out.themeLabel) out.themeLabel = dark ? 'التبديل إلى الوضع الفاتح' : 'التبديل إلى الوضع الداكن';
+  const P = __FRAME_P[custom ? 'custom' : 'base'][dark ? 'dark' : 'light'];
+  const mini = typeof __st.navMini === 'boolean' ? __st.navMini : __FRAME_MINI;
+  const W = 'rgba(255,255,255,';
+  const kufi = custom ? 'font-family:' + __FRAME_KUFI + ';' : '';
+  const item = 'display:flex;align-items:center;gap:12px;min-height:44px;padding-inline:12px;border-radius:' + (custom ? 12 : 10) + 'px;font-size:14px;line-height:22px;text-decoration:none;box-sizing:border-box;';
+  if (typeof out.shell === 'string' && !custom) out.shell = out.shell.replace(/;?\s*$/, ';') + '--frame-hover:' + P.hover + ';--frame-hover-ink:' + P.hi;
+  const rail = 'position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;flex:none;border-radius:12px;text-decoration:none;box-sizing:border-box;';
+  out.fn = {
+    mini: mini, full: !mini,
+    toggleNav: () => self.setState({ navMini: !mini }),
+    navLabel: mini ? 'توسيع الشريط الجانبي' : 'طي الشريط الجانبي',
+    railBtn: rail + 'border:none;background:transparent;cursor:pointer;color:' + (custom ? W + '0.72)' : P.muted),
+    railOrg: rail + 'padding:0;border:none;background:transparent;cursor:pointer;margin-bottom:2px',
+    railSearch: rail + 'margin-bottom:4px;' + (custom ? 'background:' + W + '0.06);border:1px solid ' + W + '0.09);color:' + W + '0.72)' : 'background:' + P.field + ';border:1px solid ' + P.fieldLine + ';color:' + P.muted),
+    railCredit: rail + 'margin-top:auto;',
+    ringTrack: 'stroke:' + (custom ? W + '0.14)' : P.track),
+    ringFill: 'stroke:' + (custom ? '#f2b33d' : P.fill),
+    railUser: rail,
+    logo: custom || dark ? 'assets/d1f6c5227d268f83dab621e98cb5f539.svg' : 'assets/4e623b9718c7a74868b4879d43d1a7f8.svg',
+    searchLabel: custom ? 'ابحث أو اسأل سعود' : 'ابحث أو اسأل مؤشرات',
+    creditLabel: custom ? 'رصيد سعود هذا الشهر' : 'رصيد المساعد هذا الشهر',
+    style: mini
+      ? 'position:relative;isolation:isolate;flex:0 0 80px;width:80px;max-width:80px;box-sizing:border-box;padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:6px;' +
+        (custom ? 'padding-inline-end:8px;color:#ffffff;background:' + P.nav + ';' + (dark ? 'border-inline-end:1px solid ' + W + '0.05);' : '')
+                : 'color:' + P.text + ';background:' + P.nav + ';border-inline-end:1px solid ' + P.navLine + ';')
+      : 'position:relative;isolation:isolate;flex:1 1 268px;max-width:268px;box-sizing:border-box;padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px;' +
+      (custom ? 'padding-inline-end:22px;color:#ffffff;background:' + P.nav + ';' + (dark ? 'border-inline-end:1px solid ' + W + '0.05);' : '')
+              : 'color:' + P.text + ';background:' + P.nav + ';border-inline-end:1px solid ' + P.navLine + ';'),
+    collapseBtn: 'width:44px;height:44px;border-radius:10px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;margin-inline-start:auto;color:' + (custom ? W + '0.72)' : P.muted),
+    iconBtn: 'width:44px;height:44px;border-radius:10px;border:none;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;font-family:inherit;font-size:13px;font-weight:600;color:' + (custom ? W + '0.72)' : P.muted),
+    org: 'display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:8px 10px;border-radius:' + (custom ? 14 : 12) + 'px;cursor:pointer;box-sizing:border-box;font-family:inherit;' +
+      (custom ? 'border:1px solid ' + W + '0.09);background:' + W + '0.05);color:#ffffff' : 'border:1px solid ' + P.navLine + ';background:' + P.nav + ';color:' + P.hi),
+    orgMark: 'width:38px;height:38px;border-radius:11px;flex:none;display:flex;align-items:center;justify-content:center;color:#ffffff;font-size:17px;line-height:1;font-weight:700;' + kufi +
+      (custom ? 'background:linear-gradient(135deg,#0697ab 0%,#4f46e5 100%);box-shadow:inset 0 1px 0 ' + W + '0.28),0 6px 14px -8px rgba(6,151,171,0.8)' : 'background:linear-gradient(135deg,#6366f1 0%,#4f46e5 100%)'),
+    orgName: 'font-size:13.5px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:' + (custom ? '#ffffff' : P.hi),
+    orgMeta: 'font-size:11.5px;line-height:16px;color:' + (custom ? W + '0.58)' : P.muted),
+    search: 'display:flex;align-items:center;gap:10px;min-height:44px;padding-inline:12px;border-radius:' + (custom ? 12 : 10) + 'px;font-size:13px;line-height:20px;text-decoration:none;box-sizing:border-box;' +
+      (custom ? 'background:' + W + '0.06);border:1px solid ' + W + '0.09);color:' + W + '0.66)' : 'background:' + P.field + ';border:1px solid ' + P.fieldLine + ';color:' + P.muted),
+    kbd: 'font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:16px;padding:1px 6px;border-radius:6px;flex:none;' +
+      (custom ? 'border:1px solid ' + W + '0.16);color:' + W + '0.62)' : 'border:1px solid ' + P.kbd + ';color:' + P.muted),
+    groups: __FRAME_NAV.map((g, gi) => ({
+      title: g.title,
+      labelStyle: 'font-size:11.5px;line-height:16px;font-weight:600;padding:' + (gi ? '10px' : '4px') + ' 12px 6px;color:' + (custom ? W + '0.5)' : P.muted),
+      miniSep: gi ? 'display:block;width:28px;height:1px;margin:6px 0;flex:none;background:' + (custom ? W + '0.12)' : P.navLine) : 'display:none',
+      items: g.items.map((n) => {
+        const on = n.id === __FRAME_CUR;
+        return {
+          label: custom && n.customLabel ? n.customLabel : n.label, href: n.href, icon: custom && n.customIcon ? n.customIcon : n.icon, current: on ? 'page' : 'false',
+          style: item + (custom
+            ? (on ? 'color:#ffffff;font-weight:600;background:linear-gradient(270deg,rgba(242,179,61,0.22) 0%,rgba(242,179,61,0.05) 100%);box-shadow:inset 0 0 0 1px rgba(242,179,61,0.30);' : 'color:' + W + '0.74);')
+            : (on ? 'color:' + P.curInk + ';font-weight:600;background:' + P.curBg + ';box-shadow:inset 0 0 0 1px ' + P.curRing + ';' : 'color:' + P.text + ';')),
+          iconStyle: 'flex:none;color:' + (custom ? (on ? '#f2b33d' : W + '0.58)') : (on ? P.curIcon : P.icon)),
+          miniStyle: rail + (custom
+            ? (on ? 'color:#ffffff;background:linear-gradient(270deg,rgba(242,179,61,0.26) 0%,rgba(242,179,61,0.08) 100%);box-shadow:inset 0 0 0 1px rgba(242,179,61,0.34);' : 'color:' + W + '0.74);')
+            : (on ? 'color:' + P.curInk + ';background:' + P.curBg + ';box-shadow:inset 0 0 0 1px ' + P.curRing + ';' : 'color:' + P.text + ';')),
+          miniMark: custom && on ? 'position:absolute;inset-inline-start:-10px;top:50%;width:6px;height:6px;margin-top:-3px;transform:rotate(45deg);background:#f2b33d;box-shadow:0 0 8px 2px rgba(242,179,61,0.55)' : 'display:none',
+          mark: custom && on ? 'width:7px;height:7px;transform:rotate(45deg);background:#f2b33d;box-shadow:0 0 10px 2px rgba(242,179,61,0.55);flex:none;margin-inline-end:2px' : 'display:none'
+        };
+      })
+    })),
+    plan: 'margin-top:auto;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:' + (custom ? 16 : 12) + 'px;' +
+      (custom ? 'background:linear-gradient(160deg,' + W + '0.09) 0%,' + W + '0.03) 100%);border:1px solid ' + W + '0.10)' : 'background:' + P.plan + ';border:1px solid ' + P.planLine),
+    planName: 'font-size:13.5px;line-height:20px;font-weight:600;color:' + (custom ? '#ffffff' : P.hi),
+    planChip: 'font-size:11px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:999px;' + (custom ? 'background:rgba(242,179,61,0.18);color:#f6c96b' : 'background:' + P.chip + ';color:' + P.chipInk),
+    planLabel: 'color:' + (custom ? W + '0.62)' : P.muted),
+    planValue: 'font-weight:600;color:' + (custom ? '#ffffff' : P.hi),
+    meter: 'display:block;height:6px;border-radius:999px;overflow:hidden;background:' + (custom ? W + '0.10)' : P.track),
+    meterFill: 'display:block;height:100%;width:62%;border-radius:999px;background:' + (custom ? 'linear-gradient(90deg,#0697ab,#4f46e5 70%,#7c74ff)' : P.fill),
+    planNote: 'font-size:11.5px;line-height:18px;color:' + (custom ? W + '0.58)' : P.muted),
+    planLink: 'display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;font-size:13.5px;line-height:20px;font-weight:600;text-decoration:none;' +
+      (custom ? 'background:#f2b33d;color:#1b1946;box-shadow:inset 0 1px 0 ' + W + '0.35),0 8px 18px -10px rgba(242,179,61,0.8)' : 'background:' + P.cta + ';color:' + P.ctaInk),
+    userRow: 'display:flex;align-items:center;gap:4px;padding-top:8px;border-top:1px solid ' + (custom ? W + '0.08)' : P.navLine),
+    user: 'flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:44px;padding-inline:4px;border-radius:10px;text-decoration:none;color:' + (custom ? '#ffffff' : P.hi),
+    avatar: 'width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;font-weight:700;' + kufi +
+      (custom ? 'background:linear-gradient(135deg,#f6c96b,#e9a23b);color:#1b1946;box-shadow:0 0 0 2px ' + W + '0.14)' : 'background:' + P.avatar + ';color:' + P.avatarInk),
+    userName: 'font-size:13px;line-height:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:' + (custom ? '#ffffff' : P.hi),
+    userRole: 'font-size:11.5px;line-height:16px;color:' + (custom ? W + '0.56)' : P.muted)
+  };
+  const __crumb = (out.frameCrumb && out.frameCrumb.root) ? out.frameCrumb : __FRAME_CRUMB;
+  out.fb = {
+    root: __crumb.root, rootHref: __crumb.href, current: __crumb.current, dateText: __frameDate(custom),
+    dateIcon: custom ? 'M20 14.5A8.5 8.5 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z' : 'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z',
+    style: 'position:relative;display:flex;align-items:center;gap:12px;align-self:stretch;width:100%;box-sizing:border-box;min-height:52px;padding:2px 0 12px;margin-bottom:6px;border-bottom:1px solid ' + P.barLine +
+      (__FRAME_EDGE ? ';padding:10px 24px;margin-bottom:0;background:var(--bg)' : ''),
+    crumbLink: 'font-size:13px;line-height:20px;color:' + P.barMuted + ';text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center',
+    sep: custom ? 'width:6px;height:6px;transform:rotate(45deg);background:#0697ab;flex:none;opacity:0.85' : 'width:4px;height:4px;border-radius:50%;background:' + P.barMuted + ';flex:none;opacity:0.6',
+    crumbCur: 'font-size:13px;line-height:20px;font-weight:600;color:' + P.barInk + ';white-space:nowrap;overflow:hidden;text-overflow:ellipsis',
+    date: 'display:inline-flex;align-items:center;gap:7px;min-height:32px;padding-inline:12px;border-radius:999px;background:' + P.barChip + ';border:1px solid ' + P.barLine + ';color:' + P.barMuted + ';font-size:12px;line-height:18px;white-space:nowrap;flex:none',
+    iconBtn: 'position:relative;width:44px;height:44px;border-radius:12px;border:1px solid ' + P.barLine + ';background:' + P.barChip + ';color:' + P.barInk + ';cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none',
+    dot: 'position:absolute;top:10px;inset-inline-end:11px;width:7px;height:7px;border-radius:50%;background:' + P.dot + ';box-shadow:0 0 0 2px ' + P.barChip,
+    weave: 'position:absolute;inset-inline-start:0;bottom:-2px;width:84px;height:3px;border-radius:2px;background:linear-gradient(90deg,#4f46e5 0 30%,transparent 30% 34%,#c53630 34% 38%,transparent 38% 42%,#0697ab 42% 100%)'
+  };
+  return out;
+}
+</script>
+</body>
+</html>
